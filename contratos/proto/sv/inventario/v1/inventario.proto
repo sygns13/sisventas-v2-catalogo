@@ -1,0 +1,34 @@
+syntax = "proto3";
+
+// Inventario: gRPC interno (07-inventario design §4.2; ADR-003). Por ahora solo
+// la consulta que necesita Catálogo para CAT-R7 (04-catalogo T5); 07 agrega
+// ObtenerExistencias y SolicitarSnapshots. Llamado con cuentas de servicio (02
+// design §2); el tenant viaja en la petición solo para ellas (IDN-R2).
+package sv.inventario.v1;
+
+// InventarioService responde sobre existencias y movimientos de un tenant.
+service InventarioService {
+  // ExistenciasYMovimientos resume el producto en todos los establecimientos.
+  // Un producto sin existencias ni movimientos, o que Inventario aún no
+  // conoce, devuelve todo en cero. Con el módulo apagado (ADR-014) responde
+  // igual, con las existencias congeladas y el histórico.
+  rpc ExistenciasYMovimientos(ExistenciasYMovimientosRequest) returns (ExistenciasYMovimientosResponse);
+}
+
+message ExistenciasYMovimientosRequest {
+  // UUIDv7 del tenant.
+  string tenant_id = 1;
+  // UUIDv7 del producto.
+  string producto_id = 2;
+}
+
+message ExistenciasYMovimientosResponse {
+  // Existencia física en unidad base, suma de los establecimientos; decimal ≥ 0 como string (ADR-013).
+  string fisico_total = 1;
+  // Tiene al menos un movimiento, de cualquier fecha.
+  bool tiene_movimientos = 2;
+  // Tiene reservas vigentes.
+  bool tiene_reservas = 3;
+  // Unidades de venta (ProductoUnidad.id de Catálogo) usadas en algún movimiento.
+  repeated string producto_unidad_ids_con_movimientos = 4;
+}

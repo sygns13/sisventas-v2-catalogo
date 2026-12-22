@@ -2,8 +2,8 @@
 
 // Prueba de punta a punta contra el stack local (task e2e, 04-catalogo
 // T2): Traefik (HTTPS, ForwardAuth con authz) → servicio (JWT validado otra
-// vez) y BD migrada con los catálogos. La e2e funcional (categoría,
-// unidad, producto y búsqueda por GraphQL) llega en T9.
+// vez), BD migrada con los catálogos y alta de un producto por REST (T5). La
+// búsqueda por GraphQL llega en T9.
 //
 // Requiere `task up:catalogo` en ../plataforma y la semilla de usuarios
 // sintéticos (en ../identidad: `task k6 -- semilla.js`). Lee del entorno (el
@@ -13,6 +13,7 @@ package e2e_test
 
 import (
 	"context"
+	"encoding/json"
 	"io"
 	"net"
 	"net/http"
@@ -22,6 +23,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
 
 	"github.com/sygns13/sisventas-v2-libs-go/auth/testkit/kc"
@@ -149,4 +151,75 @@ func TestE2E(t *testing.T) {
 			t.Errorf("%s: %d filas (se esperan %d), err=%v", tabla, n, esperado, err)
 		}
 	}
+}
+
+// TestE2E_Producto (T5): el administrador de la empresa B crea una categoría,
+// una unidad y un producto; cambia "controla lotes", que consulta a Inventario
+// (doble sin movimientos en local), y sus eventos salen por NATS. Deja todo
+// desactivado: no hay borrado (CAT-R4).
+func TestE2E_Producto(t *testing.T) {
+	dominio := env(t, "SV_DOMINIO", "sisventas.localhost")
+	base := "https://app." + dominio + "/api/" + svc
+	c := cliente(t)
+	token := kc.Nuevo(t, "https://auth."+dominio+"/realms/sisventas", c).Token(t, kc.AdminB)
+	sufijo := uuid.NewString()[:8]
+	llamar := func(metodo, ruta, version string, cuerpo any, estado int) map[string]any {
+		t.Helper()
+		cab := map[string]string{"Authorization": "Bearer " + token, "Content-Type": "application/json", "Idempotency-Key": uuid.NewString()}
+		if version != "" {
+			cab["If-Match"] = `"` + version + `"`
+		}
+		b, err := json.Marshal(cuerpo)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if cuerpo == nil {
+			b = nil
+		}
+		r := pedir(t, c, metodo, base+ruta, cab, string(b))
+		if r.estado != estado {
+			t.Fatalf("%s %s = %d %s, se esperaba %d", metodo, ruta, r.estado, r.cuerpo, estado)
+		}
+		var m map[string]any
+		if len(r.cuerpo) > 0 {
+			if err := json.Unmarshal(r.cuerpo, &m); err != nil {
+				t.Fatal(err)
+			}
+		}
+		return m
+	}
+	type obj = map[string]any
+	cat := llamar("POST", "/categorias", "", obj{"nombre": "e2e " + sufijo}, 201)["id"].(string)
+	und := llamar("POST", "/unidades-medida", "", obj{"nombre": "e2e " + sufijo, "abreviatura": sufijo, "codigoSunat": "NIU"}, 201)["id"].(string)
+	producto := obj{"codigo": "E2E-" + sufijo, "nombre": "e2e " + sufijo, "categoriaId": cat, "afectacionIgv": "10"}
+	alta := obj{"unidades": []obj{{"unidadMedidaId": und, "factor": "1", "esBase": true, "codigoBarras": sufijo}}}
+	for k, v := range producto {
+		alta[k] = v
+	}
+	p := llamar("POST", "/productos", "", alta, 201)
+	ruta := "/productos/" + p["id"].(string)
+	llamar("POST", "/productos", "", alta, 422) // CAT-R1
+	producto["controlaLotes"] = true
+	if m := llamar("PUT", ruta, "1", producto, 200); m["version"] != 2.0 || m["controlaLotes"] != true {
+		t.Fatalf("%v", m)
+	}
+	llamar("PUT", ruta+"/unidades", "2", obj{"unidades": alta["unidades"]}, 200)
+	llamar("POST", "/categorias/"+cat+"/desactivar", "", nil, 422) // CAT-R6
+	for _, r := range []string{ruta, "/categorias/" + cat, "/unidades-medida/" + und} {
+		llamar("POST", r+"/desactivar", "", nil, 204)
+	}
+
+	// El relay los publicó: v1, v2, v3 (dos) y la baja v4.
+	relay := conectar(t, "relay")
+	var publicados, total int
+	for fin := time.Now().Add(20 * time.Second); time.Now().Before(fin); time.Sleep(200 * time.Millisecond) {
+		if err := relay.QueryRow(t.Context(), `SELECT count(*) FILTER (WHERE publicado_en IS NOT NULL), count(*) FROM outbox
+			WHERE payload->>'subject' = $1`, p["id"]).Scan(&publicados, &total); err != nil {
+			t.Fatal(err)
+		}
+		if publicados == 5 {
+			return
+		}
+	}
+	t.Fatalf("eventos publicados: %d de %d, se esperaban 5", publicados, total)
 }

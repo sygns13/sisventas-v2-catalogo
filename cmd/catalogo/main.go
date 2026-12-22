@@ -1,10 +1,9 @@
 // Servicio catalogo (generado desde plataforma/templates/go-service).
 //
 // Wiring: config → obs → verificador JWT (libs-go/auth, JWKS del IdP) →
-// migraciones (rol _owner: esquema + catálogos) → pools _app y _relay →
-// conexión NATS del relay → HTTP + relay del outbox, hasta SIGINT/SIGTERM.
-// Los consumidores (réplicas de Organización) y su segunda conexión NATS (R86)
-// llegan en T5.
+// migraciones (rol _owner: esquema + catálogos) → pools _app y _relay → dos
+// conexiones NATS (relay y consumidores, R86) → consulta a Inventario (CAT-R7)
+// → HTTP + relay del outbox + réplicas de Organización, hasta SIGINT/SIGTERM.
 //
 //	catalogo          sirve
 //	catalogo salud    GET /health/ready local (healthcheck del contenedor distroless)
@@ -32,6 +31,8 @@ import (
 	"github.com/sygns13/sisventas-v2-libs-go/obs"
 
 	httpapi "github.com/sygns13/sisventas-v2-catalogo/internal/adaptadores/http"
+	"github.com/sygns13/sisventas-v2-catalogo/internal/adaptadores/inventario"
+	natsapi "github.com/sygns13/sisventas-v2-catalogo/internal/adaptadores/nats"
 	"github.com/sygns13/sisventas-v2-catalogo/internal/adaptadores/pg"
 	"github.com/sygns13/sisventas-v2-catalogo/internal/aplicacion"
 	"github.com/sygns13/sisventas-v2-catalogo/internal/permisos"
@@ -43,8 +44,9 @@ const nombre = "catalogo"
 // Config del servicio (prefijo SV; 01-plataforma design §9). La del
 // verificador JWT se lee aparte con el prefijo SV_IDP (auth.Config).
 type Config struct {
-	HTTP httpx.Config
-	NATS eventos.Config
+	HTTP       httpx.Config
+	NATS       eventos.Config
+	Inventario inventario.Config
 
 	Env      string `env:"ENV" default:"local"`
 	DSNApp   string `env:"PG_DSN_APP" required:"true"`   // rol catalogo_app (RLS)
@@ -117,12 +119,23 @@ func run() error {
 		return err
 	}
 	defer func() { _ = ncRelay.Drain() }()
+	ncCons, jsCons, err := eventos.Connect(nombre+"-consumidores", cfg.NATS)
+	if err != nil {
+		return err
+	}
+	defer func() { _ = ncCons.Drain() }()
+
+	inv, cerrarInv, err := inventario.Nuevo(cfg.Inventario, cfg.Env, tokenDeServicio)
+	if err != nil {
+		return err
+	}
+	defer func() { _ = cerrarInv() }()
 
 	cfg.HTTP.Checks = []httpx.Check{datos.Check(poolApp), eventos.Check(ncRelay), auth.Check(verificador)}
 	srv := httpx.NewServer(cfg.HTTP, httpapi.Rutas(httpapi.Opciones{
 		Autenticacion: auth.HTTPMiddleware(verificador),
 		Idempotencia:  idem.Middleware(poolApp, idem.Opciones{}),
-		Catalogo:      aplicacion.NuevoServicio(pg.NuevoRepositorio(poolApp)),
+		Catalogo:      aplicacion.NuevoServicio(pg.NuevoRepositorio(poolApp), inv),
 	}))
 
 	g, gctx := errgroup.WithContext(ctx)
@@ -131,7 +144,18 @@ func run() error {
 		return httpx.Run(gctx, srv, cfg.ApagadoGracia)
 	})
 	g.Go(func() error { return eventos.RunRelay(gctx, poolRelay, jsRelay, eventos.RelayOpts{}) })
+	g.Go(func() error { return natsapi.ConsumirOrganizacion(gctx, jsCons, poolApp) })
 	return g.Wait()
+}
+
+// tokenDeServicio: cuenta de servicio para llamar a Inventario (H-IDN-07).
+// Solo se lee si hay SV_INVENTARIO_GRPC.
+func tokenDeServicio() (auth.FuenteToken, error) {
+	cfg, err := config.Load[auth.ConfigServicio]("SV_IDP")
+	if err != nil {
+		return nil, err
+	}
+	return auth.NuevoTokenSource(cfg)
 }
 
 // salud consulta /health/ready del propio proceso; 0 si responde 200.

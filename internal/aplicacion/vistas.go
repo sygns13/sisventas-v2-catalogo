@@ -8,8 +8,11 @@ import (
 
 // Tipos de evento (contratos/eventos/catalogo, design §4).
 const (
-	TipoReferenciaActualizada = "pe.sisventas.catalogo.ReferenciaCatalogoActualizada.v1"
-	TipoProductoActualizado   = "pe.sisventas.catalogo.ProductoActualizado.v1"
+	TipoReferenciaActualizada  = "pe.sisventas.catalogo.ReferenciaCatalogoActualizada.v1"
+	TipoProductoRegistrado     = "pe.sisventas.catalogo.ProductoRegistrado.v1"
+	TipoProductoActualizado    = "pe.sisventas.catalogo.ProductoActualizado.v1"
+	TipoProductoDadoDeBaja     = "pe.sisventas.catalogo.ProductoDadoDeBaja.v1"
+	TipoUnidadVentaActualizada = "pe.sisventas.catalogo.UnidadVentaProductoActualizada.v1"
 )
 
 // tipoUnidad: `tipo` de las unidades de medida en ReferenciaCatalogoActualizada.
@@ -22,6 +25,7 @@ const (
 	AccionActivar    = "ACTIVAR"
 	AccionDesactivar = "DESACTIVAR"
 	EntidadUnidad    = "unidad_medida"
+	EntidadProducto  = "producto"
 )
 
 var entidadMaestro = map[dominio.TipoMaestro]string{
@@ -30,11 +34,14 @@ var entidadMaestro = map[dominio.TipoMaestro]string{
 	dominio.Presentacion: "presentacion",
 }
 
-// Mensajes de unicidad (L3); el adaptador pg los usa también cuando el
+// Mensajes de unicidad (L3, CAT-R1, CAT-R2); el adaptador pg los usa también cuando el
 // índice único rechaza una carrera.
 const (
 	MsgUnidadNombreDuplicado      = "Ya existe una unidad de medida con ese nombre."
 	MsgUnidadAbreviaturaDuplicada = "Ya existe una unidad de medida con esa abreviatura."
+	MsgCodigoDuplicado            = "Ya lo usa otro producto, como código o como código de barras."
+	MsgBarrasDuplicado            = "Ya lo usa otro producto, como código de barras o como código."
+	MsgCombinacionDuplicada       = "Ya existe un producto con ese nombre, categoría, marca y presentación."
 )
 
 // MsgMaestroDuplicado: nombre repetido, por tipo de maestro.
@@ -88,7 +95,8 @@ type referenciaUnidad struct {
 	UnidadVista
 }
 
-// ProductoVista: Producto de _tipos/catalogo (data de los eventos Producto*).
+// ProductoVista: Producto del contrato REST y de _tipos/catalogo (data de los
+// eventos Producto*); también en la auditoría.
 type ProductoVista struct {
 	ID                  uuid.UUID             `json:"id"`
 	Codigo              string                `json:"codigo"`
@@ -129,6 +137,13 @@ type ProductoUnidadVista struct {
 	EsBase            bool      `json:"esBase"`
 	CodigoBarras      *string   `json:"codigoBarras"`
 	Activo            bool      `json:"activo"`
+}
+
+// unidadesProducto: data de UnidadVentaProductoActualizada.
+type unidadesProducto struct {
+	ProductoID uuid.UUID             `json:"productoId"`
+	Unidades   []ProductoUnidadVista `json:"unidades"`
+	Version    int                   `json:"version"`
 }
 
 // VistaProducto convierte la entidad.

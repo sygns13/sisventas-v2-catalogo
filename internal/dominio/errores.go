@@ -8,13 +8,16 @@ import (
 	"strings"
 )
 
-// Errores de dominio; los adaptadores los traducen (HTTP: 404, 412, 422).
+// Errores de dominio; los adaptadores los traducen (HTTP: 404, 412, 422, 503).
 var (
 	// ErrNoEncontrado: el recurso no existe en el tenant (de otro tenant
 	// también: RLS no lo ve).
 	ErrNoEncontrado = errors.New("no encontrado")
 	// ErrVersion: la versión de If-Match no es la actual (concurrencia optimista).
 	ErrVersion = errors.New("la versión cambió")
+	// ErrInventario: Inventario no respondió la consulta de CAT-R7 y el cambio
+	// no se guardó (503, fallar cerrado).
+	ErrInventario = errors.New("inventario no disponible")
 )
 
 // Errores acumula mensajes por campo (nombres del contrato REST, camelCase).

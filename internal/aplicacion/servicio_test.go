@@ -26,6 +26,8 @@ type memoria struct {
 	eventos   []Evento
 	fallar    string
 	lotes     []int
+	tasas     []string
+	apagado   bool // módulo Inventario
 }
 
 func nuevaMemoria() *memoria {
@@ -151,6 +153,83 @@ func (m *memoria) Publicar(_ context.Context, evs ...Evento) error {
 	return m.f("publicar")
 }
 
+func (m *memoria) BloquearProductos(context.Context) error { return m.f("candado") }
+
+func (m *memoria) ProductoParaActualizar(_ context.Context, id uuid.UUID) (dominio.Producto, error) {
+	for _, p := range m.productos {
+		if p.ID == id {
+			p.Unidades = slices.Clone(p.Unidades)
+			return p, m.f("leer")
+		}
+	}
+	return dominio.Producto{}, dominio.ErrNoEncontrado
+}
+
+func (m *memoria) MaestroActivo(_ context.Context, tipo dominio.TipoMaestro, id uuid.UUID) (bool, error) {
+	v := m.maestros[id]
+	return v.Tipo == tipo && v.Activo, m.f("maestro")
+}
+
+func (m *memoria) UnidadesCompartidas(_ context.Context, ids []uuid.UUID) (map[uuid.UUID]dominio.UnidadMedida, error) {
+	out := map[uuid.UUID]dominio.UnidadMedida{}
+	for _, id := range ids {
+		if u, ok := m.unidades[id]; ok {
+			out[id] = u
+		}
+	}
+	return out, m.f("medidas")
+}
+
+func (m *memoria) CodigosEnUso(_ context.Context, codigos []string, excluir uuid.UUID) ([]string, error) {
+	var out []string
+	for _, c := range codigos {
+		for _, p := range m.productos {
+			if p.ID != excluir && (strings.EqualFold(p.Codigo, c) || slices.ContainsFunc(p.Unidades, func(u dominio.ProductoUnidad) bool {
+				return u.CodigoBarras != nil && strings.EqualFold(*u.CodigoBarras, c)
+			})) {
+				out = append(out, c)
+				break
+			}
+		}
+	}
+	return out, m.f("codigos")
+}
+
+func (m *memoria) ExisteCombinacion(_ context.Context, p dominio.Producto) (bool, error) {
+	igual := func(a, b *uuid.UUID) bool { return (a == nil) == (b == nil) && (a == nil || *a == *b) }
+	return slices.ContainsFunc(m.productos, func(o dominio.Producto) bool {
+		return o.ID != p.ID && strings.EqualFold(o.Nombre, p.Nombre) && o.CategoriaID == p.CategoriaID &&
+			igual(o.MarcaID, p.MarcaID) && igual(o.PresentacionID, p.PresentacionID)
+	}), m.f("combinacion")
+}
+
+func (m *memoria) ExisteAfectacionIgv(_ context.Context, codigo string) (bool, error) {
+	return slices.Contains([]string{"10", "17", "20", "30", "40"}, codigo), m.f("afectacion")
+}
+
+func (m *memoria) ExisteTasa(_ context.Context, nombre string) (bool, error) {
+	return slices.Contains(m.tasas, nombre), m.f("tasa")
+}
+
+func (m *memoria) InventarioEncendido(context.Context) (bool, error) {
+	return !m.apagado, m.f("modulo")
+}
+
+func (m *memoria) InsertarProducto(_ context.Context, p dominio.Producto, _ string) error {
+	m.productos = append(m.productos, p)
+	return m.f("insertar")
+}
+
+func (m *memoria) GuardarProducto(_ context.Context, p dominio.Producto, _ string) error {
+	i := slices.IndexFunc(m.productos, func(o dominio.Producto) bool { return o.ID == p.ID })
+	m.productos[i] = p
+	return m.f("guardar")
+}
+
+func (m *memoria) GuardarUnidadesVenta(context.Context, uuid.UUID, []dominio.ProductoUnidad) error {
+	return m.f("unidades")
+}
+
 func campo(t *testing.T, err error) map[string][]string {
 	t.Helper()
 	var v *dominio.ErrValidacion
@@ -164,7 +243,7 @@ func TestMaestros(t *testing.T) {
 	for _, tipo := range []dominio.TipoMaestro{dominio.Categoria, dominio.Marca, dominio.Presentacion} {
 		t.Run(string(tipo), func(t *testing.T) {
 			ctx, repo := t.Context(), nuevaMemoria()
-			s := NuevoServicio(repo)
+			s := NuevoServicio(repo, nil)
 			m, err := s.CrearMaestro(ctx, "sub", tipo, dominio.DatosMaestro{Nombre: " Atlas "})
 			if err != nil || m.Nombre != "Atlas" || m.ID.Version() != 7 {
 				t.Fatalf("%+v %v", m, err)
@@ -228,7 +307,7 @@ func unidad(nombre, abrev, sunat string) dominio.DatosUnidad {
 
 func TestUnidades(t *testing.T) {
 	ctx, repo := t.Context(), nuevaMemoria()
-	s := NuevoServicio(repo)
+	s := NuevoServicio(repo, nil)
 	d := unidad("Caja", "CJ", "BX")
 	d.FactorSugerido = new("6.50")
 	u, err := s.CrearUnidad(ctx, "sub", d)
@@ -270,7 +349,7 @@ func TestUnidades(t *testing.T) {
 // llevan los eventos de producto.
 func TestModificarUnidad_Republica(t *testing.T) {
 	ctx, repo := t.Context(), nuevaMemoria()
-	s := NuevoServicio(repo)
+	s := NuevoServicio(repo, nil)
 	u, err := s.CrearUnidad(ctx, "sub", unidad("Caja", "CJ", "BX"))
 	if err != nil {
 		t.Fatal(err)
@@ -308,7 +387,7 @@ func TestErroresDelPuerto(t *testing.T) {
 	ctx := t.Context()
 	for _, metodo := range []string{"existe", "guardar", "contar", "auditar", "publicar", "sunat", "subir", "productos"} {
 		repo := nuevaMemoria()
-		s := NuevoServicio(repo)
+		s := NuevoServicio(repo, nil)
 		m, err1 := s.CrearMaestro(ctx, "sub", dominio.Marca, dominio.DatosMaestro{Nombre: "A"})
 		u, err2 := s.CrearUnidad(ctx, "sub", unidad("Caja", "CJ", "BX"))
 		if err := errors.Join(err1, err2); err != nil {
@@ -333,7 +412,7 @@ func TestErroresDelPuerto(t *testing.T) {
 			t.Errorf("%s: ningún comando propagó el error", metodo)
 		}
 	}
-	s := NuevoServicio(nuevaMemoria())
+	s := NuevoServicio(nuevaMemoria(), nil)
 	s.nuevoID = func() (uuid.UUID, error) { return uuid.Nil, errBD }
 	if _, err := s.CrearMaestro(ctx, "sub", dominio.Marca, dominio.DatosMaestro{Nombre: "A"}); !errors.Is(err, errBD) {
 		t.Error(err)

@@ -33,6 +33,10 @@ services:
       SV_NATS_URL: nats://nats:4222
       SV_NATS_USER: catalogo
       SV_NATS_PASSWORD: ${SV_NATS_CATALOGO_PASSWORD:?}
+      # CAT-R7 sin 07: doble solo con SV_ENV=local (sin-movimientos, con-movimientos, caido). Fuera de local el
+      # servicio no arranca con el doble: definir SV_INVENTARIO_GRPC y la cuenta de servicio, o dejar los dos vacíos (503).
+      SV_INVENTARIO_GRPC: ${SV_INVENTARIO_GRPC-}
+      SV_INVENTARIO_DOBLE: ${SV_INVENTARIO_DOBLE-sin-movimientos}
     networks: [sv-edge, sv-internal]
     labels:
       traefik.enable: "true"

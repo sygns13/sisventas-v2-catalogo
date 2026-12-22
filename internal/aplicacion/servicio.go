@@ -10,13 +10,14 @@ import (
 // del contexto (token, CAT-R4): lo aplica Repositorio.EnTx. actor es el sub
 // del token (auditoría).
 type Servicio struct {
-	repo    Repositorio
-	nuevoID func() (uuid.UUID, error)
+	repo       Repositorio
+	inventario Inventario
+	nuevoID    func() (uuid.UUID, error)
 }
 
 // NuevoServicio crea el servicio.
-func NuevoServicio(repo Repositorio) *Servicio {
-	return &Servicio{repo: repo, nuevoID: uuid.NewV7}
+func NuevoServicio(repo Repositorio, inventario Inventario) *Servicio {
+	return &Servicio{repo: repo, inventario: inventario, nuevoID: uuid.NewV7}
 }
 
 func (s *Servicio) id() (uuid.UUID, error) {

@@ -1,26 +1,30 @@
-// Comando contratos: copia los JSON Schema de eventos de Catálogo del repo
-// contratos a este repo, con manifiesto SHA-256 (task contratos:sync).
+// Comando contratos: copia del repo contratos a este repo lo que usa Catálogo
+// (JSON Schema de eventos y proto), con manifiesto SHA-256 (task contratos:sync).
 //
-//	go run ./cmd/contratos [-origen ../contratos/eventos] [-destino contratos/eventos]
+//	go run ./cmd/contratos [-origen ../contratos] [-destino contratos]
 package main
 
 import (
 	"flag"
 	"fmt"
 	"os"
+	"path/filepath"
 
 	"github.com/sygns13/sisventas-v2-catalogo/internal/contratos"
 )
 
 func main() {
-	origen := flag.String("origen", "../contratos/eventos", "esquemas de eventos del repo contratos")
-	destino := flag.String("destino", "contratos/eventos", "copia versionada en este repo")
+	origen := flag.String("origen", "../contratos", "repo contratos")
+	destino := flag.String("destino", "contratos", "copias versionadas en este repo")
 	flag.Parse()
 
-	if err := contratos.Copiar(*origen, *destino); err != nil {
-		fmt.Fprintln(os.Stderr, "error:", err)
-		os.Exit(1)
+	for dir, c := range map[string]contratos.Copia{"eventos": contratos.Eventos, "proto": contratos.Proto} {
+		de, a := filepath.Join(*origen, dir), filepath.Join(*destino, dir)
+		if err := c.Copiar(de, a); err != nil {
+			fmt.Fprintln(os.Stderr, "error:", err)
+			os.Exit(1)
+		}
+		archivos, _ := c.Archivos(a)
+		fmt.Printf("✔ copiados %d archivos de %s a %s\n", len(archivos), de, a)
 	}
-	archivos, _ := contratos.Archivos(*destino)
-	fmt.Printf("✔ copiados %d archivos de %s a %s\n", len(archivos), *origen, *destino)
 }

@@ -13,35 +13,42 @@ const (
 	dirContratos = "../../../contratos/eventos"
 )
 
-// La copia versionada cumple su manifiesto.
+var copias = map[string]Copia{"eventos": Eventos, "proto": Proto}
+
+// Las copias versionadas cumplen su manifiesto.
 func TestCopiaVerificada(t *testing.T) {
-	if err := Verificar(dirCopia); err != nil {
-		t.Fatal(err)
+	for dir, c := range copias {
+		if err := c.Verificar(filepath.Join("../../contratos", dir)); err != nil {
+			t.Error(err)
+		}
 	}
 }
 
-// La copia es byte a byte la de contratos (si el repo hermano está; en la
-// CI del servicio solo están libs-go y plataforma).
+// Las copias son byte a byte las de contratos (si el repo hermano está; en
+// la CI del servicio solo están libs-go y plataforma).
 func TestCopiaIgualAContratos(t *testing.T) {
 	if _, err := os.Stat(filepath.Join(dirContratos, "_comun")); err != nil {
 		t.Skip("sin ../contratos: se omite la comparación con la fuente")
 	}
-	fuente, err := Archivos(dirContratos)
-	if err != nil {
-		t.Fatal(err)
-	}
-	copia, err := Archivos(dirCopia)
-	if err != nil {
-		t.Fatal(err)
-	}
-	if strings.Join(fuente, ",") != strings.Join(copia, ",") {
-		t.Fatalf("archivos distintos de contratos/eventos: ejecutar `task contratos:sync`\nfuente %v\ncopia  %v", fuente, copia)
-	}
-	for _, rel := range fuente {
-		a, _ := os.ReadFile(filepath.Join(dirCopia, filepath.FromSlash(rel)))
-		b, _ := os.ReadFile(filepath.Join(dirContratos, filepath.FromSlash(rel)))
-		if !bytes.Equal(a, b) {
-			t.Errorf("%s difiere de contratos/eventos: ejecutar `task contratos:sync`", rel)
+	for dir, c := range copias {
+		dirFuente, dirCopia := filepath.Join("../../../contratos", dir), filepath.Join("../../contratos", dir)
+		fuente, err := c.Archivos(dirFuente)
+		if err != nil {
+			t.Fatal(err)
+		}
+		copia, err := c.Archivos(dirCopia)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if strings.Join(fuente, ",") != strings.Join(copia, ",") {
+			t.Fatalf("archivos distintos de contratos/%s: ejecutar `%s`\nfuente %v\ncopia  %v", dir, c.Sync, fuente, copia)
+		}
+		for _, rel := range fuente {
+			a, _ := os.ReadFile(filepath.Join(dirCopia, filepath.FromSlash(rel)))
+			b, _ := os.ReadFile(filepath.Join(dirFuente, filepath.FromSlash(rel)))
+			if !bytes.Equal(a, b) {
+				t.Errorf("%s difiere de contratos/%s: ejecutar `%s`", rel, dir, c.Sync)
+			}
 		}
 	}
 }
