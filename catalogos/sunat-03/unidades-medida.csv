@@ -1,0 +1,2118 @@
+codigo,descripcion,nombre_fuente,estado_fuente,origen,activo
+05,lift,lift,X,REC20,false
+06,small spray,small spray,X,REC20,false
+08,heat lot,heat lot,X,REC20,false
+10,group,group,,REC20,false
+11,outfit,outfit,,REC20,false
+13,ration,ration,,REC20,false
+14,shot,shot,,REC20,false
+15,"stick, military","stick, military",,REC20,false
+16,hundred fifteen kg drum,hundred fifteen kg drum,X,REC20,false
+17,hundred lb drum,hundred lb drum,X,REC20,false
+18,fiftyfive gallon (US) drum,fiftyfive gallon (US) drum,X,REC20,false
+19,tank truck,tank truck,X,REC20,false
+1A,car mile,car mile,X,REC20,false
+1B,car count,car count,X,REC20,false
+1C,locomotive count,locomotive count,X,REC20,false
+1D,caboose count,caboose count,X,REC20,false
+1E,empty car,empty car,X,REC20,false
+1F,train mile,train mile,X,REC20,false
+1G,fuel usage gallon (US),fuel usage gallon (US),X,REC20,false
+1H,caboose mile,caboose mile,X,REC20,false
+1I,fixed rate,fixed rate,,REC20,false
+1J,ton mile,ton mile,X,REC20,false
+1K,locomotive mile,locomotive mile,X,REC20,false
+1L,total car count,total car count,X,REC20,false
+1M,total car mile,total car mile,X,REC20,false
+1X,quarter mile,quarter mile,X,REC20,false
+20,twenty foot container,twenty foot container,,REC20,false
+21,forty foot container,forty foot container,,REC20,false
+22,decilitre per gram,decilitre per gram,,REC20,false
+23,gram per cubic centimetre,gram per cubic centimetre,,REC20,false
+24,theoretical pound,theoretical pound,,REC20,false
+25,gram per square centimetre,gram per square centimetre,,REC20,false
+26,actual ton,actual ton,X,REC20,false
+27,theoretical ton,theoretical ton,,REC20,false
+28,kilogram per square metre,kilogram per square metre,,REC20,false
+29,pound per thousand square foot,pound per thousand square foot,X,REC20,false
+2A,radian per second,radian per second,,REC20,false
+2B,radian per second squared,radian per second squared,,REC20,false
+2C,roentgen,roentgen,,REC20,false
+2G,volt AC,volt AC,,REC20,false
+2H,volt DC,volt DC,,REC20,false
+2I,British thermal unit (international table) per hour,British thermal unit (international table) per hour,,REC20,false
+2J,cubic centimetre per second,cubic centimetre per second,,REC20,false
+2K,cubic foot per hour,cubic foot per hour,,REC20,false
+2L,cubic foot per minute,cubic foot per minute,,REC20,false
+2M,centimetre per second,centimetre per second,,REC20,false
+2N,decibel,decibel,,REC20,false
+2P,kilobyte,kilobyte,,REC20,false
+2Q,kilobecquerel,kilobecquerel,,REC20,false
+2R,kilocurie,kilocurie,,REC20,false
+2U,megagram,megagram,,REC20,false
+2V,megagram per hour,megagram per hour,X,REC20,false
+2W,bin,bin,X,REC20,false
+2X,metre per minute,metre per minute,,REC20,false
+2Y,milliroentgen,milliroentgen,,REC20,false
+2Z,millivolt,millivolt,,REC20,false
+30,horse power day per air dry metric ton,horse power day per air dry metric ton,X,REC20,false
+31,catch weight,catch weight,X,REC20,false
+32,kilogram per air dry metric ton,kilogram per air dry metric ton,X,REC20,false
+33,kilopascal square metre per gram,kilopascal square metre per gram,,REC20,false
+34,kilopascal per millimetre,kilopascal per millimetre,,REC20,false
+35,millilitre per square centimetre second,millilitre per square centimetre second,,REC20,false
+36,cubic foot per minute per square foot,cubic foot per minute per square foot,X,REC20,false
+37,ounce per square foot,ounce per square foot,,REC20,false
+38,"ounce per square foot per 0,01inch","ounce per square foot per 0,01inch",,REC20,false
+3B,megajoule,megajoule,,REC20,false
+3C,manmonth,manmonth,,REC20,false
+3E,pound per pound of product,pound per pound of product,X,REC20,false
+3G,pound per piece of product,pound per piece of product,X,REC20,false
+3H,kilogram per kilogram of product,kilogram per kilogram of product,X,REC20,false
+3I,kilogram per piece of product,kilogram per piece of product,X,REC20,false
+40,millilitre per second,millilitre per second,,REC20,false
+41,millilitre per minute,millilitre per minute,,REC20,false
+43,super bulk bag,super bulk bag,X,REC20,false
+44,fivehundred kg bulk bag,fivehundred kg bulk bag,X,REC20,false
+45,threehundred kg bulk bag,threehundred kg bulk bag,X,REC20,false
+46,fifty lb bulk bag,fifty lb bulk bag,X,REC20,false
+47,fifty lb bag,fifty lb bag,X,REC20,false
+48,bulk car load,bulk car load,X,REC20,false
+4A,bobbin,bobbin,X,REC20,false
+4B,cap,cap,X,REC20,false
+4C,centistokes,centistokes,,REC20,false
+4E,twenty pack,twenty pack,X,REC20,false
+4G,microlitre,microlitre,,REC20,false
+4H,micrometre (micron),micrometre (micron),,REC20,false
+4K,milliampere,milliampere,,REC20,false
+4L,megabyte,megabyte,,REC20,false
+4M,milligram per hour,milligram per hour,,REC20,false
+4N,megabecquerel,megabecquerel,,REC20,false
+4O,microfarad,microfarad,,REC20,false
+4P,newton per metre,newton per metre,,REC20,false
+4Q,ounce inch,ounce inch,,REC20,false
+4R,ounce foot,ounce foot,,REC20,false
+4T,picofarad,picofarad,,REC20,false
+4U,pound per hour,pound per hour,,REC20,false
+4W,ton (US) per hour,ton (US) per hour,,REC20,false
+4X,kilolitre per hour,kilolitre per hour,,REC20,false
+53,theoretical kilogram,theoretical kilogram,X,REC20,false
+54,theoretical tonne,theoretical tonne,X,REC20,false
+56,sitas,sitas,,REC20,false
+57,mesh,mesh,,REC20,false
+58,net kilogram,net kilogram,,REC20,false
+59,part per million,part per million,,REC20,false
+5A,barrel (US) per minute,barrel (US) per minute,,REC20,false
+5B,batch,batch,,REC20,false
+5C,gallon(US) per thousand,gallon(US) per thousand,X,REC20,false
+5E,MMSCF/day,MMSCF/day,,REC20,false
+5F,pound per thousand,pound per thousand,X,REC20,false
+5G,pump,pump,X,REC20,false
+5H,stage,stage,X,REC20,false
+5I,standard cubic foot,standard cubic foot,X,REC20,false
+5J,hydraulic horse power,hydraulic horse power,,REC20,false
+5K,count per minute,count per minute,X,REC20,false
+5P,seismic level,seismic level,X,REC20,false
+5Q,seismic line,seismic line,X,REC20,false
+60,percent weight,percent weight,,REC20,false
+61,part per billion (US),part per billion (US),,REC20,false
+62,percent per 1000 hour,percent per 1000 hour,X,REC20,false
+63,failure rate in time,failure rate in time,X,REC20,false
+64,"pound per square inch, gauge","pound per square inch, gauge",D,REC20,false
+66,oersted,oersted,D,REC20,false
+69,test specific scale,test specific scale,X,REC20,false
+71,volt ampere per pound,volt ampere per pound,X,REC20,false
+72,watt per pound,watt per pound,X,REC20,false
+73,ampere tum per centimetre,ampere tum per centimetre,X,REC20,false
+74,millipascal,millipascal,,REC20,false
+76,gauss,gauss,D,REC20,false
+77,milli-inch,milli-inch,,REC20,false
+78,kilogauss,kilogauss,D,REC20,false
+80,pound per square inch absolute,pound per square inch absolute,,REC20,false
+81,henry,henry,,REC20,false
+84,kilopound-force per square inch,kilopound-force per square inch,D,REC20,false
+85,foot pound-force,foot pound-force,,REC20,false
+87,pound per cubic foot,pound per cubic foot,,REC20,false
+89,poise,poise,,REC20,false
+90,Saybold universal second,Saybold universal second,X,REC20,false
+91,stokes,stokes,,REC20,false
+92,calorie per cubic centimetre,calorie per cubic centimetre,X,REC20,false
+93,calorie per gram,calorie per gram,X,REC20,false
+94,curl unit,curl unit,X,REC20,false
+95,twenty thousand gallon (US) tankcar,twenty thousand gallon (US) tankcar,X,REC20,false
+96,ten thousand gallon (US) tankcar,ten thousand gallon (US) tankcar,X,REC20,false
+97,ten kg drum,ten kg drum,X,REC20,false
+98,fifteen kg drum,fifteen kg drum,X,REC20,false
+A1,15 °C calorie,15 °C calorie,D,REC20,false
+A10,ampere square metre per joule second,ampere square metre per joule second,,REC20,false
+A11,angstrom,angstrom,,REC20,false
+A12,astronomical unit,astronomical unit,,REC20,false
+A13,attojoule,attojoule,,REC20,false
+A14,barn,barn,,REC20,false
+A15,barn per electronvolt,barn per electronvolt,,REC20,false
+A16,barn per steradian electronvolt,barn per steradian electronvolt,,REC20,false
+A17,barn per steradian,barn per steradian,,REC20,false
+A18,becquerel per kilogram,becquerel per kilogram,,REC20,false
+A19,becquerel per cubic metre,becquerel per cubic metre,,REC20,false
+A2,ampere per centimetre,ampere per centimetre,,REC20,false
+A20,British thermal unit (international table) per second square foot degree Rankine,British thermal unit (international table) per second square foot degree Rankine,,REC20,false
+A21,British thermal unit (international table) per pound degree Rankine,British thermal unit (international table) per pound degree Rankine,,REC20,false
+A22,British thermal unit (international table) per second foot degree Rankine,British thermal unit (international table) per second foot degree Rankine,,REC20,false
+A23,British thermal unit (international table) per hour square foot degree Rankine,British thermal unit (international table) per hour square foot degree Rankine,,REC20,false
+A24,candela per square metre,candela per square metre,,REC20,false
+A25,cheval vapeur,cheval vapeur,D,REC20,false
+A26,coulomb metre,coulomb metre,,REC20,false
+A27,coulomb metre squared per volt,coulomb metre squared per volt,,REC20,false
+A28,coulomb per cubic centimetre,coulomb per cubic centimetre,,REC20,false
+A29,coulomb per cubic metre,coulomb per cubic metre,,REC20,false
+A3,ampere per millimetre,ampere per millimetre,,REC20,false
+A30,coulomb per cubic millimetre,coulomb per cubic millimetre,,REC20,false
+A31,coulomb per kilogram second,coulomb per kilogram second,,REC20,false
+A32,coulomb per mole,coulomb per mole,,REC20,false
+A33,coulomb per square centimetre,coulomb per square centimetre,,REC20,false
+A34,coulomb per square metre,coulomb per square metre,,REC20,false
+A35,coulomb per square millimetre,coulomb per square millimetre,,REC20,false
+A36,cubic centimetre per mole,cubic centimetre per mole,,REC20,false
+A37,cubic decimetre per mole,cubic decimetre per mole,,REC20,false
+A38,cubic metre per coulomb,cubic metre per coulomb,,REC20,false
+A39,cubic metre per kilogram,cubic metre per kilogram,,REC20,false
+A4,ampere per square centimetre,ampere per square centimetre,,REC20,false
+A40,cubic metre per mole,cubic metre per mole,,REC20,false
+A41,ampere per square metre,ampere per square metre,,REC20,false
+A42,curie per kilogram,curie per kilogram,,REC20,false
+A43,deadweight tonnage,deadweight tonnage,,REC20,false
+A44,decalitre,decalitre,,REC20,false
+A45,decametre,decametre,,REC20,false
+A47,decitex,decitex,,REC20,false
+A48,degree Rankine,degree Rankine,,REC20,false
+A49,denier,denier,,REC20,false
+A5,ampere square metre,ampere square metre,,REC20,false
+A50,dyne second per cubic centimetre,dyne second per cubic centimetre,D,REC20,false
+A51,dyne second per centimetre,dyne second per centimetre,D,REC20,false
+A52,dyne second per centimetre to the fifth power,dyne second per centimetre to the fifth power,D,REC20,false
+A53,electronvolt,electronvolt,,REC20,false
+A54,electronvolt per metre,electronvolt per metre,,REC20,false
+A55,electronvolt square metre,electronvolt square metre,,REC20,false
+A56,electronvolt square metre per kilogram,electronvolt square metre per kilogram,,REC20,false
+A57,erg,erg,D,REC20,false
+A58,erg per centimetre,erg per centimetre,D,REC20,false
+A59,8-part cloud cover,8-part cloud cover,,REC20,false
+A6,ampere per square metre kelvin squared,ampere per square metre kelvin squared,,REC20,false
+A60,erg per cubic centimetre,erg per cubic centimetre,D,REC20,false
+A61,erg per gram,erg per gram,D,REC20,false
+A62,erg per gram second,erg per gram second,D,REC20,false
+A63,erg per second,erg per second,D,REC20,false
+A64,erg per second square centimetre,erg per second square centimetre,D,REC20,false
+A65,erg per square centimetre second,erg per square centimetre second,D,REC20,false
+A66,erg square centimetre,erg square centimetre,D,REC20,false
+A67,erg square centimetre per gram,erg square centimetre per gram,D,REC20,false
+A68,exajoule,exajoule,,REC20,false
+A69,farad per metre,farad per metre,,REC20,false
+A7,ampere per square millimetre,ampere per square millimetre,,REC20,false
+A70,femtojoule,femtojoule,,REC20,false
+A71,femtometre,femtometre,,REC20,false
+A73,foot per second squared,foot per second squared,,REC20,false
+A74,foot pound-force per second,foot pound-force per second,,REC20,false
+A75,freight ton,freight ton,,REC20,false
+A76,gal,gal,,REC20,false
+A77,Gaussian CGS (Centimetre-Gram-Second system) unit of displacement,Gaussian CGS (Centimetre-Gram-Second system) unit of displacement,D,REC20,false
+A78,Gaussian CGS (Centimetre-Gram-Second system) unit of electric current,Gaussian CGS (Centimetre-Gram-Second system) unit of electric current,D,REC20,false
+A79,Gaussian CGS (Centimetre-Gram-Second system) unit of electric charge,Gaussian CGS (Centimetre-Gram-Second system) unit of electric charge,D,REC20,false
+A8,ampere second,ampere second,,REC20,false
+A80,Gaussian CGS (Centimetre-Gram-Second system) unit of electric field strength,Gaussian CGS (Centimetre-Gram-Second system) unit of electric field strength,D,REC20,false
+A81,Gaussian CGS (Centimetre-Gram-Second system) unit of electric polarization,Gaussian CGS (Centimetre-Gram-Second system) unit of electric polarization,D,REC20,false
+A82,Gaussian CGS (Centimetre-Gram-Second system) unit of electric potential,Gaussian CGS (Centimetre-Gram-Second system) unit of electric potential,D,REC20,false
+A83,Gaussian CGS (Centimetre-Gram-Second system) unit of magnetization,Gaussian CGS (Centimetre-Gram-Second system) unit of magnetization,D,REC20,false
+A84,gigacoulomb per cubic metre,gigacoulomb per cubic metre,,REC20,false
+A85,gigaelectronvolt,gigaelectronvolt,,REC20,false
+A86,gigahertz,gigahertz,,REC20,false
+A87,gigaohm,gigaohm,,REC20,false
+A88,gigaohm metre,gigaohm metre,,REC20,false
+A89,gigapascal,gigapascal,,REC20,false
+A9,rate,rate,,REC20,false
+A90,gigawatt,gigawatt,,REC20,false
+A91,gon,gon,,REC20,false
+A93,gram per cubic metre,gram per cubic metre,,REC20,false
+A94,gram per mole,gram per mole,,REC20,false
+A95,gray,gray,,REC20,false
+A96,gray per second,gray per second,,REC20,false
+A97,hectopascal,hectopascal,,REC20,false
+A98,henry per metre,henry per metre,,REC20,false
+A99,bit,bit,,REC20,false
+AA,ball,ball,,REC20,false
+AB,bulk pack,bulk pack,,REC20,false
+ACR,acre,acre,,REC20,false
+ACT,activity,activity,,REC20,false
+AD,byte,byte,,REC20,false
+AE,ampere per metre,ampere per metre,,REC20,false
+AH,additional minute,additional minute,,REC20,false
+AI,average minute per call,average minute per call,,REC20,false
+AJ,cop,cop,X,REC20,false
+AK,fathom,fathom,,REC20,false
+AL,access line,access line,,REC20,false
+AM,ampoule,ampoule,X,REC20,false
+AMH,ampere hour,ampere hour,,REC20,false
+AMP,ampere,ampere,,REC20,false
+ANN,year,year,,REC20,false
+AP,aluminium pound only,aluminium pound only,X,REC20,false
+APZ,troy ounce or apothecary ounce,troy ounce or apothecary ounce,,REC20,false
+AQ,anti-hemophilic factor (AHF) unit,anti-hemophilic factor (AHF) unit,,REC20,false
+AR,suppository,suppository,X,REC20,false
+ARE,are,are,D,REC20,false
+AS,assortment,assortment,,REC20,false
+ASM,alcoholic strength by mass,alcoholic strength by mass,,REC20,false
+ASU,alcoholic strength by volume,alcoholic strength by volume,,REC20,false
+ATM,standard atmosphere,standard atmosphere,,REC20,false
+ATT,technical atmosphere,technical atmosphere,D,REC20,false
+AV,capsule,capsule,X,REC20,false
+AW,powder filled vial,powder filled vial,X,REC20,false
+AWG,american wire gauge,american wire gauge,,REC20,false
+AY,assembly,assembly,,REC20,false
+AZ,British thermal unit (international table) per pound,British thermal unit (international table) per pound,,REC20,false
+B0,Btu per cubic foot,Btu per cubic foot,X,REC20,false
+B1,barrel (US) per day,barrel (US) per day,,REC20,false
+B10,bit per second,bit per second,,REC20,false
+B11,joule per kilogram kelvin,joule per kilogram kelvin,,REC20,false
+B12,joule per metre,joule per metre,,REC20,false
+B13,joule per square metre,joule per square metre,,REC20,false
+B14,joule per metre to the fourth power,joule per metre to the fourth power,,REC20,false
+B15,joule per mole,joule per mole,,REC20,false
+B16,joule per mole kelvin,joule per mole kelvin,,REC20,false
+B17,credit,credit,,REC20,false
+B18,joule second,joule second,,REC20,false
+B19,digit,digit,,REC20,false
+B2,bunk,bunk,X,REC20,false
+B20,joule square metre per kilogram,joule square metre per kilogram,,REC20,false
+B21,kelvin per watt,kelvin per watt,,REC20,false
+B22,kiloampere,kiloampere,,REC20,false
+B23,kiloampere per square metre,kiloampere per square metre,,REC20,false
+B24,kiloampere per metre,kiloampere per metre,,REC20,false
+B25,kilobecquerel per kilogram,kilobecquerel per kilogram,,REC20,false
+B26,kilocoulomb,kilocoulomb,,REC20,false
+B27,kilocoulomb per cubic metre,kilocoulomb per cubic metre,,REC20,false
+B28,kilocoulomb per square metre,kilocoulomb per square metre,,REC20,false
+B29,kiloelectronvolt,kiloelectronvolt,,REC20,false
+B3,batting pound,batting pound,,REC20,false
+B30,gibibit,gibibit,,REC20,false
+B31,kilogram metre per second,kilogram metre per second,,REC20,false
+B32,kilogram metre squared,kilogram metre squared,,REC20,false
+B33,kilogram metre squared per second,kilogram metre squared per second,,REC20,false
+B34,kilogram per cubic decimetre,kilogram per cubic decimetre,,REC20,false
+B35,kilogram per litre,kilogram per litre,,REC20,false
+B36,calorie (thermochemical) per gram,calorie (thermochemical) per gram,D,REC20,false
+B37,kilogram-force,kilogram-force,D,REC20,false
+B38,kilogram-force metre,kilogram-force metre,D,REC20,false
+B39,kilogram-force metre per second,kilogram-force metre per second,D,REC20,false
+B4,"barrel, imperial","barrel, imperial",,REC20,false
+B40,kilogram-force per square metre,kilogram-force per square metre,D,REC20,false
+B41,kilojoule per kelvin,kilojoule per kelvin,,REC20,false
+B42,kilojoule per kilogram,kilojoule per kilogram,,REC20,false
+B43,kilojoule per kilogram kelvin,kilojoule per kilogram kelvin,,REC20,false
+B44,kilojoule per mole,kilojoule per mole,,REC20,false
+B45,kilomole,kilomole,,REC20,false
+B46,kilomole per cubic metre,kilomole per cubic metre,,REC20,false
+B47,kilonewton,kilonewton,,REC20,false
+B48,kilonewton metre,kilonewton metre,,REC20,false
+B49,kiloohm,kiloohm,,REC20,false
+B5,billet,billet,X,REC20,false
+B50,kiloohm metre,kiloohm metre,,REC20,false
+B51,kilopond,kilopond,D,REC20,false
+B52,kilosecond,kilosecond,,REC20,false
+B53,kilosiemens,kilosiemens,,REC20,false
+B54,kilosiemens per metre,kilosiemens per metre,,REC20,false
+B55,kilovolt per metre,kilovolt per metre,,REC20,false
+B56,kiloweber per metre,kiloweber per metre,,REC20,false
+B57,light year,light year,,REC20,false
+B58,litre per mole,litre per mole,,REC20,false
+B59,lumen hour,lumen hour,,REC20,false
+B6,bun,bun,X,REC20,false
+B60,lumen per square metre,lumen per square metre,,REC20,false
+B61,lumen per watt,lumen per watt,,REC20,false
+B62,lumen second,lumen second,,REC20,false
+B63,lux hour,lux hour,,REC20,false
+B64,lux second,lux second,,REC20,false
+B65,maxwell,maxwell,D,REC20,false
+B66,megaampere per square metre,megaampere per square metre,,REC20,false
+B67,megabecquerel per kilogram,megabecquerel per kilogram,,REC20,false
+B68,gigabit,gigabit,,REC20,false
+B69,megacoulomb per cubic metre,megacoulomb per cubic metre,,REC20,false
+B7,cycle,cycle,,REC20,false
+B70,megacoulomb per square metre,megacoulomb per square metre,,REC20,false
+B71,megaelectronvolt,megaelectronvolt,,REC20,false
+B72,megagram per cubic metre,megagram per cubic metre,,REC20,false
+B73,meganewton,meganewton,,REC20,false
+B74,meganewton metre,meganewton metre,,REC20,false
+B75,megaohm,megaohm,,REC20,false
+B76,megaohm metre,megaohm metre,,REC20,false
+B77,megasiemens per metre,megasiemens per metre,,REC20,false
+B78,megavolt,megavolt,,REC20,false
+B79,megavolt per metre,megavolt per metre,,REC20,false
+B8,joule per cubic metre,joule per cubic metre,,REC20,false
+B80,gigabit per second,gigabit per second,,REC20,false
+B81,reciprocal metre squared reciprocal second,reciprocal metre squared reciprocal second,,REC20,false
+B82,inch per linear foot,inch per linear foot,,REC20,false
+B83,metre to the fourth power,metre to the fourth power,,REC20,false
+B84,microampere,microampere,,REC20,false
+B85,microbar,microbar,,REC20,false
+B86,microcoulomb,microcoulomb,,REC20,false
+B87,microcoulomb per cubic metre,microcoulomb per cubic metre,,REC20,false
+B88,microcoulomb per square metre,microcoulomb per square metre,,REC20,false
+B89,microfarad per metre,microfarad per metre,,REC20,false
+B9,batt,batt,X,REC20,false
+B90,microhenry,microhenry,,REC20,false
+B91,microhenry per metre,microhenry per metre,,REC20,false
+B92,micronewton,micronewton,,REC20,false
+B93,micronewton metre,micronewton metre,,REC20,false
+B94,microohm,microohm,,REC20,false
+B95,microohm metre,microohm metre,,REC20,false
+B96,micropascal,micropascal,,REC20,false
+B97,microradian,microradian,,REC20,false
+B98,microsecond,microsecond,,REC20,false
+B99,microsiemens,microsiemens,,REC20,false
+BAR,bar [unit of pressure],bar [unit of pressure],,REC20,false
+BB,base box,base box,,REC20,false
+BD,board,board,X,REC20,false
+BE,bundle,bundle,X,REC20,false
+BFT,board foot,board foot,,REC20,false
+BG,BOLSA,bag,X,REC20,true
+BH,brush,brush,X,REC20,false
+BHP,brake horse power,brake horse power,,REC20,false
+BIL,billion (EUR),billion (EUR),,REC20,false
+BJ,BALDE,bucket,X,REC20,true
+BK,basket,basket,X,REC20,false
+BL,bale,bale,X,REC20,false
+BLD,dry barrel (US),dry barrel (US),,REC20,false
+BLL,barrel (US),barrel (US),,REC20,false
+BO,BOTELLAS,bottle,X,REC20,true
+BP,hundred board foot,hundred board foot,,REC20,false
+BPM,beats per minute,beats per minute,,REC20,false
+BQL,becquerel,becquerel,,REC20,false
+BR,bar [unit of packaging],bar [unit of packaging],X,REC20,false
+BT,bolt,bolt,X,REC20,false
+BTU,British thermal unit (international table),British thermal unit (international table),,REC20,false
+BUA,bushel (US),bushel (US),,REC20,false
+BUI,bushel (UK),bushel (UK),,REC20,false
+BW,base weight,base weight,X,REC20,false
+BX,CAJA,box,X,REC20,true
+BZ,million BTUs,million BTUs,X,REC20,false
+C0,call,call,,REC20,false
+C1,composite product pound (total weight),composite product pound (total weight),X,REC20,false
+C10,millifarad,millifarad,,REC20,false
+C11,milligal,milligal,,REC20,false
+C12,milligram per metre,milligram per metre,,REC20,false
+C13,milligray,milligray,,REC20,false
+C14,millihenry,millihenry,,REC20,false
+C15,millijoule,millijoule,,REC20,false
+C16,millimetre per second,millimetre per second,,REC20,false
+C17,millimetre squared per second,millimetre squared per second,,REC20,false
+C18,millimole,millimole,,REC20,false
+C19,mole per kilogram,mole per kilogram,,REC20,false
+C2,carset,carset,X,REC20,false
+C20,millinewton,millinewton,,REC20,false
+C21,kibibit,kibibit,,REC20,false
+C22,millinewton per metre,millinewton per metre,,REC20,false
+C23,milliohm metre,milliohm metre,,REC20,false
+C24,millipascal second,millipascal second,,REC20,false
+C25,milliradian,milliradian,,REC20,false
+C26,millisecond,millisecond,,REC20,false
+C27,millisiemens,millisiemens,,REC20,false
+C28,millisievert,millisievert,,REC20,false
+C29,millitesla,millitesla,,REC20,false
+C3,microvolt per metre,microvolt per metre,,REC20,false
+C30,millivolt per metre,millivolt per metre,,REC20,false
+C31,milliwatt,milliwatt,,REC20,false
+C32,milliwatt per square metre,milliwatt per square metre,,REC20,false
+C33,milliweber,milliweber,,REC20,false
+C34,mole,mole,,REC20,false
+C35,mole per cubic decimetre,mole per cubic decimetre,,REC20,false
+C36,mole per cubic metre,mole per cubic metre,,REC20,false
+C37,kilobit,kilobit,,REC20,false
+C38,mole per litre,mole per litre,,REC20,false
+C39,nanoampere,nanoampere,,REC20,false
+C4,carload,carload,X,REC20,false
+C40,nanocoulomb,nanocoulomb,,REC20,false
+C41,nanofarad,nanofarad,,REC20,false
+C42,nanofarad per metre,nanofarad per metre,,REC20,false
+C43,nanohenry,nanohenry,,REC20,false
+C44,nanohenry per metre,nanohenry per metre,,REC20,false
+C45,nanometre,nanometre,,REC20,false
+C46,nanoohm metre,nanoohm metre,,REC20,false
+C47,nanosecond,nanosecond,,REC20,false
+C48,nanotesla,nanotesla,,REC20,false
+C49,nanowatt,nanowatt,,REC20,false
+C5,cost,cost,X,REC20,false
+C50,neper,neper,,REC20,false
+C51,neper per second,neper per second,,REC20,false
+C52,picometre,picometre,,REC20,false
+C53,newton metre second,newton metre second,,REC20,false
+C54,newton metre squared per kilogram squared,newton metre squared per kilogram squared,,REC20,false
+C55,newton per square metre,newton per square metre,,REC20,false
+C56,newton per square millimetre,newton per square millimetre,,REC20,false
+C57,newton second,newton second,,REC20,false
+C58,newton second per metre,newton second per metre,,REC20,false
+C59,octave,octave,,REC20,false
+C6,cell,cell,X,REC20,false
+C60,ohm centimetre,ohm centimetre,,REC20,false
+C61,ohm metre,ohm metre,,REC20,false
+C62,one,one,,REC20,false
+C63,parsec,parsec,,REC20,false
+C64,pascal per kelvin,pascal per kelvin,,REC20,false
+C65,pascal second,pascal second,,REC20,false
+C66,pascal second per cubic metre,pascal second per cubic metre,,REC20,false
+C67,pascal second per metre,pascal second per metre,,REC20,false
+C68,petajoule,petajoule,,REC20,false
+C69,phon,phon,,REC20,false
+C7,centipoise,centipoise,,REC20,false
+C70,picoampere,picoampere,,REC20,false
+C71,picocoulomb,picocoulomb,,REC20,false
+C72,picofarad per metre,picofarad per metre,,REC20,false
+C73,picohenry,picohenry,,REC20,false
+C74,kilobit per second,kilobit per second,,REC20,false
+C75,picowatt,picowatt,,REC20,false
+C76,picowatt per square metre,picowatt per square metre,,REC20,false
+C77,pound gage,pound gage,X,REC20,false
+C78,pound-force,pound-force,,REC20,false
+C79,kilovolt ampere hour,kilovolt ampere hour,,REC20,false
+C8,millicoulomb per kilogram,millicoulomb per kilogram,,REC20,false
+C80,rad,rad,,REC20,false
+C81,radian,radian,,REC20,false
+C82,radian square metre per mole,radian square metre per mole,,REC20,false
+C83,radian square metre per kilogram,radian square metre per kilogram,,REC20,false
+C84,radian per metre,radian per metre,,REC20,false
+C85,reciprocal angstrom,reciprocal angstrom,,REC20,false
+C86,reciprocal cubic metre,reciprocal cubic metre,,REC20,false
+C87,reciprocal cubic metre per second,reciprocal cubic metre per second,,REC20,false
+C88,reciprocal electron volt per cubic metre,reciprocal electron volt per cubic metre,,REC20,false
+C89,reciprocal henry,reciprocal henry,,REC20,false
+C9,coil group,coil group,,REC20,false
+C90,reciprocal joule per cubic metre,reciprocal joule per cubic metre,,REC20,false
+C91,reciprocal kelvin or kelvin to the power minus one,reciprocal kelvin or kelvin to the power minus one,,REC20,false
+C92,reciprocal metre,reciprocal metre,,REC20,false
+C93,reciprocal square metre,reciprocal square metre,,REC20,false
+C94,reciprocal minute,reciprocal minute,,REC20,false
+C95,reciprocal mole,reciprocal mole,,REC20,false
+C96,reciprocal pascal or pascal to the power minus one,reciprocal pascal or pascal to the power minus one,,REC20,false
+C97,reciprocal second,reciprocal second,,REC20,false
+C98,reciprocal second per cubic metre,reciprocal second per cubic metre,X,REC20,false
+C99,reciprocal second per metre squared,reciprocal second per metre squared,,REC20,false
+CA,LATAS,can,X,REC20,true
+CCT,carrying capacity in metric ton,carrying capacity in metric ton,,REC20,false
+CDL,candela,candela,,REC20,false
+CEL,degree Celsius,degree Celsius,,REC20,false
+CEN,hundred,hundred,,REC20,false
+CG,card,card,,REC20,false
+CGM,centigram,centigram,,REC20,false
+CH,container,container,X,REC20,false
+CJ,CONOS,cone,X,REC20,true
+CK,connector,connector,X,REC20,false
+CKG,coulomb per kilogram,coulomb per kilogram,,REC20,false
+CL,coil,coil,X,REC20,false
+CLF,hundred leave,hundred leave,,REC20,false
+CLT,centilitre,centilitre,,REC20,false
+CMK,square centimetre,square centimetre,,REC20,false
+CMQ,cubic centimetre,cubic centimetre,,REC20,false
+CMT,centimetre,centimetre,,REC20,false
+CNP,hundred pack,hundred pack,,REC20,false
+CNT,cental (UK),cental (UK),,REC20,false
+CO,carboy,carboy,X,REC20,false
+COU,coulomb,coulomb,,REC20,false
+CQ,cartridge,cartridge,X,REC20,false
+CR,crate,crate,X,REC20,false
+CS,case,case,X,REC20,false
+CT,CARTONES,carton,X,REC20,true
+CTG,content gram,content gram,,REC20,false
+CTM,metric carat,metric carat,,REC20,false
+CTN,content ton (metric),content ton (metric),,REC20,false
+CU,cup,cup,X,REC20,false
+CUR,curie,curie,,REC20,false
+CV,cover,cover,X,REC20,false
+CWA,hundred pound (cwt) / hundred weight (US),hundred pound (cwt) / hundred weight (US),,REC20,false
+CWI,hundred weight (UK),hundred weight (UK),,REC20,false
+CY,CILINDRO,cylinder,X,REC20,true
+CZ,combo,combo,X,REC20,false
+D03,kilowatt hour per hour,kilowatt hour per hour,,REC20,false
+D04,lot [unit of weight],lot [unit of weight],,REC20,false
+D1,reciprocal second per steradian,reciprocal second per steradian,,REC20,false
+D10,siemens per metre,siemens per metre,,REC20,false
+D11,mebibit,mebibit,,REC20,false
+D12,siemens square metre per mole,siemens square metre per mole,,REC20,false
+D13,sievert,sievert,,REC20,false
+D14,thousand linear yard,thousand linear yard,X,REC20,false
+D15,sone,sone,,REC20,false
+D16,square centimetre per erg,square centimetre per erg,,REC20,false
+D17,square centimetre per steradian erg,square centimetre per steradian erg,,REC20,false
+D18,metre kelvin,metre kelvin,,REC20,false
+D19,square metre kelvin per watt,square metre kelvin per watt,,REC20,false
+D2,reciprocal second per steradian metre squared,reciprocal second per steradian metre squared,,REC20,false
+D20,square metre per joule,square metre per joule,,REC20,false
+D21,square metre per kilogram,square metre per kilogram,,REC20,false
+D22,square metre per mole,square metre per mole,,REC20,false
+D23,pen gram (protein),pen gram (protein),,REC20,false
+D24,square metre per steradian,square metre per steradian,,REC20,false
+D25,square metre per steradian joule,square metre per steradian joule,,REC20,false
+D26,square metre per volt second,square metre per volt second,,REC20,false
+D27,steradian,steradian,,REC20,false
+D28,syphon,syphon,X,REC20,false
+D29,terahertz,terahertz,,REC20,false
+D30,terajoule,terajoule,,REC20,false
+D31,terawatt,terawatt,,REC20,false
+D32,terawatt hour,terawatt hour,,REC20,false
+D33,tesla,tesla,,REC20,false
+D34,tex,tex,,REC20,false
+D35,calorie (thermochemical),calorie (thermochemical),D,REC20,false
+D36,megabit,megabit,,REC20,false
+D37,calorie (thermochemical) per gram kelvin,calorie (thermochemical) per gram kelvin,D,REC20,false
+D38,calorie (thermochemical) per second centimetre kelvin,calorie (thermochemical) per second centimetre kelvin,D,REC20,false
+D39,calorie (thermochemical) per second square centimetre kelvin,calorie (thermochemical) per second square centimetre kelvin,D,REC20,false
+D40,thousand litre,thousand litre,X,REC20,false
+D41,tonne per cubic metre,tonne per cubic metre,,REC20,false
+D42,tropical year,tropical year,,REC20,false
+D43,unified atomic mass unit,unified atomic mass unit,,REC20,false
+D44,var,var,,REC20,false
+D45,volt squared per kelvin squared,volt squared per kelvin squared,,REC20,false
+D46,volt - ampere,volt - ampere,,REC20,false
+D47,volt per centimetre,volt per centimetre,,REC20,false
+D48,volt per kelvin,volt per kelvin,,REC20,false
+D49,millivolt per kelvin,millivolt per kelvin,,REC20,false
+D5,kilogram per square centimetre,kilogram per square centimetre,,REC20,false
+D50,volt per metre,volt per metre,,REC20,false
+D51,volt per millimetre,volt per millimetre,,REC20,false
+D52,watt per kelvin,watt per kelvin,,REC20,false
+D53,watt per metre kelvin,watt per metre kelvin,,REC20,false
+D54,watt per square metre,watt per square metre,,REC20,false
+D55,watt per square metre kelvin,watt per square metre kelvin,,REC20,false
+D56,watt per square metre kelvin to the fourth power,watt per square metre kelvin to the fourth power,,REC20,false
+D57,watt per steradian,watt per steradian,,REC20,false
+D58,watt per steradian square metre,watt per steradian square metre,,REC20,false
+D59,weber per metre,weber per metre,,REC20,false
+D6,roentgen per second,roentgen per second,,REC20,false
+D60,weber per millimetre,weber per millimetre,,REC20,false
+D61,minute [unit of angle],minute [unit of angle],,REC20,false
+D62,second [unit of angle],second [unit of angle],,REC20,false
+D63,book,book,,REC20,false
+D64,block,block,X,REC20,false
+D65,round,round,,REC20,false
+D66,cassette,cassette,X,REC20,false
+D67,dollar per hour,dollar per hour,X,REC20,false
+D68,number of words,number of words,,REC20,false
+D69,inch to the fourth power,inch to the fourth power,,REC20,false
+D7,sandwich,sandwich,X,REC20,false
+D70,calorie (international table),calorie (international table),D,REC20,false
+D71,calorie (international table) per second centimetre kelvin,calorie (international table) per second centimetre kelvin,D,REC20,false
+D72,calorie (international table) per second square centimetre kelvin,calorie (international table) per second square centimetre kelvin,D,REC20,false
+D73,joule square metre,joule square metre,,REC20,false
+D74,kilogram per mole,kilogram per mole,,REC20,false
+D75,calorie (international table) per gram,calorie (international table) per gram,D,REC20,false
+D76,calorie (international table) per gram kelvin,calorie (international table) per gram kelvin,D,REC20,false
+D77,megacoulomb,megacoulomb,,REC20,false
+D78,megajoule per second,megajoule per second,,REC20,false
+D79,beam,beam,X,REC20,false
+D8,draize score,draize score,X,REC20,false
+D80,microwatt,microwatt,,REC20,false
+D81,microtesla,microtesla,,REC20,false
+D82,microvolt,microvolt,,REC20,false
+D83,millinewton metre,millinewton metre,,REC20,false
+D85,microwatt per square metre,microwatt per square metre,,REC20,false
+D86,millicoulomb,millicoulomb,,REC20,false
+D87,millimole per kilogram,millimole per kilogram,,REC20,false
+D88,millicoulomb per cubic metre,millicoulomb per cubic metre,,REC20,false
+D89,millicoulomb per square metre,millicoulomb per square metre,,REC20,false
+D9,dyne per square centimetre,dyne per square centimetre,D,REC20,false
+D90,cubic metre (net),cubic metre (net),X,REC20,false
+D91,rem,rem,,REC20,false
+D92,band,band,X,REC20,false
+D93,second per cubic metre,second per cubic metre,,REC20,false
+D94,second per cubic metre radian,second per cubic metre radian,,REC20,false
+D95,joule per gram,joule per gram,,REC20,false
+D96,pound gross,pound gross,X,REC20,false
+D97,pallet/unit load,pallet/unit load,X,REC20,false
+D98,mass pound,mass pound,X,REC20,false
+D99,sleeve,sleeve,X,REC20,false
+DAA,decare,decare,,REC20,false
+DAD,ten day,ten day,,REC20,false
+DAY,day,day,,REC20,false
+DB,dry pound,dry pound,,REC20,false
+DC,disk (disc),disk (disc),X,REC20,false
+DD,degree [unit of angle],degree [unit of angle],,REC20,false
+DE,deal,deal,X,REC20,false
+DEC,decade,decade,,REC20,false
+DG,decigram,decigram,,REC20,false
+DI,dispenser,dispenser,X,REC20,false
+DJ,decagram,decagram,,REC20,false
+DLT,decilitre,decilitre,,REC20,false
+DMA,cubic decametre,cubic decametre,,REC20,false
+DMK,square decimetre,square decimetre,,REC20,false
+DMO,standard kilolitre,standard kilolitre,,REC20,false
+DMQ,cubic decimetre,cubic decimetre,,REC20,false
+DMT,decimetre,decimetre,,REC20,false
+DN,decinewton metre,decinewton metre,,REC20,false
+DPC,dozen piece,dozen piece,,REC20,false
+DPR,dozen pair,dozen pair,,REC20,false
+DPT,displacement tonnage,displacement tonnage,,REC20,false
+DQ,data record,data record,X,REC20,false
+DR,drum,drum,X,REC20,false
+DRA,dram (US),dram (US),,REC20,false
+DRI,dram (UK),dram (UK),,REC20,false
+DRL,dozen roll,dozen roll,,REC20,false
+DRM,drachm (UK),drachm (UK),X,REC20,false
+DS,display,display,X,REC20,false
+DT,dry ton,dry ton,,REC20,false
+DTN,decitonne,decitonne,,REC20,false
+DU,dyne,dyne,D,REC20,false
+DWT,pennyweight,pennyweight,,REC20,false
+DX,dyne per centimetre,dyne per centimetre,D,REC20,false
+DY,directory book,directory book,X,REC20,false
+DZN,dozen,dozen,,REC20,false
+DZP,dozen pack,dozen pack,,REC20,false
+E01,newton per square centimetre,newton per square centimetre,,REC20,false
+E07,megawatt hour per hour,megawatt hour per hour,,REC20,false
+E08,megawatt per hertz,megawatt per hertz,,REC20,false
+E09,milliampere hour,milliampere hour,,REC20,false
+E10,degree day,degree day,,REC20,false
+E11,gigacalorie,gigacalorie,D,REC20,false
+E12,mille,mille,,REC20,false
+E14,kilocalorie (international table),kilocalorie (international table),,REC20,false
+E15,kilocalorie (thermochemical) per hour,kilocalorie (thermochemical) per hour,,REC20,false
+E16,million Btu(IT) per hour,million Btu(IT) per hour,,REC20,false
+E17,cubic foot per second,cubic foot per second,,REC20,false
+E18,tonne per hour,tonne per hour,,REC20,false
+E19,ping,ping,,REC20,false
+E2,belt,belt,X,REC20,false
+E20,megabit per second,megabit per second,,REC20,false
+E21,shares,shares,,REC20,false
+E22,TEU,TEU,,REC20,false
+E23,tyre,tyre,,REC20,false
+E25,active unit,active unit,,REC20,false
+E27,dose,dose,,REC20,false
+E28,air dry ton,air dry ton,,REC20,false
+E3,trailer,trailer,X,REC20,false
+E30,strand,strand,,REC20,false
+E31,square metre per litre,square metre per litre,,REC20,false
+E32,litre per hour,litre per hour,,REC20,false
+E33,foot per thousand,foot per thousand,,REC20,false
+E34,gigabyte,gigabyte,,REC20,false
+E35,terabyte,terabyte,,REC20,false
+E36,petabyte,petabyte,,REC20,false
+E37,pixel,pixel,,REC20,false
+E38,megapixel,megapixel,,REC20,false
+E39,dots per inch,dots per inch,,REC20,false
+E4,gross kilogram,gross kilogram,,REC20,false
+E40,part per hundred thousand,part per hundred thousand,,REC20,false
+E41,kilogram-force per square millimetre,kilogram-force per square millimetre,,REC20,false
+E42,kilogram-force per square centimetre,kilogram-force per square centimetre,,REC20,false
+E43,joule per square centimetre,joule per square centimetre,,REC20,false
+E44,kilogram-force metre per square centimetre,kilogram-force metre per square centimetre,,REC20,false
+E45,milliohm,milliohm,,REC20,false
+E46,kilowatt hour per cubic metre,kilowatt hour per cubic metre,,REC20,false
+E47,kilowatt hour per kelvin,kilowatt hour per kelvin,,REC20,false
+E48,service unit,service unit,,REC20,false
+E49,working day,working day,,REC20,false
+E5,metric long ton,metric long ton,X,REC20,false
+E50,accounting unit,accounting unit,,REC20,false
+E51,job,job,,REC20,false
+E52,run foot,run foot,,REC20,false
+E53,test,test,,REC20,false
+E54,trip,trip,,REC20,false
+E55,use,use,,REC20,false
+E56,well,well,,REC20,false
+E57,zone,zone,,REC20,false
+E58,exabit per second,exabit per second,,REC20,false
+E59,exbibyte,exbibyte,,REC20,false
+E60,pebibyte,pebibyte,,REC20,false
+E61,tebibyte,tebibyte,,REC20,false
+E62,gibibyte,gibibyte,,REC20,false
+E63,mebibyte,mebibyte,,REC20,false
+E64,kibibyte,kibibyte,,REC20,false
+E65,exbibit per metre,exbibit per metre,,REC20,false
+E66,exbibit per square metre,exbibit per square metre,,REC20,false
+E67,exbibit per cubic metre,exbibit per cubic metre,,REC20,false
+E68,gigabyte per second,gigabyte per second,,REC20,false
+E69,gibibit per metre,gibibit per metre,,REC20,false
+E70,gibibit per square metre,gibibit per square metre,,REC20,false
+E71,gibibit per cubic metre,gibibit per cubic metre,,REC20,false
+E72,kibibit per metre,kibibit per metre,,REC20,false
+E73,kibibit per square metre,kibibit per square metre,,REC20,false
+E74,kibibit per cubic metre,kibibit per cubic metre,,REC20,false
+E75,mebibit per metre,mebibit per metre,,REC20,false
+E76,mebibit per square metre,mebibit per square metre,,REC20,false
+E77,mebibit per cubic metre,mebibit per cubic metre,,REC20,false
+E78,petabit,petabit,,REC20,false
+E79,petabit per second,petabit per second,,REC20,false
+E80,pebibit per metre,pebibit per metre,,REC20,false
+E81,pebibit per square metre,pebibit per square metre,,REC20,false
+E82,pebibit per cubic metre,pebibit per cubic metre,,REC20,false
+E83,terabit,terabit,,REC20,false
+E84,terabit per second,terabit per second,,REC20,false
+E85,tebibit per metre,tebibit per metre,,REC20,false
+E86,tebibit per cubic metre,tebibit per cubic metre,,REC20,false
+E87,tebibit per square metre,tebibit per square metre,,REC20,false
+E88,bit per metre,bit per metre,,REC20,false
+E89,bit per square metre,bit per square metre,,REC20,false
+E90,reciprocal centimetre,reciprocal centimetre,,REC20,false
+E91,reciprocal day,reciprocal day,,REC20,false
+E92,cubic decimetre per hour,cubic decimetre per hour,,REC20,false
+E93,kilogram per hour,kilogram per hour,,REC20,false
+E94,kilomole per second,kilomole per second,,REC20,false
+E95,mole per second,mole per second,,REC20,false
+E96,degree per second,degree per second,,REC20,false
+E97,millimetre per degree Celcius metre,millimetre per degree Celcius metre,,REC20,false
+E98,degree Celsius per kelvin,degree Celsius per kelvin,,REC20,false
+E99,hectopascal per bar,hectopascal per bar,,REC20,false
+EA,each,each,,REC20,false
+EB,electronic mail box,electronic mail box,,REC20,false
+EC,each per month,each per month,X,REC20,false
+EP,eleven pack,eleven pack,X,REC20,false
+EQ,equivalent gallon,equivalent gallon,,REC20,false
+EV,envelope,envelope,X,REC20,false
+F01,bit per cubic metre,bit per cubic metre,,REC20,false
+F02,kelvin per kelvin,kelvin per kelvin,,REC20,false
+F03,kilopascal per bar,kilopascal per bar,,REC20,false
+F04,millibar per bar,millibar per bar,,REC20,false
+F05,megapascal per bar,megapascal per bar,,REC20,false
+F06,poise per bar,poise per bar,,REC20,false
+F07,pascal per bar,pascal per bar,,REC20,false
+F08,milliampere per inch,milliampere per inch,,REC20,false
+F1,thousand cubic foot per day,thousand cubic foot per day,X,REC20,false
+F10,kelvin per hour,kelvin per hour,,REC20,false
+F11,kelvin per minute,kelvin per minute,,REC20,false
+F12,kelvin per second,kelvin per second,,REC20,false
+F13,slug,slug,,REC20,false
+F14,gram per kelvin,gram per kelvin,,REC20,false
+F15,kilogram per kelvin,kilogram per kelvin,,REC20,false
+F16,milligram per kelvin,milligram per kelvin,,REC20,false
+F17,pound-force per foot,pound-force per foot,,REC20,false
+F18,kilogram square centimetre,kilogram square centimetre,,REC20,false
+F19,kilogram square millimetre,kilogram square millimetre,,REC20,false
+F20,pound inch squared,pound inch squared,,REC20,false
+F21,pound-force inch,pound-force inch,,REC20,false
+F22,pound-force foot per ampere,pound-force foot per ampere,,REC20,false
+F23,gram per cubic decimetre,gram per cubic decimetre,,REC20,false
+F24,kilogram per kilomol,kilogram per kilomol,,REC20,false
+F25,gram per hertz,gram per hertz,,REC20,false
+F26,gram per day,gram per day,,REC20,false
+F27,gram per hour,gram per hour,,REC20,false
+F28,gram per minute,gram per minute,,REC20,false
+F29,gram per second,gram per second,,REC20,false
+F30,kilogram per day,kilogram per day,,REC20,false
+F31,kilogram per minute,kilogram per minute,,REC20,false
+F32,milligram per day,milligram per day,,REC20,false
+F33,milligram per minute,milligram per minute,,REC20,false
+F34,milligram per second,milligram per second,,REC20,false
+F35,gram per day kelvin,gram per day kelvin,,REC20,false
+F36,gram per hour kelvin,gram per hour kelvin,,REC20,false
+F37,gram per minute kelvin,gram per minute kelvin,,REC20,false
+F38,gram per second kelvin,gram per second kelvin,,REC20,false
+F39,kilogram per day kelvin,kilogram per day kelvin,,REC20,false
+F40,kilogram per hour kelvin,kilogram per hour kelvin,,REC20,false
+F41,kilogram per minute kelvin,kilogram per minute kelvin,,REC20,false
+F42,kilogram per second kelvin,kilogram per second kelvin,,REC20,false
+F43,milligram per day kelvin,milligram per day kelvin,,REC20,false
+F44,milligram per hour kelvin,milligram per hour kelvin,,REC20,false
+F45,milligram per minute kelvin,milligram per minute kelvin,,REC20,false
+F46,milligram per second kelvin,milligram per second kelvin,,REC20,false
+F47,newton per millimetre,newton per millimetre,,REC20,false
+F48,pound-force per inch,pound-force per inch,,REC20,false
+F49,rod [unit of distance],rod [unit of distance],,REC20,false
+F50,micrometre per kelvin,micrometre per kelvin,,REC20,false
+F51,centimetre per kelvin,centimetre per kelvin,,REC20,false
+F52,metre per kelvin,metre per kelvin,,REC20,false
+F53,millimetre per kelvin,millimetre per kelvin,,REC20,false
+F54,milliohm per metre,milliohm per metre,,REC20,false
+F55,ohm per mile (statute mile),ohm per mile (statute mile),,REC20,false
+F56,ohm per kilometre,ohm per kilometre,,REC20,false
+F57,milliampere per pound-force per square inch,milliampere per pound-force per square inch,,REC20,false
+F58,reciprocal bar,reciprocal bar,,REC20,false
+F59,milliampere per bar,milliampere per bar,,REC20,false
+F60,degree Celsius per bar,degree Celsius per bar,,REC20,false
+F61,kelvin per bar,kelvin per bar,,REC20,false
+F62,gram per day bar,gram per day bar,,REC20,false
+F63,gram per hour bar,gram per hour bar,,REC20,false
+F64,gram per minute bar,gram per minute bar,,REC20,false
+F65,gram per second bar,gram per second bar,,REC20,false
+F66,kilogram per day bar,kilogram per day bar,,REC20,false
+F67,kilogram per hour bar,kilogram per hour bar,,REC20,false
+F68,kilogram per minute bar,kilogram per minute bar,,REC20,false
+F69,kilogram per second bar,kilogram per second bar,,REC20,false
+F70,milligram per day bar,milligram per day bar,,REC20,false
+F71,milligram per hour bar,milligram per hour bar,,REC20,false
+F72,milligram per minute bar,milligram per minute bar,,REC20,false
+F73,milligram per second bar,milligram per second bar,,REC20,false
+F74,gram per bar,gram per bar,,REC20,false
+F75,milligram per bar,milligram per bar,,REC20,false
+F76,milliampere per millimetre,milliampere per millimetre,,REC20,false
+F77,pascal second per kelvin,pascal second per kelvin,,REC20,false
+F78,inch of water,inch of water,,REC20,false
+F79,inch of mercury,inch of mercury,,REC20,false
+F80,water horse power,water horse power,,REC20,false
+F81,bar per kelvin,bar per kelvin,,REC20,false
+F82,hectopascal per kelvin,hectopascal per kelvin,,REC20,false
+F83,kilopascal per kelvin,kilopascal per kelvin,,REC20,false
+F84,millibar per kelvin,millibar per kelvin,,REC20,false
+F85,megapascal per kelvin,megapascal per kelvin,,REC20,false
+F86,poise per kelvin,poise per kelvin,,REC20,false
+F87,volt per litre minute,volt per litre minute,,REC20,false
+F88,newton centimetre,newton centimetre,,REC20,false
+F89,newton metre per degree,newton metre per degree,,REC20,false
+F9,fibre per cubic centimetre of air,fibre per cubic centimetre of air,X,REC20,false
+F90,newton metre per ampere,newton metre per ampere,,REC20,false
+F91,bar litre per second,bar litre per second,,REC20,false
+F92,bar cubic metre per second,bar cubic metre per second,,REC20,false
+F93,hectopascal litre per second,hectopascal litre per second,,REC20,false
+F94,hectopascal cubic metre per second,hectopascal cubic metre per second,,REC20,false
+F95,millibar litre per second,millibar litre per second,,REC20,false
+F96,millibar cubic metre per second,millibar cubic metre per second,,REC20,false
+F97,megapascal litre per second,megapascal litre per second,,REC20,false
+F98,megapascal cubic metre per second,megapascal cubic metre per second,,REC20,false
+F99,pascal litre per second,pascal litre per second,,REC20,false
+FAH,degree Fahrenheit,degree Fahrenheit,,REC20,false
+FAR,farad,farad,,REC20,false
+FB,field,field,X,REC20,false
+FBM,fibre metre,fibre metre,,REC20,false
+FC,thousand cubic foot,thousand cubic foot,,REC20,false
+FD,million particle per cubic foot,million particle per cubic foot,X,REC20,false
+FE,track foot,track foot,X,REC20,false
+FF,hundred cubic metre,hundred cubic metre,,REC20,false
+FG,transdermal patch,transdermal patch,X,REC20,false
+FH,micromole,micromole,,REC20,false
+FIT,failures in time,failures in time,,REC20,false
+FL,flake ton,flake ton,,REC20,false
+FM,million cubic foot,million cubic foot,X,REC20,false
+FOT,foot,foot,,REC20,false
+FP,pound per square foot,pound per square foot,,REC20,false
+FR,foot per minute,foot per minute,,REC20,false
+FS,foot per second,foot per second,,REC20,false
+FTK,square foot,square foot,,REC20,false
+FTQ,cubic foot,cubic foot,,REC20,false
+G01,pascal cubic metre per second,pascal cubic metre per second,,REC20,false
+G04,centimetre per bar,centimetre per bar,,REC20,false
+G05,metre per bar,metre per bar,,REC20,false
+G06,millimetre per bar,millimetre per bar,,REC20,false
+G08,square inch per second,square inch per second,,REC20,false
+G09,square metre per second kelvin,square metre per second kelvin,,REC20,false
+G10,stokes per kelvin,stokes per kelvin,,REC20,false
+G11,gram per cubic centimetre bar,gram per cubic centimetre bar,,REC20,false
+G12,gram per cubic decimetre bar,gram per cubic decimetre bar,,REC20,false
+G13,gram per litre bar,gram per litre bar,,REC20,false
+G14,gram per cubic metre bar,gram per cubic metre bar,,REC20,false
+G15,gram per millilitre bar,gram per millilitre bar,,REC20,false
+G16,kilogram per cubic centimetre bar,kilogram per cubic centimetre bar,,REC20,false
+G17,kilogram per litre bar,kilogram per litre bar,,REC20,false
+G18,kilogram per cubic metre bar,kilogram per cubic metre bar,,REC20,false
+G19,newton metre per kilogram,newton metre per kilogram,,REC20,false
+G2,US gallon per minute,US gallon per minute,,REC20,false
+G20,pound-force foot per pound,pound-force foot per pound,,REC20,false
+G21,cup [unit of volume],cup [unit of volume],,REC20,false
+G23,peck,peck,,REC20,false
+G24,tablespoon (US),tablespoon (US),,REC20,false
+G25,teaspoon (US),teaspoon (US),,REC20,false
+G26,stere,stere,,REC20,false
+G27,cubic centimetre per kelvin,cubic centimetre per kelvin,,REC20,false
+G28,litre per kelvin,litre per kelvin,,REC20,false
+G29,cubic metre per kelvin,cubic metre per kelvin,,REC20,false
+G3,Imperial gallon per minute,Imperial gallon per minute,,REC20,false
+G30,millilitre per kelvin,millilitre per kelvin,,REC20,false
+G31,kilogram per cubic centimetre,kilogram per cubic centimetre,,REC20,false
+G32,ounce (avoirdupois) per cubic yard,ounce (avoirdupois) per cubic yard,,REC20,false
+G33,gram per cubic centimetre kelvin,gram per cubic centimetre kelvin,,REC20,false
+G34,gram per cubic decimetre kelvin,gram per cubic decimetre kelvin,,REC20,false
+G35,gram per litre kelvin,gram per litre kelvin,,REC20,false
+G36,gram per cubic metre kelvin,gram per cubic metre kelvin,,REC20,false
+G37,gram per millilitre kelvin,gram per millilitre kelvin,,REC20,false
+G38,kilogram per cubic centimetre kelvin,kilogram per cubic centimetre kelvin,,REC20,false
+G39,kilogram per litre kelvin,kilogram per litre kelvin,,REC20,false
+G40,kilogram per cubic metre kelvin,kilogram per cubic metre kelvin,,REC20,false
+G41,square metre per second bar,square metre per second bar,,REC20,false
+G42,microsiemens per centimetre,microsiemens per centimetre,,REC20,false
+G43,microsiemens per metre,microsiemens per metre,,REC20,false
+G44,nanosiemens per centimetre,nanosiemens per centimetre,,REC20,false
+G45,nanosiemens per metre,nanosiemens per metre,,REC20,false
+G46,stokes per bar,stokes per bar,,REC20,false
+G47,cubic centimetre per day,cubic centimetre per day,,REC20,false
+G48,cubic centimetre per hour,cubic centimetre per hour,,REC20,false
+G49,cubic centimetre per minute,cubic centimetre per minute,,REC20,false
+G50,gallon (US) per hour,gallon (US) per hour,,REC20,false
+G51,litre per second,litre per second,,REC20,false
+G52,cubic metre per day,cubic metre per day,,REC20,false
+G53,cubic metre per minute,cubic metre per minute,,REC20,false
+G54,millilitre per day,millilitre per day,,REC20,false
+G55,millilitre per hour,millilitre per hour,,REC20,false
+G56,cubic inch per hour,cubic inch per hour,,REC20,false
+G57,cubic inch per minute,cubic inch per minute,,REC20,false
+G58,cubic inch per second,cubic inch per second,,REC20,false
+G59,milliampere per litre minute,milliampere per litre minute,,REC20,false
+G60,volt per bar,volt per bar,,REC20,false
+G61,cubic centimetre per day kelvin,cubic centimetre per day kelvin,,REC20,false
+G62,cubic centimetre per hour kelvin,cubic centimetre per hour kelvin,,REC20,false
+G63,cubic centimetre per minute kelvin,cubic centimetre per minute kelvin,,REC20,false
+G64,cubic centimetre per second kelvin,cubic centimetre per second kelvin,,REC20,false
+G65,litre per day kelvin,litre per day kelvin,,REC20,false
+G66,litre per hour kelvin,litre per hour kelvin,,REC20,false
+G67,litre per minute kelvin,litre per minute kelvin,,REC20,false
+G68,litre per second kelvin,litre per second kelvin,,REC20,false
+G69,cubic metre per day kelvin,cubic metre per day kelvin,,REC20,false
+G7,microfiche sheet,microfiche sheet,X,REC20,false
+G70,cubic metre per hour kelvin,cubic metre per hour kelvin,,REC20,false
+G71,cubic metre per minute kelvin,cubic metre per minute kelvin,,REC20,false
+G72,cubic metre per second kelvin,cubic metre per second kelvin,,REC20,false
+G73,millilitre per day kelvin,millilitre per day kelvin,,REC20,false
+G74,millilitre per hour kelvin,millilitre per hour kelvin,,REC20,false
+G75,millilitre per minute kelvin,millilitre per minute kelvin,,REC20,false
+G76,millilitre per second kelvin,millilitre per second kelvin,,REC20,false
+G77,millimetre to the fourth power,millimetre to the fourth power,,REC20,false
+G78,cubic centimetre per day bar,cubic centimetre per day bar,,REC20,false
+G79,cubic centimetre per hour bar,cubic centimetre per hour bar,,REC20,false
+G80,cubic centimetre per minute bar,cubic centimetre per minute bar,,REC20,false
+G81,cubic centimetre per second bar,cubic centimetre per second bar,,REC20,false
+G82,litre per day bar,litre per day bar,,REC20,false
+G83,litre per hour bar,litre per hour bar,,REC20,false
+G84,litre per minute bar,litre per minute bar,,REC20,false
+G85,litre per second bar,litre per second bar,,REC20,false
+G86,cubic metre per day bar,cubic metre per day bar,,REC20,false
+G87,cubic metre per hour bar,cubic metre per hour bar,,REC20,false
+G88,cubic metre per minute bar,cubic metre per minute bar,,REC20,false
+G89,cubic metre per second bar,cubic metre per second bar,,REC20,false
+G90,millilitre per day bar,millilitre per day bar,,REC20,false
+G91,millilitre per hour bar,millilitre per hour bar,,REC20,false
+G92,millilitre per minute bar,millilitre per minute bar,,REC20,false
+G93,millilitre per second bar,millilitre per second bar,,REC20,false
+G94,cubic centimetre per bar,cubic centimetre per bar,,REC20,false
+G95,litre per bar,litre per bar,,REC20,false
+G96,cubic metre per bar,cubic metre per bar,,REC20,false
+G97,millilitre per bar,millilitre per bar,,REC20,false
+G98,microhenry per kiloohm,microhenry per kiloohm,,REC20,false
+G99,microhenry per ohm,microhenry per ohm,,REC20,false
+GB,gallon (US) per day,gallon (US) per day,,REC20,false
+GBQ,gigabecquerel,gigabecquerel,,REC20,false
+GC,gram per 100 gram,gram per 100 gram,X,REC20,false
+GD,gross barrel,gross barrel,X,REC20,false
+GDW,"gram, dry weight","gram, dry weight",,REC20,false
+GE,pound per gallon (US),pound per gallon (US),,REC20,false
+GF,gram per metre (gram per 100 centimetres),gram per metre (gram per 100 centimetres),,REC20,false
+GFI,gram of fissile isotope,gram of fissile isotope,,REC20,false
+GGR,great gross,great gross,,REC20,false
+GH,half gallon (US),half gallon (US),X,REC20,false
+GIA,gill (US),gill (US),,REC20,false
+GIC,"gram, including container","gram, including container",,REC20,false
+GII,gill (UK),gill (UK),,REC20,false
+GIP,"gram, including inner packaging","gram, including inner packaging",,REC20,false
+GJ,gram per millilitre,gram per millilitre,,REC20,false
+GK,gram per kilogram,gram per kilogram,X,REC20,false
+GL,gram per litre,gram per litre,,REC20,false
+GLD,dry gallon (US),dry gallon (US),,REC20,false
+GLI,gallon (UK),gallon (UK),,REC20,false
+GLL,gallon (US),gallon (US),,REC20,false
+GM,gram per square metre,gram per square metre,,REC20,false
+GN,gross gallon,gross gallon,X,REC20,false
+GO,milligram per square metre,milligram per square metre,,REC20,false
+GP,milligram per cubic metre,milligram per cubic metre,,REC20,false
+GQ,microgram per cubic metre,microgram per cubic metre,,REC20,false
+GRM,GRAMO,gram,,REC20,true
+GRN,grain,grain,,REC20,false
+GRO,gross,gross,,REC20,false
+GRT,gross register ton,gross register ton,D,REC20,false
+GT,gross ton,gross ton,D,REC20,false
+GV,gigajoule,gigajoule,,REC20,false
+GW,gallon per thousand cubic foot,gallon per thousand cubic foot,X,REC20,false
+GWH,gigawatt hour,gigawatt hour,,REC20,false
+GY,gross yard,gross yard,X,REC20,false
+GZ,gage system,gage system,X,REC20,false
+H03,henry per kiloohm,henry per kiloohm,,REC20,false
+H04,henry per ohm,henry per ohm,,REC20,false
+H05,millihenry per kiloohm,millihenry per kiloohm,,REC20,false
+H06,millihenry per ohm,millihenry per ohm,,REC20,false
+H07,pascal second per bar,pascal second per bar,,REC20,false
+H08,microbecquerel,microbecquerel,,REC20,false
+H09,reciprocal year,reciprocal year,,REC20,false
+H1,half page – electronic,half page – electronic,X,REC20,false
+H10,reciprocal hour,reciprocal hour,,REC20,false
+H11,reciprocal month,reciprocal month,,REC20,false
+H12,degree Celsius per hour,degree Celsius per hour,,REC20,false
+H13,degree Celsius per minute,degree Celsius per minute,,REC20,false
+H14,degree Celsius per second,degree Celsius per second,,REC20,false
+H15,square centimetre per gram,square centimetre per gram,,REC20,false
+H16,square decametre,square decametre,,REC20,false
+H18,square hectometre,square hectometre,,REC20,false
+H19,cubic hectometre,cubic hectometre,,REC20,false
+H2,half litre,half litre,X,REC20,false
+H20,cubic kilometre,cubic kilometre,,REC20,false
+H21,blank,blank,,REC20,false
+H22,volt square inch per pound-force,volt square inch per pound-force,,REC20,false
+H23,volt per inch,volt per inch,,REC20,false
+H24,volt per microsecond,volt per microsecond,,REC20,false
+H25,percent per kelvin,percent per kelvin,,REC20,false
+H26,ohm per metre,ohm per metre,,REC20,false
+H27,degree per metre,degree per metre,,REC20,false
+H28,microfarad per kilometre,microfarad per kilometre,,REC20,false
+H29,microgram per litre,microgram per litre,,REC20,false
+H30,square micrometre (square micron),square micrometre (square micron),,REC20,false
+H31,ampere per kilogram,ampere per kilogram,,REC20,false
+H32,ampere squared second,ampere squared second,,REC20,false
+H33,farad per kilometre,farad per kilometre,,REC20,false
+H34,hertz metre,hertz metre,,REC20,false
+H35,kelvin metre per watt,kelvin metre per watt,,REC20,false
+H36,megaohm per kilometre,megaohm per kilometre,,REC20,false
+H37,megaohm per metre,megaohm per metre,,REC20,false
+H38,megaampere,megaampere,,REC20,false
+H39,megahertz kilometre,megahertz kilometre,,REC20,false
+H40,newton per ampere,newton per ampere,,REC20,false
+H41,"newton metre watt to the power minus 0,5","newton metre watt to the power minus 0,5",,REC20,false
+H42,pascal per metre,pascal per metre,,REC20,false
+H43,siemens per centimetre,siemens per centimetre,,REC20,false
+H44,teraohm,teraohm,,REC20,false
+H45,volt second per metre,volt second per metre,,REC20,false
+H46,volt per second,volt per second,,REC20,false
+H47,watt per cubic metre,watt per cubic metre,,REC20,false
+H48,attofarad,attofarad,,REC20,false
+H49,centimetre per hour,centimetre per hour,,REC20,false
+H50,reciprocal cubic centimetre,reciprocal cubic centimetre,,REC20,false
+H51,decibel per kilometre,decibel per kilometre,,REC20,false
+H52,decibel per metre,decibel per metre,,REC20,false
+H53,kilogram per bar,kilogram per bar,,REC20,false
+H54,kilogram per cubic decimetre kelvin,kilogram per cubic decimetre kelvin,,REC20,false
+H55,kilogram per cubic decimetre bar,kilogram per cubic decimetre bar,,REC20,false
+H56,kilogram per square metre second,kilogram per square metre second,,REC20,false
+H57,inch per two pi radiant,inch per two pi radiant,,REC20,false
+H58,metre per volt second,metre per volt second,,REC20,false
+H59,square metre per newton,square metre per newton,,REC20,false
+H60,cubic metre per cubic metre,cubic metre per cubic metre,,REC20,false
+H61,millisiemens per centimetre,millisiemens per centimetre,,REC20,false
+H62,millivolt per minute,millivolt per minute,,REC20,false
+H63,milligram per square centimetre,milligram per square centimetre,,REC20,false
+H64,milligram per gram,milligram per gram,,REC20,false
+H65,millilitre per cubic metre,millilitre per cubic metre,,REC20,false
+H66,millimetre per year,millimetre per year,,REC20,false
+H67,millimetre per hour,millimetre per hour,,REC20,false
+H68,millimole per gram,millimole per gram,,REC20,false
+H69,picopascal per kilometre,picopascal per kilometre,,REC20,false
+H70,picosecond,picosecond,,REC20,false
+H71,percent per month,percent per month,,REC20,false
+H72,percent per hectobar,percent per hectobar,,REC20,false
+H73,percent per decakelvin,percent per decakelvin,,REC20,false
+H74,watt per metre,watt per metre,,REC20,false
+H75,decapascal,decapascal,,REC20,false
+H76,gram per millimetre,gram per millimetre,,REC20,false
+H77,module width,module width,,REC20,false
+H78,conventional centimetre of water,conventional centimetre of water,D,REC20,false
+H79,French gauge,French gauge,,REC20,false
+H80,rack unit,rack unit,,REC20,false
+H81,millimetre per minute,millimetre per minute,,REC20,false
+H82,big point,big point,,REC20,false
+H83,litre per kilogram,litre per kilogram,,REC20,false
+H84,gram millimetre,gram millimetre,,REC20,false
+H85,reciprocal week,reciprocal week,,REC20,false
+H87,piece,piece,,REC20,false
+H88,megaohm kilometre,megaohm kilometre,,REC20,false
+H89,percent per ohm,percent per ohm,,REC20,false
+H90,percent per degree,percent per degree,,REC20,false
+H91,percent per ten thousand,percent per ten thousand,,REC20,false
+H92,percent per one hundred thousand,percent per one hundred thousand,,REC20,false
+H93,percent per hundred,percent per hundred,,REC20,false
+H94,percent per thousand,percent per thousand,,REC20,false
+H95,percent per volt,percent per volt,,REC20,false
+H96,percent per bar,percent per bar,,REC20,false
+H98,percent per inch,percent per inch,,REC20,false
+H99,percent per metre,percent per metre,,REC20,false
+HA,hank,hank,,REC20,false
+HAR,hectare,hectare,D,REC20,false
+HBA,hectobar,hectobar,,REC20,false
+HBX,hundred boxes,hundred boxes,,REC20,false
+HC,hundred count,hundred count,,REC20,false
+HD,half dozen,half dozen,X,REC20,false
+HDW,"hundred kilogram, dry weight","hundred kilogram, dry weight",,REC20,false
+HE,hundredth of a carat,hundredth of a carat,X,REC20,false
+HEA,head,head,,REC20,false
+HF,hundred foot,hundred foot,X,REC20,false
+HGM,hectogram,hectogram,,REC20,false
+HH,hundred cubic foot,hundred cubic foot,,REC20,false
+HI,hundred sheet,hundred sheet,X,REC20,false
+HIU,hundred international unit,hundred international unit,,REC20,false
+HJ,metric horse power,metric horse power,D,REC20,false
+HK,hundred kilogram,hundred kilogram,X,REC20,false
+HKM,"hundred kilogram, net mass","hundred kilogram, net mass",,REC20,false
+HL,hundred foot (linear),hundred foot (linear),X,REC20,false
+HLT,hectolitre,hectolitre,,REC20,false
+HM,mile per hour (statute mile),mile per hour (statute mile),,REC20,false
+HMQ,million cubic metre,million cubic metre,,REC20,false
+HMT,hectometre,hectometre,,REC20,false
+HN,conventional millimetre of mercury,conventional millimetre of mercury,D,REC20,false
+HO,hundred troy ounce,hundred troy ounce,X,REC20,false
+HP,conventional millimetre of water,conventional millimetre of water,D,REC20,false
+HPA,hectolitre of pure alcohol,hectolitre of pure alcohol,,REC20,false
+HS,hundred square foot,hundred square foot,X,REC20,false
+HT,half hour,half hour,X,REC20,false
+HTZ,hertz,hertz,,REC20,false
+HUR,hour,hour,,REC20,false
+HY,hundred yard,hundred yard,X,REC20,false
+IA,inch pound (pound inch),inch pound (pound inch),,REC20,false
+IC,count per inch,count per inch,X,REC20,false
+IE,person,person,,REC20,false
+IF,inches of water,inches of water,X,REC20,false
+II,column inch,column inch,X,REC20,false
+IL,inch per minute,inch per minute,X,REC20,false
+IM,impression,impression,X,REC20,false
+INH,inch,inch,,REC20,false
+INK,square inch,square inch,,REC20,false
+INQ,cubic inch,cubic inch,,REC20,false
+IP,insurance policy,insurance policy,X,REC20,false
+ISD,international sugar degree,international sugar degree,,REC20,false
+IT,count per centimetre,count per centimetre,X,REC20,false
+IU,inch per second,inch per second,,REC20,false
+IUG,international unit per gram,international unit per gram,+,REC20,false
+IV,inch per second squared,inch per second squared,,REC20,false
+J10,percent per millimetre,percent per millimetre,,REC20,false
+J12,per mille per psi,per mille per psi,,REC20,false
+J13,degree API,degree API,,REC20,false
+J14,degree Baume (origin scale),degree Baume (origin scale),,REC20,false
+J15,degree Baume (US heavy),degree Baume (US heavy),,REC20,false
+J16,degree Baume (US light),degree Baume (US light),,REC20,false
+J17,degree Balling,degree Balling,,REC20,false
+J18,degree Brix,degree Brix,,REC20,false
+J19,degree Fahrenheit hour square foot per British thermal unit (thermochemical),degree Fahrenheit hour square foot per British thermal unit (thermochemical),,REC20,false
+J2,joule per kilogram,joule per kilogram,,REC20,false
+J20,degree Fahrenheit per kelvin,degree Fahrenheit per kelvin,,REC20,false
+J21,degree Fahrenheit per bar,degree Fahrenheit per bar,,REC20,false
+J22,degree Fahrenheit hour square foot per British thermal unit (international table),degree Fahrenheit hour square foot per British thermal unit (international table),,REC20,false
+J23,degree Fahrenheit per hour,degree Fahrenheit per hour,,REC20,false
+J24,degree Fahrenheit per minute,degree Fahrenheit per minute,,REC20,false
+J25,degree Fahrenheit per second,degree Fahrenheit per second,,REC20,false
+J26,reciprocal degree Fahrenheit,reciprocal degree Fahrenheit,,REC20,false
+J27,degree Oechsle,degree Oechsle,,REC20,false
+J28,degree Rankine per hour,degree Rankine per hour,,REC20,false
+J29,degree Rankine per minute,degree Rankine per minute,,REC20,false
+J30,degree Rankine per second,degree Rankine per second,,REC20,false
+J31,degree Twaddell,degree Twaddell,,REC20,false
+J32,micropoise,micropoise,,REC20,false
+J33,microgram per kilogram,microgram per kilogram,,REC20,false
+J34,microgram per cubic metre kelvin,microgram per cubic metre kelvin,,REC20,false
+J35,microgram per cubic metre bar,microgram per cubic metre bar,,REC20,false
+J36,microlitre per litre,microlitre per litre,,REC20,false
+J38,baud,baud,,REC20,false
+J39,British thermal unit (mean),British thermal unit (mean),,REC20,false
+J40,British thermal unit (international table) foot per hour square foot degree Fahrenheit,British thermal unit (international table) foot per hour square foot degree Fahrenheit,,REC20,false
+J41,British thermal unit (international table) inch per hour square foot degree Fahrenheit,British thermal unit (international table) inch per hour square foot degree Fahrenheit,,REC20,false
+J42,British thermal unit (international table) inch per second square foot degree Fahrenheit,British thermal unit (international table) inch per second square foot degree Fahrenheit,,REC20,false
+J43,British thermal unit (international table) per pound degree Fahrenheit,British thermal unit (international table) per pound degree Fahrenheit,,REC20,false
+J44,British thermal unit (international table) per minute,British thermal unit (international table) per minute,,REC20,false
+J45,British thermal unit (international table) per second,British thermal unit (international table) per second,,REC20,false
+J46,British thermal unit (thermochemical) foot per hour square foot degree Fahrenheit,British thermal unit (thermochemical) foot per hour square foot degree Fahrenheit,,REC20,false
+J47,British thermal unit (thermochemical) per hour,British thermal unit (thermochemical) per hour,,REC20,false
+J48,British thermal unit (thermochemical) inch per hour square foot degree Fahrenheit,British thermal unit (thermochemical) inch per hour square foot degree Fahrenheit,,REC20,false
+J49,British thermal unit (thermochemical) inch per second square foot degree Fahrenheit,British thermal unit (thermochemical) inch per second square foot degree Fahrenheit,,REC20,false
+J50,British thermal unit (thermochemical) per pound degree Fahrenheit,British thermal unit (thermochemical) per pound degree Fahrenheit,,REC20,false
+J51,British thermal unit (thermochemical) per minute,British thermal unit (thermochemical) per minute,,REC20,false
+J52,British thermal unit (thermochemical) per second,British thermal unit (thermochemical) per second,,REC20,false
+J53,coulomb square metre per kilogram,coulomb square metre per kilogram,,REC20,false
+J54,megabaud,megabaud,,REC20,false
+J55,watt second,watt second,,REC20,false
+J56,bar per bar,bar per bar,,REC20,false
+J57,barrel (UK petroleum),barrel (UK petroleum),,REC20,false
+J58,barrel (UK petroleum) per minute,barrel (UK petroleum) per minute,,REC20,false
+J59,barrel (UK petroleum) per day,barrel (UK petroleum) per day,,REC20,false
+J60,barrel (UK petroleum) per hour,barrel (UK petroleum) per hour,,REC20,false
+J61,barrel (UK petroleum) per second,barrel (UK petroleum) per second,,REC20,false
+J62,barrel (US petroleum) per hour,barrel (US petroleum) per hour,,REC20,false
+J63,barrel (US petroleum) per second,barrel (US petroleum) per second,,REC20,false
+J64,bushel (UK) per day,bushel (UK) per day,,REC20,false
+J65,bushel (UK) per hour,bushel (UK) per hour,,REC20,false
+J66,bushel (UK) per minute,bushel (UK) per minute,,REC20,false
+J67,bushel (UK) per second,bushel (UK) per second,,REC20,false
+J68,bushel (US dry) per day,bushel (US dry) per day,,REC20,false
+J69,bushel (US dry) per hour,bushel (US dry) per hour,,REC20,false
+J70,bushel (US dry) per minute,bushel (US dry) per minute,,REC20,false
+J71,bushel (US dry) per second,bushel (US dry) per second,,REC20,false
+J72,centinewton metre,centinewton metre,,REC20,false
+J73,centipoise per kelvin,centipoise per kelvin,,REC20,false
+J74,centipoise per bar,centipoise per bar,,REC20,false
+J75,calorie (mean),calorie (mean),,REC20,false
+J76,calorie (international table) per gram degree Celsius,calorie (international table) per gram degree Celsius,,REC20,false
+J78,calorie (thermochemical) per centimetre second degree Celsius,calorie (thermochemical) per centimetre second degree Celsius,,REC20,false
+J79,calorie (thermochemical) per gram degree Celsius,calorie (thermochemical) per gram degree Celsius,,REC20,false
+J81,calorie (thermochemical) per minute,calorie (thermochemical) per minute,,REC20,false
+J82,calorie (thermochemical) per second,calorie (thermochemical) per second,,REC20,false
+J83,clo,clo,,REC20,false
+J84,centimetre per second kelvin,centimetre per second kelvin,,REC20,false
+J85,centimetre per second bar,centimetre per second bar,,REC20,false
+J87,cubic centimetre per cubic metre,cubic centimetre per cubic metre,,REC20,false
+J89,centimetre of mercury,centimetre of mercury,D,REC20,false
+J90,cubic decimetre per day,cubic decimetre per day,,REC20,false
+J91,cubic decimetre per cubic metre,cubic decimetre per cubic metre,,REC20,false
+J92,cubic decimetre per minute,cubic decimetre per minute,,REC20,false
+J93,cubic decimetre per second,cubic decimetre per second,,REC20,false
+J94,dyne centimetre,dyne centimetre,D,REC20,false
+J95,ounce (UK fluid) per day,ounce (UK fluid) per day,,REC20,false
+J96,ounce (UK fluid) per hour,ounce (UK fluid) per hour,,REC20,false
+J97,ounce (UK fluid) per minute,ounce (UK fluid) per minute,,REC20,false
+J98,ounce (UK fluid) per second,ounce (UK fluid) per second,,REC20,false
+J99,ounce (US fluid) per day,ounce (US fluid) per day,,REC20,false
+JB,jumbo,jumbo,X,REC20,false
+JE,joule per kelvin,joule per kelvin,,REC20,false
+JG,jug,jug,X,REC20,false
+JK,megajoule per kilogram,megajoule per kilogram,,REC20,false
+JM,megajoule per cubic metre,megajoule per cubic metre,,REC20,false
+JNT,pipeline joint,pipeline joint,,REC20,false
+JO,joint,joint,X,REC20,false
+JOU,joule,joule,,REC20,false
+JPS,hundred metre,hundred metre,,REC20,false
+JR,jar,jar,X,REC20,false
+JWL,number of jewels,number of jewels,,REC20,false
+K1,kilowatt demand,kilowatt demand,,REC20,false
+K10,ounce (US fluid) per hour,ounce (US fluid) per hour,,REC20,false
+K11,ounce (US fluid) per minute,ounce (US fluid) per minute,,REC20,false
+K12,ounce (US fluid) per second,ounce (US fluid) per second,,REC20,false
+K13,foot per degree Fahrenheit,foot per degree Fahrenheit,,REC20,false
+K14,foot per hour,foot per hour,,REC20,false
+K15,foot pound-force per hour,foot pound-force per hour,,REC20,false
+K16,foot pound-force per minute,foot pound-force per minute,,REC20,false
+K17,foot per psi,foot per psi,,REC20,false
+K18,foot per second degree Fahrenheit,foot per second degree Fahrenheit,,REC20,false
+K19,foot per second psi,foot per second psi,,REC20,false
+K2,kilovolt ampere reactive demand,kilovolt ampere reactive demand,,REC20,false
+K20,reciprocal cubic foot,reciprocal cubic foot,,REC20,false
+K21,cubic foot per degree Fahrenheit,cubic foot per degree Fahrenheit,,REC20,false
+K22,cubic foot per day,cubic foot per day,,REC20,false
+K23,cubic foot per psi,cubic foot per psi,,REC20,false
+K24,foot of water,foot of water,D,REC20,false
+K25,foot of mercury,foot of mercury,D,REC20,false
+K26,gallon (UK) per day,gallon (UK) per day,,REC20,false
+K27,gallon (UK) per hour,gallon (UK) per hour,,REC20,false
+K28,gallon (UK) per second,gallon (UK) per second,,REC20,false
+K3,kilovolt ampere reactive hour,kilovolt ampere reactive hour,,REC20,false
+K30,gallon (US liquid) per second,gallon (US liquid) per second,,REC20,false
+K31,gram-force per square centimetre,gram-force per square centimetre,,REC20,false
+K32,gill (UK) per day,gill (UK) per day,,REC20,false
+K33,gill (UK) per hour,gill (UK) per hour,,REC20,false
+K34,gill (UK) per minute,gill (UK) per minute,,REC20,false
+K35,gill (UK) per second,gill (UK) per second,,REC20,false
+K36,gill (US) per day,gill (US) per day,,REC20,false
+K37,gill (US) per hour,gill (US) per hour,,REC20,false
+K38,gill (US) per minute,gill (US) per minute,,REC20,false
+K39,gill (US) per second,gill (US) per second,,REC20,false
+K40,standard acceleration of free fall,standard acceleration of free fall,,REC20,false
+K41,grain per gallon (US),grain per gallon (US),,REC20,false
+K42,horsepower (boiler),horsepower (boiler),,REC20,false
+K43,horsepower (electric),horsepower (electric),,REC20,false
+K45,inch per degree Fahrenheit,inch per degree Fahrenheit,,REC20,false
+K46,inch per psi,inch per psi,,REC20,false
+K47,inch per second degree Fahrenheit,inch per second degree Fahrenheit,,REC20,false
+K48,inch per second psi,inch per second psi,,REC20,false
+K49,reciprocal cubic inch,reciprocal cubic inch,,REC20,false
+K5,kilovolt ampere (reactive),kilovolt ampere (reactive),D,REC20,false
+K50,kilobaud,kilobaud,,REC20,false
+K51,kilocalorie (mean),kilocalorie (mean),,REC20,false
+K52,kilocalorie (international table) per hour metre degree Celsius,kilocalorie (international table) per hour metre degree Celsius,,REC20,false
+K53,kilocalorie (thermochemical),kilocalorie (thermochemical),,REC20,false
+K54,kilocalorie (thermochemical) per minute,kilocalorie (thermochemical) per minute,,REC20,false
+K55,kilocalorie (thermochemical) per second,kilocalorie (thermochemical) per second,,REC20,false
+K58,kilomole per hour,kilomole per hour,,REC20,false
+K59,kilomole per cubic metre kelvin,kilomole per cubic metre kelvin,,REC20,false
+K6,kilolitre,kilolitre,,REC20,false
+K60,kilomole per cubic metre bar,kilomole per cubic metre bar,,REC20,false
+K61,kilomole per minute,kilomole per minute,,REC20,false
+K62,litre per litre,litre per litre,,REC20,false
+K63,reciprocal litre,reciprocal litre,,REC20,false
+K64,pound (avoirdupois) per degree Fahrenheit,pound (avoirdupois) per degree Fahrenheit,,REC20,false
+K65,pound (avoirdupois) square foot,pound (avoirdupois) square foot,,REC20,false
+K66,pound (avoirdupois) per day,pound (avoirdupois) per day,,REC20,false
+K67,pound per foot hour,pound per foot hour,,REC20,false
+K68,pound per foot second,pound per foot second,,REC20,false
+K69,pound (avoirdupois) per cubic foot degree Fahrenheit,pound (avoirdupois) per cubic foot degree Fahrenheit,,REC20,false
+K70,pound (avoirdupois) per cubic foot psi,pound (avoirdupois) per cubic foot psi,,REC20,false
+K71,pound (avoirdupois) per gallon (UK),pound (avoirdupois) per gallon (UK),,REC20,false
+K73,pound (avoirdupois) per hour degree Fahrenheit,pound (avoirdupois) per hour degree Fahrenheit,,REC20,false
+K74,pound (avoirdupois) per hour psi,pound (avoirdupois) per hour psi,,REC20,false
+K75,pound (avoirdupois) per cubic inch degree Fahrenheit,pound (avoirdupois) per cubic inch degree Fahrenheit,,REC20,false
+K76,pound (avoirdupois) per cubic inch psi,pound (avoirdupois) per cubic inch psi,,REC20,false
+K77,pound (avoirdupois) per psi,pound (avoirdupois) per psi,,REC20,false
+K78,pound (avoirdupois) per minute,pound (avoirdupois) per minute,,REC20,false
+K79,pound (avoirdupois) per minute degree Fahrenheit,pound (avoirdupois) per minute degree Fahrenheit,,REC20,false
+K80,pound (avoirdupois) per minute psi,pound (avoirdupois) per minute psi,,REC20,false
+K81,pound (avoirdupois) per second,pound (avoirdupois) per second,,REC20,false
+K82,pound (avoirdupois) per second degree Fahrenheit,pound (avoirdupois) per second degree Fahrenheit,,REC20,false
+K83,pound (avoirdupois) per second psi,pound (avoirdupois) per second psi,,REC20,false
+K84,pound per cubic yard,pound per cubic yard,,REC20,false
+K85,pound-force per square foot,pound-force per square foot,,REC20,false
+K86,pound-force per square inch degree Fahrenheit,pound-force per square inch degree Fahrenheit,,REC20,false
+K87,psi cubic inch per second,psi cubic inch per second,,REC20,false
+K88,psi litre per second,psi litre per second,,REC20,false
+K89,psi cubic metre per second,psi cubic metre per second,,REC20,false
+K90,psi cubic yard per second,psi cubic yard per second,,REC20,false
+K91,pound-force second per square foot,pound-force second per square foot,,REC20,false
+K92,pound-force second per square inch,pound-force second per square inch,,REC20,false
+K93,reciprocal psi,reciprocal psi,,REC20,false
+K94,quart (UK liquid) per day,quart (UK liquid) per day,,REC20,false
+K95,quart (UK liquid) per hour,quart (UK liquid) per hour,,REC20,false
+K96,quart (UK liquid) per minute,quart (UK liquid) per minute,,REC20,false
+K97,quart (UK liquid) per second,quart (UK liquid) per second,,REC20,false
+K98,quart (US liquid) per day,quart (US liquid) per day,,REC20,false
+K99,quart (US liquid) per hour,quart (US liquid) per hour,,REC20,false
+KA,cake,cake,,REC20,false
+KAT,katal,katal,,REC20,false
+KB,kilocharacter,kilocharacter,,REC20,false
+KBA,kilobar,kilobar,,REC20,false
+KCC,kilogram of choline chloride,kilogram of choline chloride,,REC20,false
+KD,kilogram decimal,kilogram decimal,X,REC20,false
+KDW,kilogram drained net weight,kilogram drained net weight,,REC20,false
+KEL,kelvin,kelvin,,REC20,false
+KF,kilopacket,kilopacket,X,REC20,false
+KG,keg,keg,X,REC20,false
+KGM,KILOGRAMO,kilogram,,REC20,true
+KGS,kilogram per second,kilogram per second,,REC20,false
+KHY,kilogram of hydrogen peroxide,kilogram of hydrogen peroxide,,REC20,false
+KHZ,kilohertz,kilohertz,,REC20,false
+KI,kilogram per millimetre width,kilogram per millimetre width,,REC20,false
+KIC,"kilogram, including container","kilogram, including container",,REC20,false
+KIP,"kilogram, including inner packaging","kilogram, including inner packaging",,REC20,false
+KJ,kilosegment,kilosegment,,REC20,false
+KJO,kilojoule,kilojoule,,REC20,false
+KL,kilogram per metre,kilogram per metre,,REC20,false
+KLK,lactic dry material percentage,lactic dry material percentage,,REC20,false
+KLX,kilolux,kilolux,,REC20,false
+KMA,kilogram of methylamine,kilogram of methylamine,,REC20,false
+KMH,kilometre per hour,kilometre per hour,,REC20,false
+KMK,square kilometre,square kilometre,,REC20,false
+KMQ,kilogram per cubic metre,kilogram per cubic metre,,REC20,false
+KMT,kilometre,kilometre,,REC20,false
+KNI,kilogram of nitrogen,kilogram of nitrogen,,REC20,false
+KNM,kilonewton per square metre,kilonewton per square metre,,REC20,false
+KNS,kilogram named substance,kilogram named substance,,REC20,false
+KNT,knot,knot,,REC20,false
+KO,milliequivalence caustic potash per gram of product,milliequivalence caustic potash per gram of product,,REC20,false
+KPA,kilopascal,kilopascal,,REC20,false
+KPH,kilogram of potassium hydroxide (caustic potash),kilogram of potassium hydroxide (caustic potash),,REC20,false
+KPO,kilogram of potassium oxide,kilogram of potassium oxide,,REC20,false
+KPP,kilogram of phosphorus pentoxide (phosphoric anhydride),kilogram of phosphorus pentoxide (phosphoric anhydride),,REC20,false
+KR,kiloroentgen,kiloroentgen,,REC20,false
+KS,thousand pound per square inch,thousand pound per square inch,X,REC20,false
+KSD,kilogram of substance 90 % dry,kilogram of substance 90 % dry,,REC20,false
+KSH,kilogram of sodium hydroxide (caustic soda),kilogram of sodium hydroxide (caustic soda),,REC20,false
+KT,KIT,kit,,REC20,true
+KTM,KILOMETRO,kilometre,X,REC20,true
+KTN,kilotonne,kilotonne,,REC20,false
+KUR,kilogram of uranium,kilogram of uranium,,REC20,false
+KVA,kilovolt - ampere,kilovolt - ampere,,REC20,false
+KVR,kilovar,kilovar,,REC20,false
+KVT,kilovolt,kilovolt,,REC20,false
+KW,kilogram per millimetre,kilogram per millimetre,,REC20,false
+KWH,kilowatt hour,kilowatt hour,,REC20,false
+KWN,Kilowatt hour per normalized cubic metre,Kilowatt hour per normalized cubic metre,,REC20,false
+KWO,kilogram of tungsten trioxide,kilogram of tungsten trioxide,,REC20,false
+KWS,Kilowatt hour per standard cubic metre,Kilowatt hour per standard cubic metre,,REC20,false
+KWT,kilowatt,kilowatt,,REC20,false
+KX,millilitre per kilogram,millilitre per kilogram,,REC20,false
+L10,quart (US liquid) per minute,quart (US liquid) per minute,,REC20,false
+L11,quart (US liquid) per second,quart (US liquid) per second,,REC20,false
+L12,metre per second kelvin,metre per second kelvin,,REC20,false
+L13,metre per second bar,metre per second bar,,REC20,false
+L14,square metre hour degree Celsius per kilocalorie (international table),square metre hour degree Celsius per kilocalorie (international table),,REC20,false
+L15,millipascal second per kelvin,millipascal second per kelvin,,REC20,false
+L16,millipascal second per bar,millipascal second per bar,,REC20,false
+L17,milligram per cubic metre kelvin,milligram per cubic metre kelvin,,REC20,false
+L18,milligram per cubic metre bar,milligram per cubic metre bar,,REC20,false
+L19,millilitre per litre,millilitre per litre,,REC20,false
+L2,litre per minute,litre per minute,,REC20,false
+L20,reciprocal cubic millimetre,reciprocal cubic millimetre,,REC20,false
+L21,cubic millimetre per cubic metre,cubic millimetre per cubic metre,,REC20,false
+L23,mole per hour,mole per hour,,REC20,false
+L24,mole per kilogram kelvin,mole per kilogram kelvin,,REC20,false
+L25,mole per kilogram bar,mole per kilogram bar,,REC20,false
+L26,mole per litre kelvin,mole per litre kelvin,,REC20,false
+L27,mole per litre bar,mole per litre bar,,REC20,false
+L28,mole per cubic metre kelvin,mole per cubic metre kelvin,,REC20,false
+L29,mole per cubic metre bar,mole per cubic metre bar,,REC20,false
+L30,mole per minute,mole per minute,,REC20,false
+L31,milliroentgen aequivalent men,milliroentgen aequivalent men,,REC20,false
+L32,nanogram per kilogram,nanogram per kilogram,,REC20,false
+L33,ounce (avoirdupois) per day,ounce (avoirdupois) per day,,REC20,false
+L34,ounce (avoirdupois) per hour,ounce (avoirdupois) per hour,,REC20,false
+L35,ounce (avoirdupois) per minute,ounce (avoirdupois) per minute,,REC20,false
+L36,ounce (avoirdupois) per second,ounce (avoirdupois) per second,,REC20,false
+L37,ounce (avoirdupois) per gallon (UK),ounce (avoirdupois) per gallon (UK),,REC20,false
+L38,ounce (avoirdupois) per gallon (US),ounce (avoirdupois) per gallon (US),,REC20,false
+L39,ounce (avoirdupois) per cubic inch,ounce (avoirdupois) per cubic inch,,REC20,false
+L40,ounce (avoirdupois)-force,ounce (avoirdupois)-force,,REC20,false
+L41,ounce (avoirdupois)-force inch,ounce (avoirdupois)-force inch,,REC20,false
+L42,picosiemens per metre,picosiemens per metre,,REC20,false
+L43,peck (UK),peck (UK),,REC20,false
+L44,peck (UK) per day,peck (UK) per day,,REC20,false
+L45,peck (UK) per hour,peck (UK) per hour,,REC20,false
+L46,peck (UK) per minute,peck (UK) per minute,,REC20,false
+L47,peck (UK) per second,peck (UK) per second,,REC20,false
+L48,peck (US dry) per day,peck (US dry) per day,,REC20,false
+L49,peck (US dry) per hour,peck (US dry) per hour,,REC20,false
+L50,peck (US dry) per minute,peck (US dry) per minute,,REC20,false
+L51,peck (US dry) per second,peck (US dry) per second,,REC20,false
+L52,psi per psi,psi per psi,,REC20,false
+L53,pint (UK) per day,pint (UK) per day,,REC20,false
+L54,pint (UK) per hour,pint (UK) per hour,,REC20,false
+L55,pint (UK) per minute,pint (UK) per minute,,REC20,false
+L56,pint (UK) per second,pint (UK) per second,,REC20,false
+L57,pint (US liquid) per day,pint (US liquid) per day,,REC20,false
+L58,pint (US liquid) per hour,pint (US liquid) per hour,,REC20,false
+L59,pint (US liquid) per minute,pint (US liquid) per minute,,REC20,false
+L60,pint (US liquid) per second,pint (US liquid) per second,,REC20,false
+L61,pint (US dry),pint (US dry),X,REC20,false
+L62,quart (US dry),quart (US dry),X,REC20,false
+L63,slug per day,slug per day,,REC20,false
+L64,slug per foot second,slug per foot second,,REC20,false
+L65,slug per cubic foot,slug per cubic foot,,REC20,false
+L66,slug per hour,slug per hour,,REC20,false
+L67,slug per minute,slug per minute,,REC20,false
+L68,slug per second,slug per second,,REC20,false
+L69,tonne per kelvin,tonne per kelvin,,REC20,false
+L70,tonne per bar,tonne per bar,,REC20,false
+L71,tonne per day,tonne per day,,REC20,false
+L72,tonne per day kelvin,tonne per day kelvin,,REC20,false
+L73,tonne per day bar,tonne per day bar,,REC20,false
+L74,tonne per hour kelvin,tonne per hour kelvin,,REC20,false
+L75,tonne per hour bar,tonne per hour bar,,REC20,false
+L76,tonne per cubic metre kelvin,tonne per cubic metre kelvin,,REC20,false
+L77,tonne per cubic metre bar,tonne per cubic metre bar,,REC20,false
+L78,tonne per minute,tonne per minute,,REC20,false
+L79,tonne per minute kelvin,tonne per minute kelvin,,REC20,false
+L80,tonne per minute bar,tonne per minute bar,,REC20,false
+L81,tonne per second,tonne per second,,REC20,false
+L82,tonne per second kelvin,tonne per second kelvin,,REC20,false
+L83,tonne per second bar,tonne per second bar,,REC20,false
+L84,ton (UK shipping),ton (UK shipping),,REC20,false
+L85,ton long per day,ton long per day,,REC20,false
+L86,ton (US shipping),ton (US shipping),,REC20,false
+L87,ton short per degree Fahrenheit,ton short per degree Fahrenheit,,REC20,false
+L88,ton short per day,ton short per day,,REC20,false
+L89,ton short per hour degree Fahrenheit,ton short per hour degree Fahrenheit,,REC20,false
+L90,ton short per hour psi,ton short per hour psi,,REC20,false
+L91,ton short per psi,ton short per psi,,REC20,false
+L92,ton (UK long) per cubic yard,ton (UK long) per cubic yard,,REC20,false
+L93,ton (US short) per cubic yard,ton (US short) per cubic yard,,REC20,false
+L94,ton-force (US short),ton-force (US short),,REC20,false
+L95,common year,common year,,REC20,false
+L96,sidereal year,sidereal year,,REC20,false
+L98,yard per degree Fahrenheit,yard per degree Fahrenheit,,REC20,false
+L99,yard per psi,yard per psi,,REC20,false
+LA,pound per cubic inch,pound per cubic inch,,REC20,false
+LAC,lactose excess percentage,lactose excess percentage,,REC20,false
+LBR,LIBRAS,pound,,REC20,true
+LBT,troy pound (US),troy pound (US),,REC20,false
+LC,linear centimetre,linear centimetre,X,REC20,false
+LD,litre per day,litre per day,,REC20,false
+LE,lite,lite,X,REC20,false
+LEF,leaf,leaf,,REC20,false
+LF,linear foot,linear foot,,REC20,false
+LH,labour hour,labour hour,,REC20,false
+LI,linear inch,linear inch,X,REC20,false
+LJ,large spray,large spray,X,REC20,false
+LK,link,link,,REC20,false
+LM,linear metre,linear metre,,REC20,false
+LN,length,length,,REC20,false
+LO,lot [unit of procurement],lot [unit of procurement],,REC20,false
+LP,liquid pound,liquid pound,,REC20,false
+LPA,litre of pure alcohol,litre of pure alcohol,,REC20,false
+LR,layer,layer,,REC20,false
+LS,lump sum,lump sum,,REC20,false
+LTN,ton (UK) or long ton (US),ton (UK) or long ton (US),,REC20,false
+LTR,LITRO,litre,,REC20,true
+LUB,"metric ton, lubricating oil","metric ton, lubricating oil",,REC20,false
+LUM,lumen,lumen,,REC20,false
+LUX,lux,lux,,REC20,false
+LX,linear yard per pound,linear yard per pound,X,REC20,false
+LY,linear yard,linear yard,,REC20,false
+M0,magnetic tape,magnetic tape,X,REC20,false
+M1,milligram per litre,milligram per litre,,REC20,false
+M10,reciprocal cubic yard,reciprocal cubic yard,,REC20,false
+M11,cubic yard per degree Fahrenheit,cubic yard per degree Fahrenheit,,REC20,false
+M12,cubic yard per day,cubic yard per day,,REC20,false
+M13,cubic yard per hour,cubic yard per hour,,REC20,false
+M14,cubic yard per psi,cubic yard per psi,,REC20,false
+M15,cubic yard per minute,cubic yard per minute,,REC20,false
+M16,cubic yard per second,cubic yard per second,,REC20,false
+M17,kilohertz metre,kilohertz metre,,REC20,false
+M18,gigahertz metre,gigahertz metre,,REC20,false
+M19,Beaufort,Beaufort,,REC20,false
+M20,reciprocal megakelvin or megakelvin to the power minus one,reciprocal megakelvin or megakelvin to the power minus one,,REC20,false
+M21,reciprocal kilovolt - ampere reciprocal hour,reciprocal kilovolt - ampere reciprocal hour,,REC20,false
+M22,millilitre per square centimetre minute,millilitre per square centimetre minute,,REC20,false
+M23,newton per centimetre,newton per centimetre,,REC20,false
+M24,ohm kilometre,ohm kilometre,,REC20,false
+M25,percent per degree Celsius,percent per degree Celsius,,REC20,false
+M26,gigaohm per metre,gigaohm per metre,,REC20,false
+M27,megahertz metre,megahertz metre,,REC20,false
+M29,kilogram per kilogram,kilogram per kilogram,,REC20,false
+M30,reciprocal volt - ampere reciprocal second,reciprocal volt - ampere reciprocal second,,REC20,false
+M31,kilogram per kilometre,kilogram per kilometre,,REC20,false
+M32,pascal second per litre,pascal second per litre,,REC20,false
+M33,millimole per litre,millimole per litre,,REC20,false
+M34,newton metre per square metre,newton metre per square metre,,REC20,false
+M35,millivolt - ampere,millivolt - ampere,,REC20,false
+M36,30-day month,30-day month,,REC20,false
+M37,actual/360,actual/360,,REC20,false
+M38,kilometre per second squared,kilometre per second squared,,REC20,false
+M39,centimetre per second squared,centimetre per second squared,,REC20,false
+M4,monetary value,monetary value,,REC20,false
+M40,yard per second squared,yard per second squared,,REC20,false
+M41,millimetre per second squared,millimetre per second squared,,REC20,false
+M42,mile (statute mile) per second squared,mile (statute mile) per second squared,,REC20,false
+M43,mil,mil,,REC20,false
+M44,revolution,revolution,,REC20,false
+M45,degree [unit of angle] per second squared,degree [unit of angle] per second squared,,REC20,false
+M46,revolution per minute,revolution per minute,,REC20,false
+M47,circular mil,circular mil,,REC20,false
+M48,square mile (based on U.S. survey foot),square mile (based on U.S. survey foot),,REC20,false
+M49,chain (based on U.S. survey foot),chain (based on U.S. survey foot),,REC20,false
+M5,microcurie,microcurie,,REC20,false
+M50,furlong,furlong,,REC20,false
+M51,foot (U.S. survey),foot (U.S. survey),,REC20,false
+M52,mile (based on U.S. survey foot),mile (based on U.S. survey foot),,REC20,false
+M53,metre per pascal,metre per pascal,,REC20,false
+M55,metre per radiant,metre per radiant,,REC20,false
+M56,shake,shake,,REC20,false
+M57,mile per minute,mile per minute,,REC20,false
+M58,mile per second,mile per second,,REC20,false
+M59,metre per second pascal,metre per second pascal,,REC20,false
+M60,metre per hour,metre per hour,,REC20,false
+M61,inch per year,inch per year,,REC20,false
+M62,kilometre per second,kilometre per second,,REC20,false
+M63,inch per minute,inch per minute,,REC20,false
+M64,yard per second,yard per second,,REC20,false
+M65,yard per minute,yard per minute,,REC20,false
+M66,yard per hour,yard per hour,,REC20,false
+M67,acre-foot (based on U.S. survey foot),acre-foot (based on U.S. survey foot),,REC20,false
+M68,cord (128 ft3),cord (128 ft3),,REC20,false
+M69,cubic mile (UK statute),cubic mile (UK statute),,REC20,false
+M7,micro-inch,micro-inch,,REC20,false
+M70,"ton, register","ton, register",,REC20,false
+M71,cubic metre per pascal,cubic metre per pascal,,REC20,false
+M72,bel,bel,,REC20,false
+M73,kilogram per cubic metre pascal,kilogram per cubic metre pascal,,REC20,false
+M74,kilogram per pascal,kilogram per pascal,,REC20,false
+M75,kilopound-force,kilopound-force,,REC20,false
+M76,poundal,poundal,,REC20,false
+M77,kilogram metre per second squared,kilogram metre per second squared,,REC20,false
+M78,pond,pond,,REC20,false
+M79,square foot per hour,square foot per hour,,REC20,false
+M80,stokes per pascal,stokes per pascal,,REC20,false
+M81,square centimetre per second,square centimetre per second,,REC20,false
+M82,square metre per second pascal,square metre per second pascal,,REC20,false
+M83,denier,denier,,REC20,false
+M84,pound per yard,pound per yard,,REC20,false
+M85,"ton, assay","ton, assay",,REC20,false
+M86,pfund,pfund,,REC20,false
+M87,kilogram per second pascal,kilogram per second pascal,,REC20,false
+M88,tonne per month,tonne per month,,REC20,false
+M89,tonne per year,tonne per year,,REC20,false
+M9,million Btu per 1000 cubic foot,million Btu per 1000 cubic foot,,REC20,false
+M90,kilopound per hour,kilopound per hour,,REC20,false
+M91,pound per pound,pound per pound,,REC20,false
+M92,pound-force foot,pound-force foot,,REC20,false
+M93,newton metre per radian,newton metre per radian,,REC20,false
+M94,kilogram metre,kilogram metre,,REC20,false
+M95,poundal foot,poundal foot,,REC20,false
+M96,poundal inch,poundal inch,,REC20,false
+M97,dyne metre,dyne metre,,REC20,false
+M98,kilogram centimetre per second,kilogram centimetre per second,,REC20,false
+M99,gram centimetre per second,gram centimetre per second,,REC20,false
+MA,machine per unit,machine per unit,X,REC20,false
+MAH,megavolt ampere reactive hour,megavolt ampere reactive hour,,REC20,false
+MAL,megalitre,megalitre,,REC20,false
+MAM,megametre,megametre,,REC20,false
+MAR,megavar,megavar,,REC20,false
+MAW,megawatt,megawatt,,REC20,false
+MBE,thousand standard brick equivalent,thousand standard brick equivalent,,REC20,false
+MBF,thousand board foot,thousand board foot,,REC20,false
+MBR,millibar,millibar,,REC20,false
+MC,microgram,microgram,,REC20,false
+MCU,millicurie,millicurie,,REC20,false
+MD,air dry metric ton,air dry metric ton,,REC20,false
+MF,milligram per square foot per side,milligram per square foot per side,X,REC20,false
+MGM,milligram,milligram,,REC20,false
+MHZ,megahertz,megahertz,,REC20,false
+MIK,square mile (statute mile),square mile (statute mile),,REC20,false
+MIL,thousand,thousand,,REC20,false
+MIN,minute [unit of time],minute [unit of time],,REC20,false
+MIO,million,million,,REC20,false
+MIU,million international unit,million international unit,,REC20,false
+MK,milligram per square inch,milligram per square inch,X,REC20,false
+MLD,milliard,milliard,,REC20,false
+MLL,MILLARES,,,GUIA_SUNAT,true
+MLT,millilitre,millilitre,,REC20,false
+MMK,square millimetre,square millimetre,,REC20,false
+MMQ,cubic millimetre,cubic millimetre,,REC20,false
+MMT,millimetre,millimetre,,REC20,false
+MND,"kilogram, dry weight","kilogram, dry weight",,REC20,false
+MON,month,month,,REC20,false
+MPA,megapascal,megapascal,,REC20,false
+MQ,thousand metre,thousand metre,X,REC20,false
+MQH,cubic metre per hour,cubic metre per hour,,REC20,false
+MQS,cubic metre per second,cubic metre per second,,REC20,false
+MSK,metre per second squared,metre per second squared,,REC20,false
+MT,mat,mat,X,REC20,false
+MTK,square metre,square metre,,REC20,false
+MTQ,cubic metre,cubic metre,,REC20,false
+MTR,METRO,metre,,REC20,true
+MTS,metre per second,metre per second,,REC20,false
+MV,number of mults,number of mults,X,REC20,false
+MVA,megavolt - ampere,megavolt - ampere,,REC20,false
+MWH,megawatt hour (1000 kW.h),megawatt hour (1000 kW.h),,REC20,false
+N1,pen calorie,pen calorie,,REC20,false
+N10,pound foot per second,pound foot per second,,REC20,false
+N11,pound inch per second,pound inch per second,,REC20,false
+N12,Pferdestaerke,Pferdestaerke,,REC20,false
+N13,centimetre of mercury (0 ºC),centimetre of mercury (0 ºC),,REC20,false
+N14,centimetre of water (4 ºC),centimetre of water (4 ºC),,REC20,false
+N15,foot of water (39.2 ºF),foot of water (39.2 ºF),,REC20,false
+N16,inch of mercury (32 ºF),inch of mercury (32 ºF),,REC20,false
+N17,inch of mercury (60 ºF),inch of mercury (60 ºF),,REC20,false
+N18,inch of water (39.2 ºF),inch of water (39.2 ºF),,REC20,false
+N19,inch of water (60 ºF),inch of water (60 ºF),,REC20,false
+N2,number of lines,number of lines,X,REC20,false
+N20,kip per square inch,kip per square inch,,REC20,false
+N21,poundal per square foot,poundal per square foot,,REC20,false
+N22,ounce (avoirdupois) per square inch,ounce (avoirdupois) per square inch,,REC20,false
+N23,conventional metre of water,conventional metre of water,,REC20,false
+N24,gram per square millimetre,gram per square millimetre,,REC20,false
+N25,pound per square yard,pound per square yard,,REC20,false
+N26,poundal per square inch,poundal per square inch,,REC20,false
+N27,foot to the fourth power,foot to the fourth power,,REC20,false
+N28,cubic decimetre per kilogram,cubic decimetre per kilogram,,REC20,false
+N29,cubic foot per pound,cubic foot per pound,,REC20,false
+N3,print point,print point,,REC20,false
+N30,cubic inch per pound,cubic inch per pound,,REC20,false
+N31,kilonewton per metre,kilonewton per metre,,REC20,false
+N32,poundal per inch,poundal per inch,,REC20,false
+N33,pound-force per yard,pound-force per yard,,REC20,false
+N34,poundal second per square foot,poundal second per square foot,,REC20,false
+N35,poise per pascal,poise per pascal,,REC20,false
+N36,newton second per square metre,newton second per square metre,,REC20,false
+N37,kilogram per metre second,kilogram per metre second,,REC20,false
+N38,kilogram per metre minute,kilogram per metre minute,,REC20,false
+N39,kilogram per metre day,kilogram per metre day,,REC20,false
+N40,kilogram per metre hour,kilogram per metre hour,,REC20,false
+N41,gram per centimetre second,gram per centimetre second,,REC20,false
+N42,poundal second per square inch,poundal second per square inch,,REC20,false
+N43,pound per foot minute,pound per foot minute,,REC20,false
+N44,pound per foot day,pound per foot day,,REC20,false
+N45,cubic metre per second pascal,cubic metre per second pascal,,REC20,false
+N46,foot poundal,foot poundal,,REC20,false
+N47,inch poundal,inch poundal,,REC20,false
+N48,watt per square centimetre,watt per square centimetre,,REC20,false
+N49,watt per square inch,watt per square inch,,REC20,false
+N50,British thermal unit (international table) per square foot hour,British thermal unit (international table) per square foot hour,,REC20,false
+N51,British thermal unit (thermochemical) per square foot hour,British thermal unit (thermochemical) per square foot hour,,REC20,false
+N52,British thermal unit (thermochemical) per square foot minute,British thermal unit (thermochemical) per square foot minute,,REC20,false
+N53,British thermal unit (international table) per square foot second,British thermal unit (international table) per square foot second,,REC20,false
+N54,British thermal unit (thermochemical) per square foot second,British thermal unit (thermochemical) per square foot second,,REC20,false
+N55,British thermal unit (international table) per square inch second,British thermal unit (international table) per square inch second,,REC20,false
+N56,calorie (thermochemical) per square centimetre minute,calorie (thermochemical) per square centimetre minute,,REC20,false
+N57,calorie (thermochemical) per square centimetre second,calorie (thermochemical) per square centimetre second,,REC20,false
+N58,British thermal unit (international table) per cubic foot,British thermal unit (international table) per cubic foot,,REC20,false
+N59,British thermal unit (thermochemical) per cubic foot,British thermal unit (thermochemical) per cubic foot,,REC20,false
+N60,British thermal unit (international table) per degree Fahrenheit,British thermal unit (international table) per degree Fahrenheit,,REC20,false
+N61,British thermal unit (thermochemical) per degree Fahrenheit,British thermal unit (thermochemical) per degree Fahrenheit,,REC20,false
+N62,British thermal unit (international table) per degree Rankine,British thermal unit (international table) per degree Rankine,,REC20,false
+N63,British thermal unit (thermochemical) per degree Rankine,British thermal unit (thermochemical) per degree Rankine,,REC20,false
+N64,British thermal unit (thermochemical) per pound degree Rankine,British thermal unit (thermochemical) per pound degree Rankine,,REC20,false
+N65,kilocalorie (international table) per gram kelvin,kilocalorie (international table) per gram kelvin,,REC20,false
+N66,British thermal unit (39 ºF),British thermal unit (39 ºF),,REC20,false
+N67,British thermal unit (59 ºF),British thermal unit (59 ºF),,REC20,false
+N68,British thermal unit (60 ºF),British thermal unit (60 ºF),,REC20,false
+N69,calorie (20 ºC),calorie (20 ºC),,REC20,false
+N70,quad (1015 BtuIT),quad (1015 BtuIT),,REC20,false
+N71,therm (EC),therm (EC),,REC20,false
+N72,therm (U.S.),therm (U.S.),,REC20,false
+N73,British thermal unit (thermochemical) per pound,British thermal unit (thermochemical) per pound,,REC20,false
+N74,British thermal unit (international table) per hour square foot degree Fahrenheit,British thermal unit (international table) per hour square foot degree Fahrenheit,,REC20,false
+N75,British thermal unit (thermochemical) per hour square foot degree Fahrenheit,British thermal unit (thermochemical) per hour square foot degree Fahrenheit,,REC20,false
+N76,British thermal unit (international table) per second square foot degree Fahrenheit,British thermal unit (international table) per second square foot degree Fahrenheit,,REC20,false
+N77,British thermal unit (thermochemical) per second square foot degree Fahrenheit,British thermal unit (thermochemical) per second square foot degree Fahrenheit,,REC20,false
+N78,kilowatt per square metre kelvin,kilowatt per square metre kelvin,,REC20,false
+N79,kelvin per pascal,kelvin per pascal,,REC20,false
+N80,watt per metre degree Celsius,watt per metre degree Celsius,,REC20,false
+N81,kilowatt per metre kelvin,kilowatt per metre kelvin,,REC20,false
+N82,kilowatt per metre degree Celsius,kilowatt per metre degree Celsius,,REC20,false
+N83,metre per degree Celcius metre,metre per degree Celcius metre,,REC20,false
+N84,degree Fahrenheit hour per British thermal unit (international table),degree Fahrenheit hour per British thermal unit (international table),,REC20,false
+N85,degree Fahrenheit hour per British thermal unit (thermochemical),degree Fahrenheit hour per British thermal unit (thermochemical),,REC20,false
+N86,degree Fahrenheit second per British thermal unit (international table),degree Fahrenheit second per British thermal unit (international table),,REC20,false
+N87,degree Fahrenheit second per British thermal unit (thermochemical),degree Fahrenheit second per British thermal unit (thermochemical),,REC20,false
+N88,degree Fahrenheit hour square foot per British thermal unit (international table) inch,degree Fahrenheit hour square foot per British thermal unit (international table) inch,,REC20,false
+N89,degree Fahrenheit hour square foot per British thermal unit (thermochemical) inch,degree Fahrenheit hour square foot per British thermal unit (thermochemical) inch,,REC20,false
+N90,kilofarad,kilofarad,,REC20,false
+N91,reciprocal joule,reciprocal joule,,REC20,false
+N92,picosiemens,picosiemens,,REC20,false
+N93,ampere per pascal,ampere per pascal,,REC20,false
+N94,franklin,franklin,,REC20,false
+N95,ampere minute,ampere minute,,REC20,false
+N96,biot,biot,,REC20,false
+N97,gilbert,gilbert,,REC20,false
+N98,volt per pascal,volt per pascal,,REC20,false
+N99,picovolt,picovolt,,REC20,false
+NA,milligram per kilogram,milligram per kilogram,,REC20,false
+NAR,number of articles,number of articles,,REC20,false
+NB,barge,barge,X,REC20,false
+NBB,number of bobbins,number of bobbins,X,REC20,false
+NC,car,car,X,REC20,false
+NCL,number of cells,number of cells,,REC20,false
+ND,net barrel,net barrel,X,REC20,false
+NE,net litre,net litre,X,REC20,false
+NEW,newton,newton,,REC20,false
+NF,message,message,,REC20,false
+NG,net gallon (us),net gallon (us),X,REC20,false
+NH,message hour,message hour,X,REC20,false
+NI,net imperial gallon,net imperial gallon,X,REC20,false
+NIL,nil,nil,,REC20,false
+NIU,UNIDAD (BIENES),number of international units,,REC20,true
+NJ,number of screens,number of screens,X,REC20,false
+NL,load,load,,REC20,false
+NM3,Normalised cubic metre,Normalised cubic metre,,REC20,false
+NMI,nautical mile,nautical mile,,REC20,false
+NMP,number of packs,number of packs,,REC20,false
+NN,train,train,X,REC20,false
+NPL,number of parcels,number of parcels,X,REC20,false
+NPR,number of pairs,number of pairs,D,REC20,false
+NPT,number of parts,number of parts,,REC20,false
+NQ,mho,mho,D,REC20,false
+NR,micromho,micromho,D,REC20,false
+NRL,number of rolls,number of rolls,X,REC20,false
+NT,net ton,net ton,,REC20,false
+NTT,net register ton,net register ton,D,REC20,false
+NU,newton metre,newton metre,,REC20,false
+NV,vehicle,vehicle,X,REC20,false
+NX,part per thousand,part per thousand,,REC20,false
+NY,pound per air dry metric ton,pound per air dry metric ton,X,REC20,false
+OA,panel,panel,,REC20,false
+ODE,ozone depletion equivalent,ozone depletion equivalent,,REC20,false
+ODG,ODS Grams,ODS Grams,+,REC20,false
+ODK,ODS Kilograms,ODS Kilograms,+,REC20,false
+ODM,ODS Milligrams,ODS Milligrams,+,REC20,false
+OHM,ohm,ohm,,REC20,false
+ON,ounce per square yard,ounce per square yard,,REC20,false
+ONZ,ounce (avoirdupois),ounce (avoirdupois),,REC20,false
+OP,two pack,two pack,X,REC20,false
+OPM,oscillations per minute,oscillations per minute,,REC20,false
+OT,overtime hour,overtime hour,,REC20,false
+OZ,ounce av,ounce av,D,REC20,false
+OZA,fluid ounce (US),fluid ounce (US),,REC20,false
+OZI,fluid ounce (UK),fluid ounce (UK),,REC20,false
+P0,page - electronic,page - electronic,X,REC20,false
+P1,percent,percent,,REC20,false
+P10,coulomb per metre,coulomb per metre,,REC20,false
+P11,kiloweber,kiloweber,,REC20,false
+P12,gamma,gamma,,REC20,false
+P13,kilotesla,kilotesla,,REC20,false
+P14,joule per second,joule per second,,REC20,false
+P15,joule per minute,joule per minute,,REC20,false
+P16,joule per hour,joule per hour,,REC20,false
+P17,joule per day,joule per day,,REC20,false
+P18,kilojoule per second,kilojoule per second,,REC20,false
+P19,kilojoule per minute,kilojoule per minute,,REC20,false
+P2,pound per foot,pound per foot,,REC20,false
+P20,kilojoule per hour,kilojoule per hour,,REC20,false
+P21,kilojoule per day,kilojoule per day,,REC20,false
+P22,nanoohm,nanoohm,,REC20,false
+P23,ohm circular-mil per foot,ohm circular-mil per foot,,REC20,false
+P24,kilohenry,kilohenry,,REC20,false
+P25,lumen per square foot,lumen per square foot,,REC20,false
+P26,phot,phot,,REC20,false
+P27,footcandle,footcandle,,REC20,false
+P28,candela per square inch,candela per square inch,,REC20,false
+P29,footlambert,footlambert,,REC20,false
+P3,three pack,three pack,X,REC20,false
+P30,lambert,lambert,,REC20,false
+P31,stilb,stilb,,REC20,false
+P32,candela per square foot,candela per square foot,,REC20,false
+P33,kilocandela,kilocandela,,REC20,false
+P34,millicandela,millicandela,,REC20,false
+P35,Hefner-Kerze,Hefner-Kerze,,REC20,false
+P36,international candle,international candle,,REC20,false
+P37,British thermal unit (international table) per square foot,British thermal unit (international table) per square foot,,REC20,false
+P38,British thermal unit (thermochemical) per square foot,British thermal unit (thermochemical) per square foot,,REC20,false
+P39,calorie (thermochemical) per square centimetre,calorie (thermochemical) per square centimetre,,REC20,false
+P4,four pack,four pack,X,REC20,false
+P40,langley,langley,,REC20,false
+P41,decade (logarithmic),decade (logarithmic),,REC20,false
+P42,pascal squared second,pascal squared second,,REC20,false
+P43,bel per metre,bel per metre,,REC20,false
+P44,pound mole,pound mole,,REC20,false
+P45,pound mole per second,pound mole per second,,REC20,false
+P46,pound mole per minute,pound mole per minute,,REC20,false
+P47,kilomole per kilogram,kilomole per kilogram,,REC20,false
+P48,pound mole per pound,pound mole per pound,,REC20,false
+P49,newton square metre per ampere,newton square metre per ampere,,REC20,false
+P5,five pack,five pack,,REC20,false
+P50,weber metre,weber metre,,REC20,false
+P51,mol per kilogram pascal,mol per kilogram pascal,,REC20,false
+P52,mol per cubic metre pascal,mol per cubic metre pascal,,REC20,false
+P53,unit pole,unit pole,,REC20,false
+P54,milligray per second,milligray per second,,REC20,false
+P55,microgray per second,microgray per second,,REC20,false
+P56,nanogray per second,nanogray per second,,REC20,false
+P57,gray per minute,gray per minute,,REC20,false
+P58,milligray per minute,milligray per minute,,REC20,false
+P59,microgray per minute,microgray per minute,,REC20,false
+P6,six pack,six pack,X,REC20,false
+P60,nanogray per minute,nanogray per minute,,REC20,false
+P61,gray per hour,gray per hour,,REC20,false
+P62,milligray per hour,milligray per hour,,REC20,false
+P63,microgray per hour,microgray per hour,,REC20,false
+P64,nanogray per hour,nanogray per hour,,REC20,false
+P65,sievert per second,sievert per second,,REC20,false
+P66,millisievert per second,millisievert per second,,REC20,false
+P67,microsievert per second,microsievert per second,,REC20,false
+P68,nanosievert per second,nanosievert per second,,REC20,false
+P69,rem per second,rem per second,,REC20,false
+P7,seven pack,seven pack,X,REC20,false
+P70,sievert per hour,sievert per hour,,REC20,false
+P71,millisievert per hour,millisievert per hour,,REC20,false
+P72,microsievert per hour,microsievert per hour,,REC20,false
+P73,nanosievert per hour,nanosievert per hour,,REC20,false
+P74,sievert per minute,sievert per minute,,REC20,false
+P75,millisievert per minute,millisievert per minute,,REC20,false
+P76,microsievert per minute,microsievert per minute,,REC20,false
+P77,nanosievert per minute,nanosievert per minute,,REC20,false
+P78,reciprocal square inch,reciprocal square inch,,REC20,false
+P79,pascal square metre per kilogram,pascal square metre per kilogram,,REC20,false
+P8,eight pack,eight pack,X,REC20,false
+P80,millipascal per metre,millipascal per metre,,REC20,false
+P81,kilopascal per metre,kilopascal per metre,,REC20,false
+P82,hectopascal per metre,hectopascal per metre,,REC20,false
+P83,standard atmosphere per metre,standard atmosphere per metre,,REC20,false
+P84,technical atmosphere per metre,technical atmosphere per metre,,REC20,false
+P85,torr per metre,torr per metre,,REC20,false
+P86,psi per inch,psi per inch,,REC20,false
+P87,cubic metre per second square metre,cubic metre per second square metre,,REC20,false
+P88,rhe,rhe,,REC20,false
+P89,pound-force foot per inch,pound-force foot per inch,,REC20,false
+P9,nine pack,nine pack,X,REC20,false
+P90,pound-force inch per inch,pound-force inch per inch,,REC20,false
+P91,perm (0 ºC),perm (0 ºC),,REC20,false
+P92,perm (23 ºC),perm (23 ºC),,REC20,false
+P93,byte per second,byte per second,,REC20,false
+P94,kilobyte per second,kilobyte per second,,REC20,false
+P95,megabyte per second,megabyte per second,,REC20,false
+P96,reciprocal volt,reciprocal volt,,REC20,false
+P97,reciprocal radian,reciprocal radian,,REC20,false
+P98,pascal to the power sum of stoichiometric numbers,pascal to the power sum of stoichiometric numbers,,REC20,false
+P99,mole per cubiv metre to the power sum of stoichiometric numbers,mole per cubiv metre to the power sum of stoichiometric numbers,,REC20,false
+PA,packet,packet,X,REC20,false
+PAL,pascal,pascal,,REC20,false
+PB,pair inch,pair inch,X,REC20,false
+PD,pad,pad,,REC20,false
+PE,pound equivalent,pound equivalent,X,REC20,false
+PF,pallet (lift),pallet (lift),X,REC20,false
+PFL,proof litre,proof litre,,REC20,false
+PG,plate,plate,X,REC20,false
+PGL,proof gallon,proof gallon,,REC20,false
+PI,pitch,pitch,,REC20,false
+PK,PAQUETE,pack,X,REC20,true
+PL,pail,pail,X,REC20,false
+PLA,degree Plato,degree Plato,,REC20,false
+PM,pound percentage,pound percentage,X,REC20,false
+PN,pound net,pound net,X,REC20,false
+PO,pound per inch of length,pound per inch of length,,REC20,false
+PQ,page per inch,page per inch,,REC20,false
+PR,pair,pair,,REC20,false
+PS,pound-force per square inch,pound-force per square inch,,REC20,false
+PT,pint (US),pint (US),D,REC20,false
+PTD,dry pint (US),dry pint (US),,REC20,false
+PTI,pint (UK),pint (UK),,REC20,false
+PTL,liquid pint (US),liquid pint (US),,REC20,false
+PTN,portion,portion,,REC20,false
+PU,tray / tray pack,tray / tray pack,X,REC20,false
+PV,half pint (US),half pint (US),X,REC20,false
+PW,pound per inch of width,pound per inch of width,X,REC20,false
+PY,peck dry (US),peck dry (US),X,REC20,false
+PZ,peck dry (UK),peck dry (UK),X,REC20,false
+Q10,joule per tesla,joule per tesla,,REC20,false
+Q11,erlang,erlang,,REC20,false
+Q12,octet,octet,,REC20,false
+Q13,octet per second,octet per second,,REC20,false
+Q14,shannon,shannon,,REC20,false
+Q15,hartley,hartley,,REC20,false
+Q16,natural unit of information,natural unit of information,,REC20,false
+Q17,shannon per second,shannon per second,,REC20,false
+Q18,hartley per second,hartley per second,,REC20,false
+Q19,natural unit of information per second,natural unit of information per second,,REC20,false
+Q20,second per kilogramm,second per kilogramm,,REC20,false
+Q21,watt square metre,watt square metre,,REC20,false
+Q22,second per radian cubic metre,second per radian cubic metre,,REC20,false
+Q23,weber to the power minus one,weber to the power minus one,,REC20,false
+Q24,reciprocal inch,reciprocal inch,,REC20,false
+Q25,dioptre,dioptre,,REC20,false
+Q26,one per one,one per one,,REC20,false
+Q27,newton metre per metre,newton metre per metre,,REC20,false
+Q28,kilogram per square metre pascal second,kilogram per square metre pascal second,,REC20,false
+Q29,microgram per hectogram,microgram per hectogram,,REC20,false
+Q3,meal,meal,,REC20,false
+Q30,pH (potential of Hydrogen),pH (potential of Hydrogen),,REC20,false
+Q31,kilojoule per gram,kilojoule per gram,,REC20,false
+Q32,femtolitre,femtolitre,,REC20,false
+Q33,picolitre,picolitre,,REC20,false
+Q34,nanolitre,nanolitre,,REC20,false
+Q35,megawatts per minute,megawatts per minute,,REC20,false
+Q36,square metre per cubic metre,square metre per cubic metre,,REC20,false
+Q37,Standard cubic metre per day,Standard cubic metre per day,,REC20,false
+Q38,Standard cubic metre per hour,Standard cubic metre per hour,,REC20,false
+Q39,Normalized cubic metre per day,Normalized cubic metre per day,,REC20,false
+Q40,Normalized cubic metre per hour,Normalized cubic metre per hour,,REC20,false
+Q41,Joule per normalised cubic metre,Joule per normalised cubic metre,,REC20,false
+Q42,Joule per standard cubic metre,Joule per standard cubic metre,,REC20,false
+QA,page - facsimile,page - facsimile,,REC20,false
+QAN,quarter (of a year),quarter (of a year),,REC20,false
+QB,page - hardcopy,page - hardcopy,,REC20,false
+QD,quarter dozen,quarter dozen,X,REC20,false
+QH,quarter hour,quarter hour,X,REC20,false
+QK,quarter kilogram,quarter kilogram,X,REC20,false
+QR,quire,quire,,REC20,false
+QT,quart (US),quart (US),D,REC20,false
+QTD,dry quart (US),dry quart (US),,REC20,false
+QTI,quart (UK),quart (UK),,REC20,false
+QTL,liquid quart (US),liquid quart (US),,REC20,false
+QTR,quarter (UK),quarter (UK),,REC20,false
+R1,pica,pica,,REC20,false
+R4,calorie,calorie,X,REC20,false
+R9,thousand cubic metre,thousand cubic metre,,REC20,false
+RA,rack,rack,X,REC20,false
+RD,rod,rod,X,REC20,false
+RG,ring,ring,X,REC20,false
+RH,running or operating hour,running or operating hour,,REC20,false
+RK,roll metric measure,roll metric measure,X,REC20,false
+RL,reel,reel,X,REC20,false
+RM,ream,ream,,REC20,false
+RN,ream metric measure,ream metric measure,X,REC20,false
+RO,roll,roll,X,REC20,false
+ROM,room,room,,REC20,false
+RP,pound per ream,pound per ream,,REC20,false
+RPM,revolutions per minute,revolutions per minute,,REC20,false
+RPS,revolutions per second,revolutions per second,,REC20,false
+RS,reset,reset,X,REC20,false
+RT,revenue ton mile,revenue ton mile,,REC20,false
+RU,run,run,X,REC20,false
+S3,square foot per second,square foot per second,,REC20,false
+S4,square metre per second,square metre per second,,REC20,false
+S5,sixty fourths of an inch,sixty fourths of an inch,X,REC20,false
+S6,session,session,X,REC20,false
+S7,storage unit,storage unit,X,REC20,false
+S8,standard advertising unit,standard advertising unit,X,REC20,false
+SA,sack,sack,X,REC20,false
+SAN,half year (6 months),half year (6 months),,REC20,false
+SCO,score,score,,REC20,false
+SCR,scruple,scruple,,REC20,false
+SD,solid pound,solid pound,X,REC20,false
+SE,section,section,X,REC20,false
+SEC,second [unit of time],second [unit of time],,REC20,false
+SET,JUEGO,set,,REC20,true
+SG,segment,segment,,REC20,false
+SHT,shipping ton,shipping ton,D,REC20,false
+SIE,siemens,siemens,,REC20,false
+SK,split tank truck,split tank truck,X,REC20,false
+SL,slipsheet,slipsheet,X,REC20,false
+SM3,Standard cubic metre,Standard cubic metre,,REC20,false
+SMI,mile (statute mile),mile (statute mile),,REC20,false
+SN,square rod,square rod,X,REC20,false
+SO,spool,spool,X,REC20,false
+SP,shelf package,shelf package,X,REC20,false
+SQ,square,square,,REC20,false
+SQR,"square, roofing","square, roofing",,REC20,false
+SR,strip,strip,,REC20,false
+SS,sheet metric measure,sheet metric measure,X,REC20,false
+SST,short standard (7200 matches),short standard (7200 matches),X,REC20,false
+ST,sheet,sheet,X,REC20,false
+STC,stick,stick,,REC20,false
+STI,stone (UK),stone (UK),,REC20,false
+STK,"stick, cigarette","stick, cigarette",,REC20,false
+STL,standard litre,standard litre,,REC20,false
+STN,ton (US) or short ton (UK/US),ton (US) or short ton (UK/US),,REC20,false
+STW,straw,straw,,REC20,false
+SV,skid,skid,X,REC20,false
+SW,skein,skein,,REC20,false
+SX,shipment,shipment,,REC20,false
+SYR,syringe,syringe,,REC20,false
+T0,telecommunication line in service,telecommunication line in service,,REC20,false
+T1,thousand pound gross,thousand pound gross,X,REC20,false
+T3,thousand piece,thousand piece,,REC20,false
+T4,thousand bag,thousand bag,X,REC20,false
+T5,thousand casing,thousand casing,X,REC20,false
+T6,thousand gallon (US),thousand gallon (US),X,REC20,false
+T7,thousand impression,thousand impression,X,REC20,false
+T8,thousand linear inch,thousand linear inch,X,REC20,false
+TA,tenth cubic foot,tenth cubic foot,X,REC20,false
+TAH,kiloampere hour (thousand ampere hour),kiloampere hour (thousand ampere hour),,REC20,false
+TAN,total acid number,total acid number,,REC20,false
+TC,truckload,truckload,X,REC20,false
+TD,therm,therm,X,REC20,false
+TE,tote,tote,X,REC20,false
+TF,ten square yard,ten square yard,X,REC20,false
+TI,thousand square inch,thousand square inch,,REC20,false
+TIC,"metric ton, including container","metric ton, including container",,REC20,false
+TIP,"metric ton, including inner packaging","metric ton, including inner packaging",,REC20,false
+TJ,thousand square centimetre,thousand square centimetre,X,REC20,false
+TK,"tank, rectangular","tank, rectangular",X,REC20,false
+TKM,tonne kilometre,tonne kilometre,,REC20,false
+TL,thousand foot (linear),thousand foot (linear),X,REC20,false
+TMS,"kilogram of imported meat, less offal","kilogram of imported meat, less offal",,REC20,false
+TN,tin,tin,X,REC20,false
+TNE,tonne (metric ton),tonne (metric ton),,REC20,false
+TP,ten pack,ten pack,,REC20,false
+TPI,teeth per inch,teeth per inch,,REC20,false
+TPR,ten pair,ten pair,,REC20,false
+TQ,thousand foot,thousand foot,X,REC20,false
+TQD,thousand cubic metre per day,thousand cubic metre per day,,REC20,false
+TR,ten square foot,ten square foot,X,REC20,false
+TRL,trillion (EUR),trillion (EUR),,REC20,false
+TS,thousand square foot,thousand square foot,X,REC20,false
+TSD,tonne of substance 90 % dry,tonne of substance 90 % dry,X,REC20,false
+TSH,ton of steam per hour,ton of steam per hour,X,REC20,false
+TST,ten set,ten set,,REC20,false
+TT,thousand linear metre,thousand linear metre,X,REC20,false
+TTS,ten thousand sticks,ten thousand sticks,,REC20,false
+TU,tube,tube,X,REC20,false
+TV,thousand kilogram,thousand kilogram,X,REC20,false
+TW,thousand sheet,thousand sheet,X,REC20,false
+TY,"tank, cylindrical","tank, cylindrical",X,REC20,false
+U1,treatment,treatment,,REC20,false
+U2,tablet,tablet,,REC20,false
+UA,torr,torr,D,REC20,false
+UB,telecommunication line in service average,telecommunication line in service average,,REC20,false
+UC,telecommunication port,telecommunication port,,REC20,false
+UD,tenth minute,tenth minute,X,REC20,false
+UE,tenth hour,tenth hour,X,REC20,false
+UF,usage per telecommunication line average,usage per telecommunication line average,X,REC20,false
+UH,ten thousand yard,ten thousand yard,X,REC20,false
+UM,MILLON DE UNIDADES,million unit,X,REC20,true
+VA,volt - ampere per kilogram,volt - ampere per kilogram,,REC20,false
+VI,vial,vial,X,REC20,false
+VLT,volt,volt,,REC20,false
+VP,percent volume,percent volume,,REC20,false
+VQ,bulk,bulk,X,REC20,false
+VS,visit,visit,X,REC20,false
+W2,wet kilo,wet kilo,,REC20,false
+W4,two week,two week,X,REC20,false
+WA,watt per kilogram,watt per kilogram,,REC20,false
+WB,wet pound,wet pound,,REC20,false
+WCD,cord,cord,,REC20,false
+WE,wet ton,wet ton,,REC20,false
+WEB,weber,weber,,REC20,false
+WEE,week,week,,REC20,false
+WG,wine gallon,wine gallon,,REC20,false
+WH,wheel,wheel,X,REC20,false
+WHR,watt hour,watt hour,,REC20,false
+WI,weight per square inch,weight per square inch,X,REC20,false
+WM,working month,working month,,REC20,false
+WR,wrap,wrap,X,REC20,false
+WSD,standard,standard,,REC20,false
+WTT,watt,watt,,REC20,false
+WW,millilitre of water,millilitre of water,D,REC20,false
+X1,Gunter's chain,Gunter's chain,,REC20,false
+YDK,square yard,square yard,,REC20,false
+YDQ,cubic yard,cubic yard,,REC20,false
+YL,hundred linear yard,hundred linear yard,X,REC20,false
+YRD,yard,yard,,REC20,false
+YT,ten yard,ten yard,X,REC20,false
+Z1,lift van,lift van,X,REC20,false
+Z11,hanging container,hanging container,,REC20,false
+Z2,chest,chest,X,REC20,false
+Z3,cask,cask,X,REC20,false
+Z4,hogshead,hogshead,X,REC20,false
+Z5,lug,lug,X,REC20,false
+Z6,conference point,conference point,X,REC20,false
+Z8,newspage agate line,newspage agate line,X,REC20,false
+ZP,page,page,,REC20,false
+ZZ,UNIDAD (SERVICIOS),mutually defined,,REC20,true

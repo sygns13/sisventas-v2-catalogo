@@ -1,0 +1,39 @@
+{
+  "sunat-03": {
+    "descripcion": "Catálogo 03 de SUNAT: códigos de unidad de medida comercial. SUNAT remite a UN/ECE Rec. 20 Rev. 13; estado literal de la fuente. Activos = 20 de la guía XML de la factura 2.1 + PK (04-catalogo T2, ver README).",
+    "publicador": "SUNAT (Anexo 8) / UN/ECE-CEFACT",
+    "version": "UN/ECE Recommendation 20 Revision 13 (2017), citada por el Anexo 8 consolidado de AjustesValidacionesCPEv20261125.xlsx",
+    "fecha_fuente": "2026-11-25",
+    "urls": [
+      "https://www.unece.org/fileadmin/DAM/uncefact/recommendations/rec20/rec20_Rev13e_2017.xls",
+      "sisventas-v2/facturacion/docs/fuentes/AjustesValidacionesCPEv20261125.xlsx",
+      "sisventas-v2/facturacion/docs/fuentes/guia+xml+factura+version 2-1+1+0 (2)_0 (2).pdf"
+    ],
+    "licencia": "Información pública de SUNAT y UN/ECE",
+    "archivo_fuente": "fuente/rec20_Rev13e_2017.xls",
+    "sha256_fuente": "f2c8047556658510ce93b16ac9103cf1edd0329abf3fa8afacd66ad0ecbb9491",
+    "archivos": {
+      "unidades-medida.csv": {
+        "filas": 2117,
+        "sha256": "55b65b9fad4e94dde0fcc8b02a0a0ba14556336fb44d87cd29c84c1c5ed08435"
+      }
+    }
+  },
+  "sunat-07": {
+    "descripcion": "Catálogo 07 de SUNAT: códigos de tipo de afectación del IGV. Códigos, descripciones y tributos de la fuente; tributo_gratuito y gratuita se derivan de su columna de tributo (04-catalogo T2, ver README).",
+    "publicador": "Superintendencia Nacional de Aduanas y de Administración Tributaria (SUNAT)",
+    "version": "Anexo 8 consolidado, hoja Catálogos de AjustesValidacionesCPEv20261125.xlsx",
+    "fecha_fuente": "2026-11-25",
+    "urls": [
+      "https://cpe.sunat.gob.pe/",
+      "sisventas-v2/facturacion/docs/fuentes/AjustesValidacionesCPEv20261125.xlsx"
+    ],
+    "licencia": "Información pública de SUNAT",
+    "archivos": {
+      "afectaciones-igv.csv": {
+        "filas": 19,
+        "sha256": "195a262ed08e00a3c37b02240906e71c5f7e6c8ffe62d6fb8973c923796a1151"
+      }
+    }
+  }
+}
