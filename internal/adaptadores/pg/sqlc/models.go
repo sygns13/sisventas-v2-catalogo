@@ -8,16 +8,144 @@ import (
 	"time"
 
 	"github.com/google/uuid"
+	"github.com/jackc/pgx/v5/pgtype"
 )
 
-type Contadore struct {
-	TenantID uuid.UUID
-	Total    int64
+type AfectacionesIgv struct {
+	Codigo          string
+	Descripcion     string
+	Tributo         string
+	TributoGratuito pgtype.Text
+	Gratuita        bool
 }
 
-type Ping struct {
-	TenantID     uuid.UUID
-	ID           uuid.UUID
-	Mensaje      string
-	RegistradoEn time.Time
+type AuditoriaCatalogo struct {
+	ID        uuid.UUID
+	TenantID  uuid.UUID
+	Actor     string
+	Accion    string
+	Entidad   string
+	EntidadID string
+	Antes     []byte
+	Despues   []byte
+	TraceID   pgtype.Text
+	CreadoEn  time.Time
+}
+
+type Categoria struct {
+	ID             uuid.UUID
+	TenantID       uuid.UUID
+	Nombre         string
+	Activo         bool
+	Version        int32
+	LegacyID       pgtype.Int4
+	CreadoEn       time.Time
+	ActualizadoEn  time.Time
+	CreadoPor      pgtype.Text
+	ActualizadoPor pgtype.Text
+}
+
+type Marca struct {
+	ID             uuid.UUID
+	TenantID       uuid.UUID
+	Nombre         string
+	Activo         bool
+	Version        int32
+	LegacyID       pgtype.Int4
+	CreadoEn       time.Time
+	ActualizadoEn  time.Time
+	CreadoPor      pgtype.Text
+	ActualizadoPor pgtype.Text
+}
+
+type ModulosTenant struct {
+	TenantID   uuid.UUID
+	Inventario bool
+	Version    int32
+}
+
+type Presentacione struct {
+	ID             uuid.UUID
+	TenantID       uuid.UUID
+	Nombre         string
+	Activo         bool
+	Version        int32
+	LegacyID       pgtype.Int4
+	CreadoEn       time.Time
+	ActualizadoEn  time.Time
+	CreadoPor      pgtype.Text
+	ActualizadoPor pgtype.Text
+}
+
+type Producto struct {
+	ID                  uuid.UUID
+	TenantID            uuid.UUID
+	Codigo              string
+	Nombre              string
+	Descripcion         pgtype.Text
+	TipoItem            string
+	CategoriaID         uuid.UUID
+	MarcaID             pgtype.UUID
+	PresentacionID      pgtype.UUID
+	AfectacionIgv       string
+	CodigoTasa          pgtype.Text
+	IscSistema          pgtype.Text
+	IscTasa             pgtype.Numeric
+	IscMonto            pgtype.Numeric
+	Icbper              bool
+	CodigoProductoSunat pgtype.Text
+	ControlaLotes       bool
+	StockMinimo         pgtype.Numeric
+	Ubicacion           pgtype.Text
+	Activo              bool
+	Version             int32
+	LegacyID            pgtype.Int4
+	CreadoEn            time.Time
+	ActualizadoEn       time.Time
+	CreadoPor           pgtype.Text
+	ActualizadoPor      pgtype.Text
+	Busqueda            interface{}
+}
+
+type ProductoUnidade struct {
+	ID             uuid.UUID
+	TenantID       uuid.UUID
+	ProductoID     uuid.UUID
+	UnidadMedidaID uuid.UUID
+	Factor         pgtype.Numeric
+	EsBase         bool
+	CodigoBarras   pgtype.Text
+	Activo         bool
+	Version        int32
+	LegacyID       pgtype.Int4
+}
+
+type TasasTenant struct {
+	TenantID uuid.UUID
+	Nombre   string
+}
+
+type UnidadesMedida struct {
+	ID             uuid.UUID
+	TenantID       uuid.UUID
+	Nombre         string
+	Abreviatura    string
+	CodigoSunat    string
+	FactorSugerido pgtype.Numeric
+	Activo         bool
+	Version        int32
+	LegacyID       pgtype.Int4
+	CreadoEn       time.Time
+	ActualizadoEn  time.Time
+	CreadoPor      pgtype.Text
+	ActualizadoPor pgtype.Text
+}
+
+type UnidadesSunat struct {
+	Codigo       string
+	Descripcion  string
+	NombreFuente pgtype.Text
+	EstadoFuente pgtype.Text
+	Origen       string
+	Activo       bool
 }
