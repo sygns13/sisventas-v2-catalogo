@@ -1,4 +1,4 @@
-# Stubs Go del gRPC de Inventario (cliente de CAT-R7; el de Catálogo llega en T7) desde la copia versionada contratos/proto (task contratos:sync).
+# Stubs Go del gRPC de Catálogo (servidor, T7) y del de Inventario (cliente de CAT-R7) desde la copia versionada contratos/proto (task contratos:sync).
 # Plugins locales (versiones en Taskfile.yml, task proto:gen): sin BSR ni internet en la generación.
 # Salida versionada en internal/adaptadores/grpc/pb (como sqlc).
 version: v2

@@ -5,12 +5,11 @@
 //     catalogo/) en contratos/eventos/. Las pruebas de contrato de eventos
 //     validan contra esta copia, así que corren también en la CI del servicio
 //     (donde no está el repo contratos).
-//   - Proto: contratos/proto/sv/inventario/v1 en contratos/proto/, la fuente de
-//     los stubs del cliente de Inventario (task proto:gen, T5).
+//   - Proto: contratos/proto/sv/catalogo/v1 (gRPC propio, T7) y sv/inventario/v1
+//     (cliente de CAT-R7, T5) en contratos/proto/, la fuente de los stubs (task
+//     proto:gen).
 //   - GraphQL: contratos/graphql/catalogo.graphql en contratos/graphql/, el
 //     esquema del subgrafo (task gql:gen, T6).
-//
-// El proto propio (T7) se agrega aquí.
 package contratos
 
 import (
@@ -49,10 +48,10 @@ var Eventos = Copia{
 	Incluir: []string{"_comun/", "_tipos/catalogo.v1.schema.json", "catalogo/"},
 }
 
-// Proto: el gRPC de Inventario que llama este servicio (CAT-R7).
+// Proto: el gRPC propio y el de Inventario que llama este servicio (CAT-R7).
 var Proto = Copia{
 	Nombre: "proto", Sync: "task contratos:sync", Sufijo: ".proto",
-	Incluir: []string{"sv/inventario/v1/"},
+	Incluir: []string{"sv/catalogo/v1/", "sv/inventario/v1/"},
 }
 
 // GraphQL: el SDL del subgrafo de lectura (design §3.3, ADR-008).

@@ -3,7 +3,8 @@
 // Wiring: config → obs → verificador JWT (libs-go/auth, JWKS del IdP) →
 // migraciones (rol _owner: esquema + catálogos) → pools _app y _relay → dos
 // conexiones NATS (relay y consumidores, R86) → consulta a Inventario (CAT-R7)
-// → HTTP (REST y subgrafo GraphQL) + relay del outbox + réplicas de Organización, hasta SIGINT/SIGTERM.
+// → HTTP (REST y subgrafo GraphQL) + gRPC interno + relay del outbox + réplicas de
+// Organización, hasta SIGINT/SIGTERM.
 //
 //	catalogo          sirve
 //	catalogo salud    GET /health/ready local (healthcheck del contenedor distroless)
@@ -31,6 +32,7 @@ import (
 	"github.com/sygns13/sisventas-v2-libs-go/obs"
 
 	graphqlapi "github.com/sygns13/sisventas-v2-catalogo/internal/adaptadores/graphql"
+	grpcapi "github.com/sygns13/sisventas-v2-catalogo/internal/adaptadores/grpc"
 	httpapi "github.com/sygns13/sisventas-v2-catalogo/internal/adaptadores/http"
 	"github.com/sygns13/sisventas-v2-catalogo/internal/adaptadores/inventario"
 	natsapi "github.com/sygns13/sisventas-v2-catalogo/internal/adaptadores/nats"
@@ -53,6 +55,9 @@ type Config struct {
 	DSNApp   string `env:"PG_DSN_APP" required:"true"`   // rol catalogo_app (RLS)
 	DSNOwner string `env:"PG_DSN_OWNER" required:"true"` // rol catalogo_owner (migraciones)
 	DSNRelay string `env:"PG_DSN_RELAY" required:"true"` // rol catalogo_relay (outbox)
+
+	// GRPCAddr: gRPC interno (design §3.2); solo en sv-internal, sin Traefik ni puerto publicado.
+	GRPCAddr string `env:"GRPC_ADDR" default:":9090"`
 
 	// BusquedaMax: tamaño máximo de la página de productos en GraphQL (design §6).
 	BusquedaMax int `env:"BUSQUEDA_MAX_RESULTADOS" default:"50"`
@@ -140,22 +145,51 @@ func run() error {
 		return err
 	}
 
+	repo := pg.NuevoRepositorio(poolApp)
 	cfg.HTTP.Checks = []httpx.Check{datos.Check(poolApp), eventos.Check(ncRelay), auth.Check(verificador)}
 	srv := httpx.NewServer(cfg.HTTP, httpapi.Rutas(httpapi.Opciones{
 		Autenticacion: auth.HTTPMiddleware(verificador),
 		Idempotencia:  idem.Middleware(poolApp, idem.Opciones{}),
-		Catalogo:      aplicacion.NuevoServicio(pg.NuevoRepositorio(poolApp), inv),
+		Catalogo:      aplicacion.NuevoServicio(repo, inv),
 		GraphQL:       graphqlapi.Handler(consultas),
 	}))
+	srvGRPC := grpcapi.NuevoServidor(verificador, aplicacion.NuevasReplicas(repo))
+	lis, err := (&net.ListenConfig{}).Listen(ctx, "tcp", cfg.GRPCAddr)
+	if err != nil {
+		return fmt.Errorf("gRPC: %w", err)
+	}
 
 	g, gctx := errgroup.WithContext(ctx)
 	g.Go(func() error {
 		slog.InfoContext(gctx, "escuchando", slog.String("addr", srv.Addr))
 		return httpx.Run(gctx, srv, cfg.ApagadoGracia)
 	})
+	g.Go(func() error {
+		slog.InfoContext(gctx, "gRPC escuchando", slog.String("addr", cfg.GRPCAddr))
+		return srvGRPC.Serve(lis)
+	})
+	g.Go(func() error {
+		<-gctx.Done()
+		apagarGRPC(srvGRPC, cfg.ApagadoGracia)
+		return nil
+	})
 	g.Go(func() error { return eventos.RunRelay(gctx, poolRelay, jsRelay, eventos.RelayOpts{}) })
 	g.Go(func() error { return natsapi.ConsumirOrganizacion(gctx, jsCons, poolApp) })
 	return g.Wait()
+}
+
+// apagarGRPC termina las llamadas en curso; pasada la gracia, corta.
+func apagarGRPC(s interface {
+	GracefulStop()
+	Stop()
+}, gracia time.Duration) {
+	hecho := make(chan struct{})
+	go func() { s.GracefulStop(); close(hecho) }()
+	select {
+	case <-hecho:
+	case <-time.After(gracia):
+		s.Stop()
+	}
 }
 
 // tokenDeServicio: cuenta de servicio para llamar a Inventario (H-IDN-07).
