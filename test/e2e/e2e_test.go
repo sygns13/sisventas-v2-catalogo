@@ -124,11 +124,19 @@ func TestE2E(t *testing.T) {
 	}
 
 	// 2. Token real (vendedor de la empresa A): pasa el borde y el servicio valida
-	// el JWT; sin endpoints todavía, 404 RFC 9457 del propio servicio.
+	// el JWT; una ruta inexistente da el 404 RFC 9457 del propio servicio.
 	idp := kc.Nuevo(t, "https://auth."+dominio+"/realms/sisventas", c)
-	r := pedir(t, c, http.MethodGet, base, map[string]string{"Authorization": "Bearer " + idp.Token(t, kc.VendA)}, "")
+	cab := map[string]string{
+		"Authorization": "Bearer " + idp.Token(t, kc.VendA), "Content-Type": "application/json", "Idempotency-Key": "e2e-vendedor",
+	}
+	r := pedir(t, c, http.MethodGet, "https://app."+dominio+"/api/"+svc+"/no-existe", cab, "")
 	if r.estado != http.StatusNotFound || r.cab.Get("Content-Type") != "application/problem+json" {
 		t.Fatalf("GET con token = %d %s, se esperaba 404 del servicio", r.estado, r.cuerpo)
+	}
+
+	// El vendedor no tiene catalogo:editar (política del servicio): 403.
+	if r := pedir(t, c, http.MethodPost, base, cab, `{"nombre": "e2e"}`); r.estado != http.StatusForbidden {
+		t.Fatalf("POST del vendedor = %d %s, se esperaba 403", r.estado, r.cuerpo)
 	}
 
 	// 3. BD del stack migrada: catálogos con los conteos esperados (rol _app).
