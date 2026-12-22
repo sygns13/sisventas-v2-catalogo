@@ -32,6 +32,9 @@ import (
 	"github.com/sygns13/sisventas-v2-libs-go/obs"
 
 	httpapi "github.com/sygns13/sisventas-v2-catalogo/internal/adaptadores/http"
+	"github.com/sygns13/sisventas-v2-catalogo/internal/adaptadores/pg"
+	"github.com/sygns13/sisventas-v2-catalogo/internal/aplicacion"
+	"github.com/sygns13/sisventas-v2-catalogo/internal/permisos"
 	"github.com/sygns13/sisventas-v2-catalogo/migrations"
 )
 
@@ -81,12 +84,11 @@ func run() error {
 		return err
 	}
 	// JWT validado en el servicio aunque venga por Traefik (ADR-019, H-IDN-03).
-	// Sin política todavía: los endpoints con permisos (catalogo:leer,
-	// catalogo:editar) llegan desde T4 con cfgIdP.Politica = auth.MustPolitica(...).
 	cfgIdP, err := config.Load[auth.Config]("SV_IDP")
 	if err != nil {
 		return err
 	}
+	cfgIdP.Politica = permisos.Politica()
 	verificador, err := auth.NewVerifier(ctx, cfgIdP)
 	if err != nil {
 		return err
@@ -120,6 +122,7 @@ func run() error {
 	srv := httpx.NewServer(cfg.HTTP, httpapi.Rutas(httpapi.Opciones{
 		Autenticacion: auth.HTTPMiddleware(verificador),
 		Idempotencia:  idem.Middleware(poolApp, idem.Opciones{}),
+		Catalogo:      aplicacion.NuevoServicio(pg.NuevoRepositorio(poolApp)),
 	}))
 
 	g, gctx := errgroup.WithContext(ctx)

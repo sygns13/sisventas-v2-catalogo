@@ -1,3 +1,3 @@
-// Package dominio: entidades y reglas puras de Catálogo (sin E/S): productos,
-// unidades de venta y maestros (04-catalogo design §2). Se llena desde T4.
+// Package dominio: entidades y reglas puras de Catálogo (sin E/S): maestros
+// (H-CAT-02), productos y unidades de venta (04-catalogo design §2).
 package dominio

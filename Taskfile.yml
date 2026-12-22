@@ -54,6 +54,14 @@ tasks:
     desc: Copia de catálogos contra su manifiesto, migración al día e igual a contratos (si está el repo)
     cmds: [go test -count=1 ./internal/catalogos]
 
+  contratos:sync:
+    desc: "Copia los JSON Schema de eventos (../contratos/eventos → contratos/eventos) con manifiesto SHA-256"
+    cmds: [go run ./cmd/contratos]
+
+  contratos:verificar:
+    desc: Copia de esquemas contra su manifiesto e igual a contratos (si está el repo)
+    cmds: [go test -count=1 ./internal/contratos]
+
   up:
     desc: Construye y levanta el servicio en el stack local (requiere `task up:identidad` en plataforma; o todo junto con `task up:catalogo` allí)
     cmds: ['task -d ../plataforma servicio:up SVC={{.SVC}}']

@@ -7,8 +7,9 @@ Generado desde `plataforma/templates/go-service`.
 ```
 task -d ../plataforma up:catalogo   # infra + identidad + servicio
 task test                           # unitarias
-task test:integracion               # esquema, RLS, privilegios y catálogos (Testcontainers)
+task test:integracion               # esquema, RLS, catálogos y API de maestros (Testcontainers)
 task e2e                            # borde (401), token real → servicio, catálogos cargados
+task contratos:sync                 # copia los JSON Schema de ../contratos/eventos
 task catalogos:sync                 # copia ../contratos/catalogos y regenera la migración de datos
 ```
 
