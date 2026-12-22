@@ -16,6 +16,7 @@ import (
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgconn"
+	"github.com/jackc/pgx/v5/pgtype"
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/jackc/pgx/v5/stdlib"
 	"github.com/pressly/goose/v3"
@@ -230,7 +231,7 @@ func TestCatalogosSunat(t *testing.T) {
 	}
 
 	q := sqlc.New(e.app)
-	activas, err := q.ListarUnidadesSunat(ctx)
+	activas, err := q.ListarUnidadesSunat(ctx, pgtype.Bool{Bool: true, Valid: true})
 	if err != nil || len(activas) != 21 {
 		t.Fatalf("unidades activas: %d, err=%v", len(activas), err)
 	}
@@ -325,15 +326,16 @@ func TestRestricciones(t *testing.T) {
 	}
 }
 
-// La columna de búsqueda ignora tildes y mayúsculas, e incluye el código.
+// La columna de búsqueda ignora tildes y mayúsculas, e incluye el código; los
+// comodines de LIKE se buscan literales.
 func TestBusqueda_ColumnaGenerada(t *testing.T) {
 	e := nuevoEntorno(t)
 	e.sembrar(t, testkit.TenantA)
-	for consulta, want := range map[string]int{"fotografico": 1, "FOTOGRÁFICO": 1, "pap-a4": 1, "lapicero": 0} {
+	for consulta, want := range map[string]int{"fotografico": 1, "FOTOGRÁFICO": 1, "pap-a4": 1, "grafi": 1, "lapicero": 0, "%": 0, "_": 0, `\`: 0} {
 		var n int
 		err := e.enTenant(t.Context(), testkit.TenantA, func(tx pgx.Tx) error {
 			return tx.QueryRow(t.Context(),
-				"SELECT count(*) FROM productos WHERE busqueda @@ plainto_tsquery('simple', unaccent_inmutable($1))", consulta).Scan(&n)
+				"SELECT count(*) FROM productos WHERE texto_busqueda LIKE ALL ((SELECT patrones_busqueda(ARRAY[$1::text]))::text[])", consulta).Scan(&n)
 		})
 		if err != nil || n != want {
 			t.Errorf("%q: %d productos (se esperan %d), err=%v", consulta, n, want, err)

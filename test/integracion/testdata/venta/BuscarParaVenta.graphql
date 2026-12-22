@@ -1,0 +1,20 @@
+# Punto de venta (design §3.3): una sola petición a tres subgrafos.
+query BuscarParaVenta($q: String!, $est: ID!) {
+  productos(buscar: $q, tamano: 15) {
+    total
+    items {
+      id codigo nombre descripcion controlaLotes stockMinimo ubicacion
+      categoria { nombre }
+      marca { nombre }
+      presentacion { nombre }
+      afectacionIgv { codigo }
+      isc { sistema tasa monto }
+      existencias(establecimientoId: $est) { establecimiento { nombre } disponibleBase estado }
+      unidades {
+        id factor esBase codigoBarras
+        unidadMedida { nombre abreviatura codigoSunat }
+        precio(establecimientoId: $est) { valorUnitario precioConImpuesto }
+      }
+    }
+  }
+}

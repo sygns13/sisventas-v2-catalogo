@@ -19,6 +19,14 @@ func aTexto(s *string) pgtype.Text {
 	return texto(*s)
 }
 
+// aBool: nil = NULL (sin filtro).
+func aBool(b *bool) pgtype.Bool {
+	if b == nil {
+		return pgtype.Bool{}
+	}
+	return pgtype.Bool{Bool: *b, Valid: true}
+}
+
 func aUUID(id *uuid.UUID) pgtype.UUID {
 	if id == nil {
 		return pgtype.UUID{}

@@ -7,8 +7,10 @@
 //     (donde no está el repo contratos).
 //   - Proto: contratos/proto/sv/inventario/v1 en contratos/proto/, la fuente de
 //     los stubs del cliente de Inventario (task proto:gen, T5).
+//   - GraphQL: contratos/graphql/catalogo.graphql en contratos/graphql/, el
+//     esquema del subgrafo (task gql:gen, T6).
 //
-// El SDL (T6) y el proto propio (T7) se agregan aquí.
+// El proto propio (T7) se agrega aquí.
 package contratos
 
 import (
@@ -35,7 +37,7 @@ const Manifiesto = "MANIFIESTO.sha256"
 // Sufijo bajo las rutas de Incluir (relativas, con "/"; una que termina en
 // "/" incluye los archivos de ese directorio, sin subdirectorios).
 type Copia struct {
-	Nombre  string // para los mensajes: "esquemas", "proto"
+	Nombre  string // para los mensajes: "esquemas", "proto", "SDL"
 	Sync    string // tarea que regenera la copia
 	Sufijo  string
 	Incluir []string
@@ -51,6 +53,12 @@ var Eventos = Copia{
 var Proto = Copia{
 	Nombre: "proto", Sync: "task contratos:sync", Sufijo: ".proto",
 	Incluir: []string{"sv/inventario/v1/"},
+}
+
+// GraphQL: el SDL del subgrafo de lectura (design §3.3, ADR-008).
+var GraphQL = Copia{
+	Nombre: "SDL", Sync: "task contratos:sync", Sufijo: ".graphql",
+	Incluir: []string{"catalogo.graphql"},
 }
 
 func (c Copia) incluido(rel string) bool {

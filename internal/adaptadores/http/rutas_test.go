@@ -127,6 +127,7 @@ func nuevaPrueba(t *testing.T) *prueba {
 			return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { p.idem++; next.ServeHTTP(w, r) })
 		},
 		Catalogo: p.cat,
+		GraphQL:  http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) { w.WriteHeader(http.StatusOK) }),
 	}))
 	return p
 }
@@ -358,9 +359,10 @@ func TestErrores_HTTP(t *testing.T) {
 func TestRutas_OpcionesObligatorias(t *testing.T) {
 	mw := func(h http.Handler) http.Handler { return h }
 	for nombre, o := range map[string]httpapi.Opciones{
-		"autenticación": {Idempotencia: mw, Catalogo: &falso{}},
-		"idempotencia":  {Autenticacion: mw, Catalogo: &falso{}},
-		"catálogo":      {Autenticacion: mw, Idempotencia: mw},
+		"autenticación": {Idempotencia: mw, Catalogo: &falso{}, GraphQL: http.NotFoundHandler()},
+		"idempotencia":  {Autenticacion: mw, Catalogo: &falso{}, GraphQL: http.NotFoundHandler()},
+		"catálogo":      {Autenticacion: mw, Idempotencia: mw, GraphQL: http.NotFoundHandler()},
+		"subgrafo":      {Autenticacion: mw, Idempotencia: mw, Catalogo: &falso{}},
 	} {
 		func() {
 			defer func() {
@@ -370,5 +372,29 @@ func TestRutas_OpcionesObligatorias(t *testing.T) {
 			}()
 			httpapi.Rutas(o)
 		}()
+	}
+}
+
+// El subgrafo está fuera de Prefijo, solo por POST y con la misma autenticación.
+func TestRutas_GraphQL(t *testing.T) {
+	p := nuevaPrueba(t)
+	for _, c := range []struct {
+		metodo, token string
+		want          int
+	}{
+		{http.MethodPost, p.idp.Firmar(p.idp.Usuario(uuid.New(), "vendedor")), http.StatusOK},
+		{http.MethodPost, p.idp.Firmar(p.idp.Plataforma()), http.StatusForbidden},
+		{http.MethodPost, "", http.StatusUnauthorized},
+		{http.MethodGet, "", http.StatusMethodNotAllowed},
+	} {
+		req := httptest.NewRequestWithContext(t.Context(), c.metodo, httpapi.RutaGraphQL, nil)
+		if c.token != "" {
+			req.Header.Set("Authorization", "Bearer "+c.token)
+		}
+		rec := httptest.NewRecorder()
+		p.h.ServeHTTP(rec, req)
+		if rec.Code != c.want {
+			t.Errorf("%s: %d, se esperaba %d", c.metodo, rec.Code, c.want)
+		}
 	}
 }

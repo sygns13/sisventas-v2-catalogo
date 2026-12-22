@@ -1,0 +1,345 @@
+{
+  "escenario": "catalogo/productos-venta-forma",
+  "pasos": [
+    {
+      "nombre": "unidad-base",
+      "metodo": "POST",
+      "ruta": "/api/backend/productos/productosventa",
+      "estado": 200,
+      "cuerpo": {
+        "content": [
+          {
+            "almacen": {
+              "activo": null,
+              "borrado": null,
+              "codigo": null,
+              "createdAt": null,
+              "departamento": null,
+              "direccion": "Av. Luzuriaga N° 814",
+              "distrito": null,
+              "distritoId": null,
+              "empresaId": null,
+              "id": 1,
+              "nombre": "Sede Principal",
+              "pais": null,
+              "provincia": null,
+              "updatedAd": null,
+              "userId": null
+            },
+            "detalleUnidadProducto": {
+              "activo": null,
+              "almacenId": null,
+              "borrado": null,
+              "codigoUnidad": "213dasxxx",
+              "costoCompra": 8.0,
+              "createdAt": null,
+              "empresaId": null,
+              "id": 14,
+              "precio": 11.0,
+              "productoId": null,
+              "unidad": {
+                "abreviatura": "Und.",
+                "activo": null,
+                "borrado": null,
+                "cantidad": 1.0,
+                "createdAt": null,
+                "empresaId": null,
+                "id": 1,
+                "nombre": "Unidad",
+                "updatedAd": null,
+                "userId": null
+              },
+              "updatedAd": null,
+              "userId": null
+            },
+            "producto": {
+              "activo": 1,
+              "activoLotes": 1,
+              "afectoIgv": 1,
+              "afectoIsc": 1,
+              "borrado": 0,
+              "codigoProducto": "213dasxxx",
+              "codigoUnidad": "213dasxxx",
+              "composicion": "asd sads asdad",
+              "createdAt": "<FECHA>",
+              "empresaId": 1,
+              "fecha": "<FECHA>",
+              "id": 18,
+              "marca": {
+                "activo": 1,
+                "borrado": 0,
+                "createdAt": null,
+                "empresaId": null,
+                "id": 2,
+                "nombre": "Gloria edi",
+                "updatedAd": null,
+                "userId": null
+              },
+              "nombre": "producto asds sad sadas",
+              "precioCompra": 8.0,
+              "precioUnidad": 11.0,
+              "presentacion": {
+                "activo": 1,
+                "borrado": 2,
+                "createdAt": null,
+                "empresaId": null,
+                "id": 1,
+                "presentacion": "GENERAL",
+                "updatedAd": null,
+                "userId": null
+              },
+              "prioridad": "2",
+              "stockMinimo": 3.0,
+              "tasaIsc": 10.0,
+              "tipoProducto": {
+                "activo": 1,
+                "borrado": 0,
+                "createdAt": null,
+                "empresaId": null,
+                "id": 2,
+                "tipo": "tipoo producto 2",
+                "tipoProductoId": null,
+                "updatedAd": null,
+                "userId": null
+              },
+              "tipoTasaIsc": 1,
+              "ubicacion": "asdsad",
+              "updatedAd": "<FECHA>",
+              "userId": 2
+            },
+            "stock": {
+              "activo": null,
+              "almacenId": null,
+              "borrado": null,
+              "cantidad": 109.0,
+              "createdAt": null,
+              "empresaId": null,
+              "id": 28,
+              "productoId": null,
+              "updatedAd": null,
+              "userId": null
+            }
+          }
+        ],
+        "empty": false,
+        "first": true,
+        "last": true,
+        "number": 0,
+        "numberOfElements": 1,
+        "pageable": {
+          "offset": 0,
+          "pageNumber": 0,
+          "pageSize": 10,
+          "paged": true,
+          "sort": {
+            "empty": true,
+            "sorted": false,
+            "unsorted": true
+          },
+          "unpaged": false
+        },
+        "size": 10,
+        "sort": {
+          "empty": true,
+          "sorted": false,
+          "unsorted": true
+        },
+        "totalElements": 1,
+        "totalPages": 1
+      }
+    },
+    {
+      "nombre": "unidad-factor-3",
+      "metodo": "POST",
+      "ruta": "/api/backend/productos/productosventa",
+      "estado": 200,
+      "cuerpo": {
+        "content": [
+          {
+            "almacen": {
+              "activo": null,
+              "borrado": null,
+              "codigo": null,
+              "createdAt": null,
+              "departamento": null,
+              "direccion": "Av. Luzuriaga N° 814",
+              "distrito": null,
+              "distritoId": null,
+              "empresaId": null,
+              "id": 1,
+              "nombre": "Sede Principal",
+              "pais": null,
+              "provincia": null,
+              "updatedAd": null,
+              "userId": null
+            },
+            "detalleUnidadProducto": {
+              "activo": null,
+              "almacenId": null,
+              "borrado": null,
+              "codigoUnidad": "321321",
+              "costoCompra": 32.0,
+              "createdAt": null,
+              "empresaId": null,
+              "id": 18,
+              "precio": 35.0,
+              "productoId": null,
+              "unidad": {
+                "abreviatura": "3",
+                "activo": null,
+                "borrado": null,
+                "cantidad": 3.0,
+                "createdAt": null,
+                "empresaId": null,
+                "id": 8,
+                "nombre": "asdsad",
+                "updatedAd": null,
+                "userId": null
+              },
+              "updatedAd": null,
+              "userId": null
+            },
+            "producto": {
+              "activo": 1,
+              "activoLotes": 1,
+              "afectoIgv": 1,
+              "afectoIsc": 1,
+              "borrado": 0,
+              "codigoProducto": "213dasxxx",
+              "codigoUnidad": "213dasxxx",
+              "composicion": "asd sads asdad",
+              "createdAt": "<FECHA>",
+              "empresaId": 1,
+              "fecha": "<FECHA>",
+              "id": 18,
+              "marca": {
+                "activo": 1,
+                "borrado": 0,
+                "createdAt": null,
+                "empresaId": null,
+                "id": 2,
+                "nombre": "Gloria edi",
+                "updatedAd": null,
+                "userId": null
+              },
+              "nombre": "producto asds sad sadas",
+              "precioCompra": 8.0,
+              "precioUnidad": 11.0,
+              "presentacion": {
+                "activo": 1,
+                "borrado": 2,
+                "createdAt": null,
+                "empresaId": null,
+                "id": 1,
+                "presentacion": "GENERAL",
+                "updatedAd": null,
+                "userId": null
+              },
+              "prioridad": "2",
+              "stockMinimo": 3.0,
+              "tasaIsc": 10.0,
+              "tipoProducto": {
+                "activo": 1,
+                "borrado": 0,
+                "createdAt": null,
+                "empresaId": null,
+                "id": 2,
+                "tipo": "tipoo producto 2",
+                "tipoProductoId": null,
+                "updatedAd": null,
+                "userId": null
+              },
+              "tipoTasaIsc": 1,
+              "ubicacion": "asdsad",
+              "updatedAd": "<FECHA>",
+              "userId": 2
+            },
+            "stock": {
+              "activo": null,
+              "almacenId": null,
+              "borrado": null,
+              "cantidad": 109.0,
+              "createdAt": null,
+              "empresaId": null,
+              "id": 28,
+              "productoId": null,
+              "updatedAd": null,
+              "userId": null
+            }
+          }
+        ],
+        "empty": false,
+        "first": true,
+        "last": true,
+        "number": 0,
+        "numberOfElements": 1,
+        "pageable": {
+          "offset": 0,
+          "pageNumber": 0,
+          "pageSize": 10,
+          "paged": true,
+          "sort": {
+            "empty": true,
+            "sorted": false,
+            "unsorted": true
+          },
+          "unpaged": false
+        },
+        "size": 10,
+        "sort": {
+          "empty": true,
+          "sorted": false,
+          "unsorted": true
+        },
+        "totalElements": 1,
+        "totalPages": 1
+      }
+    },
+    {
+      "nombre": "sin-coincidencias",
+      "metodo": "POST",
+      "ruta": "/api/backend/productos/productosventa",
+      "estado": 200,
+      "cuerpo": {
+        "content": [],
+        "empty": true,
+        "first": true,
+        "last": true,
+        "number": 0,
+        "numberOfElements": 0,
+        "pageable": {
+          "offset": 0,
+          "pageNumber": 0,
+          "pageSize": 10,
+          "paged": true,
+          "sort": {
+            "empty": true,
+            "sorted": false,
+            "unsorted": true
+          },
+          "unpaged": false
+        },
+        "size": 10,
+        "sort": {
+          "empty": true,
+          "sorted": false,
+          "unsorted": true
+        },
+        "totalElements": 0,
+        "totalPages": 0
+      }
+    }
+  ],
+  "verificaciones": [
+    {
+      "nombre": "stock-producto-18-almacen-1",
+      "filas": [
+        {
+          "almacen_id": "1",
+          "cantidad": "109",
+          "producto_id": "18"
+        }
+      ]
+    }
+  ]
+}

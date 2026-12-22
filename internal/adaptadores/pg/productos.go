@@ -144,25 +144,26 @@ func deIsc(i *dominio.Isc) (sistema pgtype.Text, tasa, monto pgtype.Numeric) {
 }
 
 func (t *txPG) Productos(ctx context.Context, ids []uuid.UUID) ([]dominio.Producto, error) {
-	filas, err := t.q.ProductosPorIds(ctx, ids)
+	return leerProductos(ctx, t.q, ids)
+}
+
+// leerProductos con todas sus unidades.
+func leerProductos(ctx context.Context, q *sqlc.Queries, ids []uuid.UUID) ([]dominio.Producto, error) {
+	filas, err := q.ProductosPorIds(ctx, ids)
 	if err != nil {
 		return nil, err
 	}
-	unidades, err := t.q.UnidadesDeProductos(ctx, ids)
+	unidades, err := q.UnidadesDeProductos(ctx, ids)
 	if err != nil {
 		return nil, err
 	}
 	porProducto := make(map[uuid.UUID][]dominio.ProductoUnidad, len(filas))
 	for _, u := range unidades {
-		factor, err := deNumeric(u.Factor)
+		pu, err := unidadVenta(u)
 		if err != nil {
 			return nil, err
 		}
-		porProducto[u.ProductoID] = append(porProducto[u.ProductoID], dominio.ProductoUnidad{
-			ID: u.ID, UnidadMedidaID: u.UnidadMedidaID, Nombre: u.Nombre, Abreviatura: u.Abreviatura,
-			CodigoSunat: u.CodigoSunat, Factor: *factor, EsBase: u.EsBase, CodigoBarras: deTexto(u.CodigoBarras),
-			Activo: u.Activo,
-		})
+		porProducto[u.ProductoID] = append(porProducto[u.ProductoID], pu)
 	}
 	out := make([]dominio.Producto, 0, len(filas))
 	for _, f := range filas {
@@ -174,6 +175,18 @@ func (t *txPG) Productos(ctx context.Context, ids []uuid.UUID) ([]dominio.Produc
 		out = append(out, p)
 	}
 	return out, nil
+}
+
+func unidadVenta(u sqlc.UnidadesDeProductosRow) (dominio.ProductoUnidad, error) {
+	factor, err := deNumeric(u.Factor)
+	if err != nil {
+		return dominio.ProductoUnidad{}, err
+	}
+	return dominio.ProductoUnidad{
+		ID: u.ID, UnidadMedidaID: u.UnidadMedidaID, Nombre: u.Nombre, Abreviatura: u.Abreviatura,
+		CodigoSunat: u.CodigoSunat, Factor: *factor, EsBase: u.EsBase, CodigoBarras: deTexto(u.CodigoBarras),
+		Activo: u.Activo,
+	}, nil
 }
 
 func producto(f sqlc.ProductosPorIdsRow) (dominio.Producto, error) {

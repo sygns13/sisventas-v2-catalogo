@@ -26,6 +26,7 @@ import (
 	"github.com/sygns13/sisventas-v2-libs-go/idem"
 	"github.com/sygns13/sisventas-v2-libs-go/testkit"
 
+	graphqlapi "github.com/sygns13/sisventas-v2-catalogo/internal/adaptadores/graphql"
 	httpapi "github.com/sygns13/sisventas-v2-catalogo/internal/adaptadores/http"
 	"github.com/sygns13/sisventas-v2-catalogo/internal/adaptadores/pg"
 	"github.com/sygns13/sisventas-v2-catalogo/internal/aplicacion"
@@ -39,6 +40,7 @@ type api struct {
 	h     http.Handler
 	relay *pgxpool.Pool
 	inv   *inventarioPrueba
+	sql   *contadorSQL // sentencias del subgrafo GraphQL
 }
 
 // nuevaAPI levanta una BD migrada (sin datos de tenant) y el handler HTTP
@@ -49,7 +51,17 @@ func nuevaAPI(t *testing.T) *api {
 		t.Skip("integración: requiere Docker")
 	}
 	t.Parallel()
-	a := &api{entorno: nuevoEntorno(t), idp: authkit.NuevoIdP(t), inv: &inventarioPrueba{}}
+	return levantarAPI(t)
+}
+
+// levantarAPI es nuevaAPI sin t.Parallel: Go corre primero las pruebas
+// secuenciales, así que las de rendimiento no compiten con las demás.
+func levantarAPI(t *testing.T) *api {
+	t.Helper()
+	if testing.Short() {
+		t.Skip("integración: requiere Docker")
+	}
+	a := &api{entorno: nuevoEntorno(t), idp: authkit.NuevoIdP(t), inv: &inventarioPrueba{}, sql: &contadorSQL{}}
 	a.relay = testkit.Pool(t, a.bd.Relay)
 	cfg := a.idp.Config()
 	cfg.Politica = permisos.Politica()
@@ -57,10 +69,25 @@ func nuevaAPI(t *testing.T) *api {
 	if err != nil {
 		t.Fatal(err)
 	}
+	cfgPool, err := pgxpool.ParseConfig(a.bd.App)
+	if err != nil {
+		t.Fatal(err)
+	}
+	cfgPool.ConnConfig.Tracer = a.sql
+	pool, err := pgxpool.NewWithConfig(t.Context(), cfgPool)
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(pool.Close)
+	consultas, err := aplicacion.NuevasConsultas(pg.NuevoLector(pool), 50)
+	if err != nil {
+		t.Fatal(err)
+	}
 	a.h = httpx.Handler(httpx.Config{}, httpapi.Rutas(httpapi.Opciones{
 		Autenticacion: auth.HTTPMiddleware(v),
 		Idempotencia:  idem.Middleware(a.app, idem.Opciones{}),
 		Catalogo:      aplicacion.NuevoServicio(pg.NuevoRepositorio(a.app), a.inv),
+		GraphQL:       graphqlapi.Handler(consultas),
 	}))
 	val, err := contratos.NuevoValidador("../../contratos/eventos")
 	if err != nil {

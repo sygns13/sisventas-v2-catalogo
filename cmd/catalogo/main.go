@@ -3,7 +3,7 @@
 // Wiring: config → obs → verificador JWT (libs-go/auth, JWKS del IdP) →
 // migraciones (rol _owner: esquema + catálogos) → pools _app y _relay → dos
 // conexiones NATS (relay y consumidores, R86) → consulta a Inventario (CAT-R7)
-// → HTTP + relay del outbox + réplicas de Organización, hasta SIGINT/SIGTERM.
+// → HTTP (REST y subgrafo GraphQL) + relay del outbox + réplicas de Organización, hasta SIGINT/SIGTERM.
 //
 //	catalogo          sirve
 //	catalogo salud    GET /health/ready local (healthcheck del contenedor distroless)
@@ -30,6 +30,7 @@ import (
 	"github.com/sygns13/sisventas-v2-libs-go/idem"
 	"github.com/sygns13/sisventas-v2-libs-go/obs"
 
+	graphqlapi "github.com/sygns13/sisventas-v2-catalogo/internal/adaptadores/graphql"
 	httpapi "github.com/sygns13/sisventas-v2-catalogo/internal/adaptadores/http"
 	"github.com/sygns13/sisventas-v2-catalogo/internal/adaptadores/inventario"
 	natsapi "github.com/sygns13/sisventas-v2-catalogo/internal/adaptadores/nats"
@@ -52,6 +53,9 @@ type Config struct {
 	DSNApp   string `env:"PG_DSN_APP" required:"true"`   // rol catalogo_app (RLS)
 	DSNOwner string `env:"PG_DSN_OWNER" required:"true"` // rol catalogo_owner (migraciones)
 	DSNRelay string `env:"PG_DSN_RELAY" required:"true"` // rol catalogo_relay (outbox)
+
+	// BusquedaMax: tamaño máximo de la página de productos en GraphQL (design §6).
+	BusquedaMax int `env:"BUSQUEDA_MAX_RESULTADOS" default:"50"`
 
 	MigrarTimeout time.Duration `env:"MIGRAR_TIMEOUT" default:"2m"`
 	ApagadoGracia time.Duration `env:"APAGADO_GRACIA" default:"10s"`
@@ -131,11 +135,17 @@ func run() error {
 	}
 	defer func() { _ = cerrarInv() }()
 
+	consultas, err := aplicacion.NuevasConsultas(pg.NuevoLector(poolApp), cfg.BusquedaMax)
+	if err != nil {
+		return err
+	}
+
 	cfg.HTTP.Checks = []httpx.Check{datos.Check(poolApp), eventos.Check(ncRelay), auth.Check(verificador)}
 	srv := httpx.NewServer(cfg.HTTP, httpapi.Rutas(httpapi.Opciones{
 		Autenticacion: auth.HTTPMiddleware(verificador),
 		Idempotencia:  idem.Middleware(poolApp, idem.Opciones{}),
 		Catalogo:      aplicacion.NuevoServicio(pg.NuevoRepositorio(poolApp), inv),
+		GraphQL:       graphqlapi.Handler(consultas),
 	}))
 
 	g, gctx := errgroup.WithContext(ctx)

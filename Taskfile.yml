@@ -11,6 +11,8 @@ vars:
   # Plugins de task proto:gen (protoc-gen-go = versión de google.golang.org/protobuf en go.mod).
   PROTOC_GEN_GO: v1.36.12
   PROTOC_GEN_GO_GRPC: v1.6.2
+  # CLI de Cosmo (13 T1; igual que contratos)
+  WGC: 0.136.6
 
 tasks:
   default:
@@ -58,12 +60,28 @@ tasks:
     cmds: [go test -count=1 ./internal/catalogos]
 
   contratos:sync:
-    desc: "Copia los JSON Schema de eventos (../contratos/eventos → contratos/eventos) y el proto de Inventario (../contratos/proto → contratos/proto) con manifiesto SHA-256"
+    desc: "Copia los JSON Schema de eventos, el proto de Inventario y el SDL del subgrafo (../contratos/{eventos,proto,graphql} → contratos/) con manifiesto SHA-256"
     cmds: [go run ./cmd/contratos]
 
   contratos:verificar:
-    desc: Copias de esquemas y proto contra su manifiesto e iguales a contratos (si está el repo); stubs gRPC al día
-    cmds: [go test -count=1 ./internal/contratos ./internal/adaptadores/grpc/pb]
+    desc: Copias de esquemas, proto y SDL contra su manifiesto e iguales a contratos (si está el repo); stubs gRPC y código GraphQL al día
+    cmds: [go test -count=1 ./internal/contratos ./internal/adaptadores/grpc/pb ./internal/adaptadores/graphql/generado]
+
+  gql:gen:
+    desc: Regenera el subgrafo GraphQL (internal/adaptadores/graphql/generado y las firmas de *.resolvers.go) desde contratos/graphql con gqlgen (go tool)
+    dir: internal/adaptadores/graphql
+    cmds: [go tool gqlgen generate --config gqlgen.yml]
+
+  gql:componer:
+    desc: "Composición offline con wgc (ADR-008; Node ≥ 22): el subgrafo solo → bin/supergrafo.json, y con los falsos de 06 y 07 → test/integracion/testdata/venta/supergrafo.json (versionado)"
+    env:
+      DISABLE_UPDATE_CHECK: "true"
+      COSMO_TELEMETRY_DISABLED: "true"
+    cmds:
+      - mkdir -p bin
+      - npx --yes wgc@{{.WGC}} router compose -i internal/adaptadores/graphql/compose.yaml -o bin/supergrafo.json
+      - npx --yes wgc@{{.WGC}} router compose -i test/integracion/testdata/venta/compose.yaml -o test/integracion/testdata/venta/supergrafo.json
+      - go test -count=1 -run TestSupergrafoAlDia ./test/integracion -sellar
 
   proto:gen:
     desc: Regenera los stubs gRPC (internal/adaptadores/grpc/pb) desde contratos/proto con buf y plugins locales (contenedor)

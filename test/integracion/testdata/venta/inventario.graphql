@@ -1,0 +1,24 @@
+# Subgrafo FALSO de 07-inventario (design §4.3), solo con lo que usa BuscarParaVenta.
+# En el real, Establecimiento es la entidad de Organización y su nombre lo resuelve ese subgrafo.
+extend schema @link(url: "https://specs.apollo.dev/federation/v2.5", import: ["@key", "@external"])
+
+type Producto @key(fields: "id") {
+  id: ID! @external
+  "null = sin registro de existencias en el establecimiento."
+  existencias(establecimientoId: ID!): Existencias
+}
+
+type Existencias {
+  establecimiento: Establecimiento!
+  disponibleBase: Decimal!
+  estado: EstadoStock!
+}
+
+type Establecimiento {
+  id: ID!
+  nombre: String!
+}
+
+enum EstadoStock { OK BAJO AGOTADO }
+
+scalar Decimal

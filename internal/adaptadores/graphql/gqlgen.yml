@@ -1,0 +1,59 @@
+# gqlgen (ADR-008; Federation v2.5): `task gql:gen` regenera generado/ desde la copia versionada del SDL
+# (contratos/graphql, task contratos:sync). Resolvers a mano en *.resolvers.go (gqlgen conserva su cuerpo).
+schema:
+  - ../../../contratos/graphql/catalogo.graphql
+exec:
+  filename: generado/exec.go
+  package: generado
+federation:
+  filename: generado/federation.go
+  package: generado
+  version: 2
+  # _entities: una llamada por tipo con todas sus representaciones (GQL-R2), sin tocar el SDL del contrato (R233).
+  options:
+    entity_resolver_multi: true
+model:
+  filename: generado/modelos.go
+  package: generado
+resolver:
+  layout: follow-schema
+  dir: .
+  package: graphqlapi
+  filename_template: "{name}.resolvers.go"
+  type: Resolver
+omit_gqlgen_version_in_file_notice: true
+omit_getters: true
+autobind:
+  - github.com/sygns13/sisventas-v2-catalogo/internal/dominio
+models:
+  ID:
+    model:
+      - github.com/99designs/gqlgen/graphql.ID
+      - github.com/99designs/gqlgen/graphql.UUID
+  Int:
+    model: github.com/99designs/gqlgen/graphql.Int
+  Decimal:
+    model: github.com/sygns13/sisventas-v2-catalogo/internal/adaptadores/graphql/modelo.Decimal
+  TipoItem:
+    model: github.com/99designs/gqlgen/graphql.String
+  Categoria:
+    model: github.com/sygns13/sisventas-v2-catalogo/internal/dominio.Maestro
+  Marca:
+    model: github.com/sygns13/sisventas-v2-catalogo/internal/dominio.Maestro
+  Presentacion:
+    model: github.com/sygns13/sisventas-v2-catalogo/internal/dominio.Maestro
+  # Entidades federadas: tipos propios con IsEntity.
+  Producto:
+    model: github.com/sygns13/sisventas-v2-catalogo/internal/adaptadores/graphql/modelo.Producto
+    fields:
+      categoria: { resolver: true }
+      marca: { resolver: true }
+      presentacion: { resolver: true }
+      afectacionIgv: { resolver: true }
+      unidades: { resolver: true }
+      unidadBase: { resolver: true }
+  ProductoUnidad:
+    model: github.com/sygns13/sisventas-v2-catalogo/internal/adaptadores/graphql/modelo.ProductoUnidad
+    fields:
+      producto: { resolver: true }
+      unidadMedida: { resolver: true }

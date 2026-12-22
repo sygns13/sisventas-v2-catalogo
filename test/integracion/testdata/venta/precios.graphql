@@ -1,0 +1,14 @@
+# Subgrafo FALSO de 06-precios-promociones (design §3.3), solo con lo que usa BuscarParaVenta.
+extend schema @link(url: "https://specs.apollo.dev/federation/v2.5", import: ["@key", "@external"])
+
+type ProductoUnidad @key(fields: "id") {
+  id: ID! @external
+  precio(establecimientoId: ID, listaId: ID): PrecioVigente
+}
+
+type PrecioVigente {
+  valorUnitario: Decimal!
+  precioConImpuesto: Decimal!
+}
+
+scalar Decimal
