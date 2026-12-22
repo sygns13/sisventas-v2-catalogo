@@ -20,5 +20,5 @@ RUN --mount=type=cache,target=/go/pkg/mod --mount=type=cache,target=/root/.cache
 FROM ${SV_IMG_DISTROLESS}
 COPY --from=build /out/catalogo /catalogo
 USER 65532:65532
-EXPOSE 8080
+EXPOSE 8080 9090
 ENTRYPOINT ["/catalogo"]

@@ -14,6 +14,15 @@ const (
 	Leer = "catalogo:leer"
 	// Editar: crear, modificar, activar y desactivar.
 	Editar = "catalogo:editar"
+
+	// Solo cuentas de servicio, en el gRPC interno (T7).
+
+	// LeerProductos: ObtenerProductos y ListarProductosTenant.
+	LeerProductos = "catalogo:productos-leer"
+	// Snapshots: pedir CatalogoSnapshot de tenants concretos.
+	Snapshots = "catalogo:snapshots"
+	// SnapshotsTodos: además, pedirlo sin indicar tenants (= todos).
+	SnapshotsTodos = "catalogo:snapshots-todos"
 )
 
 //go:embed politica.yaml
