@@ -1,0 +1,16 @@
+# Entrada de `task gql:componer`: Catálogo (copia del contrato) con subgrafos falsos de 06 y 07.
+# La prueba reemplaza cada routing_url por el servidor que levanta.
+version: 1
+subgraphs:
+  - name: catalogo
+    routing_url: http://catalogo:8080/graphql
+    schema:
+      file: ../../../../contratos/graphql/catalogo.graphql
+  - name: inventario
+    routing_url: http://inventario:8080/graphql
+    schema:
+      file: ./inventario.graphql
+  - name: precios
+    routing_url: http://precios:8080/graphql
+    schema:
+      file: ./precios.graphql

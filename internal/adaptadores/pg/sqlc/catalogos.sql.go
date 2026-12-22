@@ -7,6 +7,8 @@ package sqlc
 
 import (
 	"context"
+
+	"github.com/jackc/pgx/v5/pgtype"
 )
 
 const existeAfectacionIgv = `-- name: ExisteAfectacionIgv :one
@@ -63,17 +65,22 @@ func (q *Queries) ListarAfectacionesIgv(ctx context.Context) ([]AfectacionesIgv,
 
 const listarUnidadesSunat = `-- name: ListarUnidadesSunat :many
 
-SELECT codigo, descripcion FROM unidades_sunat WHERE activo ORDER BY codigo
+SELECT codigo, descripcion, activo
+  FROM unidades_sunat
+ WHERE $1::boolean IS NULL OR activo = $1::boolean
+ ORDER BY codigo
 `
 
 type ListarUnidadesSunatRow struct {
 	Codigo      string
 	Descripcion string
+	Activo      bool
 }
 
 // Catálogos SUNAT globales (sin RLS; la app solo lee). Los usan las validaciones (T4, T5) y el subgrafo (T6).
-func (q *Queries) ListarUnidadesSunat(ctx context.Context) ([]ListarUnidadesSunatRow, error) {
-	rows, err := q.db.Query(ctx, listarUnidadesSunat)
+// activo NULL = todas.
+func (q *Queries) ListarUnidadesSunat(ctx context.Context, activo pgtype.Bool) ([]ListarUnidadesSunatRow, error) {
+	rows, err := q.db.Query(ctx, listarUnidadesSunat, activo)
 	if err != nil {
 		return nil, err
 	}
@@ -81,7 +88,7 @@ func (q *Queries) ListarUnidadesSunat(ctx context.Context) ([]ListarUnidadesSuna
 	items := []ListarUnidadesSunatRow{}
 	for rows.Next() {
 		var i ListarUnidadesSunatRow
-		if err := rows.Scan(&i.Codigo, &i.Descripcion); err != nil {
+		if err := rows.Scan(&i.Codigo, &i.Descripcion, &i.Activo); err != nil {
 			return nil, err
 		}
 		items = append(items, i)

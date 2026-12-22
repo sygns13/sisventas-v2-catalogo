@@ -1,0 +1,5 @@
+8550ba5179cbdea2b843e61c570e39f0ec8ac8802f4dd79384a2e954492574b9  ../../contratos/graphql/catalogo.graphql
+468e8348495e10e448f9b0c74fa2fd3f771ec0034d10382c6320599fb86228d9  testdata/venta/inventario.graphql
+1a08ea86f08f280db66451fbfeab20d28081610edeb09266eee44cfbee240f84  testdata/venta/precios.graphql
+bffbf6af8c501cc7b7ec741959ed245f4d9ff9346fe67bfd91e39a5c629be290  testdata/venta/compose.yaml
+ceabb8dd2aabf73f5ae853e07585de44dee6cb2ed87f4d88fd87e5e96d3f06a7  testdata/venta/supergrafo.json

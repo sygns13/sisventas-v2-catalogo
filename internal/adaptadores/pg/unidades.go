@@ -16,6 +16,10 @@ func (t *txPG) UnidadParaActualizar(ctx context.Context, id uuid.UUID) (dominio.
 	if err != nil {
 		return dominio.UnidadMedida{}, noEncontrado(err)
 	}
+	return unidadMedida(f)
+}
+
+func unidadMedida(f sqlc.UnidadParaActualizarRow) (dominio.UnidadMedida, error) {
 	factor, err := deNumeric(f.FactorSugerido)
 	if err != nil {
 		return dominio.UnidadMedida{}, err

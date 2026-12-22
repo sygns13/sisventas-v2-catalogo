@@ -104,7 +104,7 @@ type Producto struct {
 	ActualizadoEn       time.Time
 	CreadoPor           pgtype.Text
 	ActualizadoPor      pgtype.Text
-	Busqueda            interface{}
+	TextoBusqueda       string
 }
 
 type ProductoUnidade struct {

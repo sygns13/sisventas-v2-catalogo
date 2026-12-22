@@ -1,0 +1,189 @@
+# Subgrafo de lectura de Catálogo (04-catalogo design §3.3; ADR-008, Cosmo).
+# Tenant siempre del token (CAT-R4); toda consulta requiere catalogo:leer (requirements §5.1).
+extend schema @link(url: "https://specs.apollo.dev/federation/v2.5", import: ["@key"])
+
+type Query {
+  """
+  Búsqueda por nombre, código o código de barras exacto, ordenada por relevancia (H-CAT-06).
+  activo: null = todos. pagina empieza en 0.
+  """
+  productos(
+    buscar: String
+    categoriaId: ID
+    marcaId: ID
+    activo: Boolean = true
+    pagina: Int = 0
+    tamano: Int = 20
+  ): ProductoPagina!
+  producto(id: ID!): Producto
+  "Lector de código de barras (H-CAT-06): coincidencia exacta; solo unidades y productos activos."
+  productoPorCodigoBarras(codigo: String!): ProductoUnidad
+  "Maestros (L8): activo sin valor = todos."
+  categorias(buscar: String, activo: Boolean, pagina: Int = 0, tamano: Int = 20): CategoriaPagina!
+  marcas(buscar: String, activo: Boolean, pagina: Int = 0, tamano: Int = 20): MarcaPagina!
+  presentaciones(buscar: String, activo: Boolean, pagina: Int = 0, tamano: Int = 20): PresentacionPagina!
+  unidadesMedida(buscar: String, activo: Boolean, pagina: Int = 0, tamano: Int = 20): UnidadMedidaPagina!
+  "Catálogo SUNAT 03. Por defecto, solo los códigos que se ofrecen (R314); activo: null = todos."
+  unidadesSunat(activo: Boolean = true): [UnidadSunat!]!
+  "Catálogo SUNAT 07."
+  afectacionesIgv: [AfectacionIgv!]!
+}
+
+type Producto @key(fields: "id") {
+  id: ID!
+  codigo: String!
+  nombre: String!
+  descripcion: String
+  tipoItem: TipoItem!
+  categoria: Categoria!
+  marca: Marca
+  presentacion: Presentacion
+  afectacionIgv: AfectacionIgv!
+  "Nombre de la tasa de Organización; null = predeterminada del tenant (P-IGV-01)."
+  codigoTasa: String
+  icbper: Boolean!
+  "null = no afecto a ISC."
+  isc: Isc
+  codigoProductoSunat: String
+  controlaLotes: Boolean!
+  "En unidad base."
+  stockMinimo: Decimal
+  ubicacion: String
+  "Por defecto, solo las activas; activo: null = todas."
+  unidades(activo: Boolean = true): [ProductoUnidad!]!
+  unidadBase: ProductoUnidad!
+  activo: Boolean!
+  "Para If-Match en PUT /productos/{id} y /productos/{id}/unidades."
+  version: Int!
+}
+
+type ProductoUnidad @key(fields: "id") {
+  id: ID!
+  producto: Producto!
+  unidadMedida: UnidadMedida!
+  "Unidades base que contiene; la base es 1 (CAT-R3)."
+  factor: Decimal!
+  esBase: Boolean!
+  codigoBarras: String
+  activo: Boolean!
+}
+
+# Extensiones previstas de otros subgrafos (cada uno las define en su propio SDL):
+#   07-inventario (design §4.3):
+#     extend type Producto @key(fields: "id") {
+#       id: ID! @external
+#       existencias(establecimientoId: ID!): Existencias
+#       existenciasPorEstablecimiento: [Existencias!]!
+#     }
+#   06-precios-promociones (design §3.3):
+#     extend type ProductoUnidad @key(fields: "id") {
+#       id: ID! @external
+#       precio(establecimientoId: ID, listaId: ID): PrecioVigente
+#     }
+#     extend type Producto @key(fields: "id") {
+#       id: ID! @external
+#       promocionVigente(establecimientoId: ID): Promocion
+#     }
+
+"ISC del ítem (P-SUN-22)."
+type Isc {
+  "Catálogo SUNAT 08: 01 al valor, 02 monto fijo, 03 precio de venta al público."
+  sistema: String!
+  "Porcentaje; sistemas 01 y 03."
+  tasa: Decimal
+  "Soles por unidad base; sistema 02."
+  monto: Decimal
+}
+
+type Categoria {
+  id: ID!
+  nombre: String!
+  activo: Boolean!
+  version: Int!
+}
+
+type Marca {
+  id: ID!
+  nombre: String!
+  activo: Boolean!
+  version: Int!
+}
+
+type Presentacion {
+  id: ID!
+  nombre: String!
+  activo: Boolean!
+  version: Int!
+}
+
+type UnidadMedida {
+  id: ID!
+  nombre: String!
+  abreviatura: String!
+  "Catálogo SUNAT 03 (CAT-R8)."
+  codigoSunat: String!
+  "Se propone al asignarla a un producto."
+  factorSugerido: Decimal
+  activo: Boolean!
+  version: Int!
+}
+
+type UnidadSunat {
+  codigo: ID!
+  descripcion: String!
+  activo: Boolean!
+}
+
+type AfectacionIgv {
+  codigo: ID!
+  descripcion: String!
+  "Catálogo SUNAT 05; el oneroso si admite dos (R317)."
+  tributo: String!
+  tributoGratuito: String
+  "Siempre gratuita."
+  gratuita: Boolean!
+}
+
+type ProductoPagina {
+  items: [Producto!]!
+  total: Int!
+  pagina: Int!
+  tamano: Int!
+}
+
+type CategoriaPagina {
+  items: [Categoria!]!
+  total: Int!
+  pagina: Int!
+  tamano: Int!
+}
+
+type MarcaPagina {
+  items: [Marca!]!
+  total: Int!
+  pagina: Int!
+  tamano: Int!
+}
+
+type PresentacionPagina {
+  items: [Presentacion!]!
+  total: Int!
+  pagina: Int!
+  tamano: Int!
+}
+
+type UnidadMedidaPagina {
+  items: [UnidadMedida!]!
+  total: Int!
+  pagina: Int!
+  tamano: Int!
+}
+
+enum TipoItem {
+  BIEN
+  "Reservado (CAT-R9)."
+  SERVICIO
+}
+
+"String decimal (ADR-013)."
+scalar Decimal
