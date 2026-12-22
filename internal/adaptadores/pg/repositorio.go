@@ -94,14 +94,17 @@ func noEncontrado(err error) error {
 	return err
 }
 
-// indicesUnicos: índice único → campo del contrato. Segunda barrera de L3
-// (la primera es la consulta de duplicados): cubre las carreras.
+// indicesUnicos: índice único → campo del contrato. Segunda barrera de L3,
+// CAT-R1 y CAT-R2 (la primera es la consulta de duplicados): cubre las carreras.
 var indicesUnicos = map[string]struct{ campo, msg string }{
 	"categorias_nombre":           {"nombre", aplicacion.MsgMaestroDuplicado[dominio.Categoria]},
 	"marcas_nombre":               {"nombre", aplicacion.MsgMaestroDuplicado[dominio.Marca]},
 	"presentaciones_nombre":       {"nombre", aplicacion.MsgMaestroDuplicado[dominio.Presentacion]},
 	"unidades_medida_nombre":      {"nombre", aplicacion.MsgUnidadNombreDuplicado},
 	"unidades_medida_abreviatura": {"abreviatura", aplicacion.MsgUnidadAbreviaturaDuplicada},
+	"productos_codigo":            {"codigo", aplicacion.MsgCodigoDuplicado},
+	"productos_combinacion":       {"nombre", aplicacion.MsgCombinacionDuplicada},
+	"codigo_barras_tenant":        {"unidades", aplicacion.MsgBarrasDuplicado},
 }
 
 func unicidad(err error) error {

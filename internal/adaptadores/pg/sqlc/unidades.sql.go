@@ -129,6 +129,49 @@ func (q *Queries) UnidadParaActualizar(ctx context.Context, id uuid.UUID) (Unida
 	return i, err
 }
 
+const unidadesCompartidas = `-- name: UnidadesCompartidas :many
+SELECT id, nombre, abreviatura, codigo_sunat, activo
+  FROM unidades_medida
+ WHERE id = ANY($1::uuid[])
+ ORDER BY id
+   FOR SHARE
+`
+
+type UnidadesCompartidasRow struct {
+	ID          uuid.UUID
+	Nombre      string
+	Abreviatura string
+	CodigoSunat string
+	Activo      bool
+}
+
+// Unidades de medida de un producto, FOR SHARE y en orden de id (ver maestros.sql).
+func (q *Queries) UnidadesCompartidas(ctx context.Context, ids []uuid.UUID) ([]UnidadesCompartidasRow, error) {
+	rows, err := q.db.Query(ctx, unidadesCompartidas, ids)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	items := []UnidadesCompartidasRow{}
+	for rows.Next() {
+		var i UnidadesCompartidasRow
+		if err := rows.Scan(
+			&i.ID,
+			&i.Nombre,
+			&i.Abreviatura,
+			&i.CodigoSunat,
+			&i.Activo,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const unidadesDuplicadas = `-- name: UnidadesDuplicadas :one
 SELECT EXISTS (SELECT 1 FROM unidades_medida u WHERE lower(u.nombre) = lower($1::text) AND u.id <> $2) AS nombre,
        EXISTS (SELECT 1 FROM unidades_medida u WHERE lower(u.abreviatura) = lower($3::text) AND u.id <> $2) AS abreviatura

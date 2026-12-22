@@ -47,7 +47,8 @@ func leerJSON(w http.ResponseWriter, r *http.Request, v any) error {
 	var mbe *http.MaxBytesError
 	switch {
 	case errors.As(err, &tipo) && tipo.Field != "":
-		return dominio.Validacion(tipo.Field, "Tipo de dato inválido.")
+		// En un tipo embebido, Field empieza con su nombre de Go.
+		return dominio.Validacion(strings.TrimPrefix(tipo.Field, "productoJSON."), "Tipo de dato inválido.")
 	case errors.As(err, &mbe):
 		return &problem.Problem{Status: http.StatusRequestEntityTooLarge, Detail: "El cuerpo de la petición es demasiado grande."}
 	}
@@ -133,6 +134,9 @@ func escribirError(w http.ResponseWriter, r *http.Request, err error) {
 	case errors.Is(err, dominio.ErrVersion):
 		problem.Write(w, r, problem.New(http.StatusPreconditionFailed,
 			"El recurso cambió desde que lo leyó (If-Match): vuelva a cargarlo."))
+	case errors.Is(err, dominio.ErrInventario):
+		problem.Write(w, r, problem.New(http.StatusServiceUnavailable,
+			"No se pudo consultar a Inventario y el cambio no se guardó. Vuelva a intentarlo."))
 	case errors.As(err, &prob):
 		problem.Write(w, r, prob)
 	default:

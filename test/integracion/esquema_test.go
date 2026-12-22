@@ -61,6 +61,8 @@ var tablasTenant = []tablaTenant{
 		sembrar: `INSERT INTO modulos_tenant (tenant_id, inventario, version) VALUES ('{T}', true, 1)`},
 	{nombre: "tasas_tenant", actualizar: "nombre = 'X'",
 		sembrar: `INSERT INTO tasas_tenant (tenant_id, nombre) VALUES ('{T}', 'IGV 18 %')`},
+	{nombre: "tasas_tenant_version", actualizar: "version = 9",
+		sembrar: `INSERT INTO tasas_tenant_version (tenant_id, version) VALUES ('{T}', 1)`},
 	{nombre: "auditoria_catalogo", actualizar: "actor = 'X'", soloAlta: true,
 		sembrar: `INSERT INTO auditoria_catalogo (id, tenant_id, actor, accion, entidad, entidad_id) VALUES (gen_random_uuid(), '{T}', 'sub', 'CREAR', 'categoria', '{CAT}')`},
 }

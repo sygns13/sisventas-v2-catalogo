@@ -12,6 +12,20 @@ import (
 
 func texto(s string) pgtype.Text { return pgtype.Text{String: s, Valid: true} }
 
+func aTexto(s *string) pgtype.Text {
+	if s == nil {
+		return pgtype.Text{}
+	}
+	return texto(*s)
+}
+
+func aUUID(id *uuid.UUID) pgtype.UUID {
+	if id == nil {
+		return pgtype.UUID{}
+	}
+	return pgtype.UUID{Bytes: *id, Valid: true}
+}
+
 func deTexto(t pgtype.Text) *string {
 	if !t.Valid {
 		return nil

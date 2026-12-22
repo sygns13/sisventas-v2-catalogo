@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"net/http"
 	"net/http/httptest"
 	"strings"
@@ -34,6 +35,8 @@ type falso struct {
 	version  int
 	activo   *bool
 	unidad   dominio.DatosUnidad
+	producto dominio.DatosProducto
+	unidades []dominio.DatosUnidadVenta
 }
 
 func (f *falso) reg(ctx context.Context, actor string) {
@@ -73,6 +76,30 @@ func (f *falso) ModificarUnidad(ctx context.Context, actor string, id uuid.UUID,
 }
 
 func (f *falso) CambiarEstadoUnidad(ctx context.Context, actor string, _ uuid.UUID, activo bool) error {
+	f.reg(ctx, actor)
+	f.activo = &activo
+	return f.err
+}
+
+func (f *falso) CrearProducto(ctx context.Context, actor string, d dominio.DatosProducto, us []dominio.DatosUnidadVenta) (dominio.Producto, error) {
+	f.reg(ctx, actor)
+	f.producto, f.unidades = d, us
+	return dominio.NuevoProducto(uuid.MustParse(idFijo), dominio.Producto{Codigo: d.Codigo, TipoItem: dominio.TipoBien}, nil), f.err
+}
+
+func (f *falso) ModificarProducto(ctx context.Context, actor string, id uuid.UUID, version int, d dominio.DatosProducto) (dominio.Producto, error) {
+	f.reg(ctx, actor)
+	f.version, f.producto = version, d
+	return dominio.Producto{ID: id, Codigo: d.Codigo, Version: version + 1}, f.err
+}
+
+func (f *falso) ReemplazarUnidades(ctx context.Context, actor string, id uuid.UUID, version int, us []dominio.DatosUnidadVenta) (dominio.Producto, error) {
+	f.reg(ctx, actor)
+	f.version, f.unidades = version, us
+	return dominio.Producto{ID: id, Version: version + 1}, f.err
+}
+
+func (f *falso) CambiarEstadoProducto(ctx context.Context, actor string, _ uuid.UUID, activo bool) error {
 	f.reg(ctx, actor)
 	f.activo = &activo
 	return f.err
@@ -138,6 +165,10 @@ func TestRutas_Autorizacion(t *testing.T) {
 		{"DELETE", "DELETE", "/categorias/" + idFijo, admin, 405},
 		{"mutación por GET", "GET", "/marcas/" + idFijo + "/desactivar", admin, 405},
 		{"listado REST", "GET", "/unidades-medida", admin, 405},
+		{"vendedor en productos", "PUT", "/productos/" + idFijo, p.rol("vendedor"), 403},
+		{"vendedor en unidades de venta", "PUT", "/productos/" + idFijo + "/unidades", p.rol("vendedor"), 403},
+		{"producto por DELETE", "DELETE", "/productos/" + idFijo, admin, 405},
+		{"unidades de venta por POST", "POST", "/productos/" + idFijo + "/unidades", admin, 405},
 	} {
 		if rec := p.pedir(t, c.metodo, c.ruta, c.token, `{"nombre":"x"}`, ""); rec.Code != c.want ||
 			rec.Header().Get("Content-Type") != "application/problem+json" {
@@ -201,6 +232,41 @@ func TestUnidades_HTTP(t *testing.T) {
 	}
 }
 
+const cuerpoProducto = `{"codigo":"CER-620","nombre":"Cerveza","categoriaId":"` + idFijo + `","marcaId":null,"afectacionIgv":"10",
+	"isc":{"sistema":"02","monto":"2.25"},"stockMinimo":"20","unidades":[{"unidadMedidaId":"` + idFijo + `","factor":"1","esBase":true,"codigoBarras":"775"}]}`
+
+func sinUnidades(c string) string { return c[:strings.Index(c, `,"unidades"`)] + "}" }
+
+func TestProductos_HTTP(t *testing.T) {
+	p := nuevaPrueba(t)
+	tok := p.rol("almacenero")
+	rec := p.pedir(t, "POST", "/productos", tok, cuerpoProducto, "")
+	if rec.Code != 201 || rec.Header().Get("ETag") != `"1"` || rec.Header().Get("Location") != httpapi.Prefijo+"/productos/"+idFijo ||
+		!strings.Contains(rec.Body.String(), `"tipoItem":"BIEN"`) || p.idem != 1 {
+		t.Fatalf("%d %v %s", rec.Code, rec.Header(), rec.Body)
+	}
+	d, us := p.cat.producto, p.cat.unidades
+	if d.CategoriaID.String() != idFijo || d.MarcaID != nil || d.Isc.Sistema != "02" || *d.Isc.Monto != "2.25" || d.Isc.Tasa != nil ||
+		*d.StockMinimo != "20" || d.ControlaLotes || len(us) != 1 || !us[0].EsBase || us[0].Factor != "1" || *us[0].CodigoBarras != "775" {
+		t.Fatalf("%+v %+v", d, us)
+	}
+	if rec := p.pedir(t, "PUT", "/productos/"+idFijo, tok, sinUnidades(cuerpoProducto), `"3"`); rec.Code != 200 || rec.Header().Get("ETag") != `"4"` {
+		t.Fatalf("%d %s", rec.Code, rec.Body)
+	}
+	if rec := p.pedir(t, "PUT", "/productos/"+idFijo+"/unidades", tok, `{"unidades":[{"unidadMedidaId":"`+idFijo+`","factor":"6"}]}`, `"4"`); rec.Code != 200 ||
+		rec.Header().Get("ETag") != `"5"` || p.cat.unidades[0].Factor != "6" || p.cat.unidades[0].EsBase {
+		t.Fatalf("%d %s", rec.Code, rec.Body)
+	}
+	for accion, activo := range map[string]bool{"activar": true, "desactivar": false} {
+		if rec := p.pedir(t, "POST", "/productos/"+idFijo+"/"+accion, tok, "", ""); rec.Code != 204 || *p.cat.activo != activo {
+			t.Fatalf("%s: %d", accion, rec.Code)
+		}
+	}
+	if p.idem != 1 {
+		t.Fatalf("Idempotency-Key solo en las altas: %d", p.idem)
+	}
+}
+
 func TestPeticionesInvalidas(t *testing.T) {
 	p := nuevaPrueba(t)
 	tok := p.rol("empresa-admin")
@@ -223,6 +289,20 @@ func TestPeticionesInvalidas(t *testing.T) {
 		{"If-Match sin comillas", "PUT", "/unidades-medida/" + idFijo, `{}`, "3", 400, ""},
 		{"PUT con cuerpo inválido", "PUT", "/marcas/" + idFijo, `{}`, `"1"`, 422, "nombre"},
 		{"PUT de unidad inválido", "PUT", "/unidades-medida/" + idFijo, `[]`, `"1"`, 400, ""},
+		{"producto vacío", "POST", "/productos", `{}`, "", 422, "unidades"},
+		{"producto con precio", "POST", "/productos", `{"precio":"1"}`, "", 422, "precio"},
+		{"producto con tipoItem (CAT-R9)", "POST", "/productos", `{"tipoItem":"SERVICIO"}`, "", 422, "tipoItem"},
+		{"stock mínimo como número", "POST", "/productos", `{"stockMinimo":1}`, "", 422, "stockMinimo"},
+		{"monto de ISC como número", "POST", "/productos", `{"isc":{"monto":1}}`, "", 422, "isc.monto"},
+		{"categoría no UUID", "POST", "/productos", `{"categoriaId":"7","unidades":[]}`, "", 422, "categoriaId"},
+		{"ISC sin sistema", "POST", "/productos", `{"isc":{"tasa":"1"},"unidades":[]}`, "", 422, "isc.sistema"},
+		{"unidad sin factor", "POST", "/productos", `{"unidades":[{"unidadMedidaId":"` + idFijo + `"}]}`, "", 422, "unidades[0].factor"},
+		{"PUT de producto con unidades", "PUT", "/productos/" + idFijo, cuerpoProducto, `"1"`, 422, "unidades"},
+		{"PUT de producto vacío", "PUT", "/productos/" + idFijo, `{}`, `"1"`, 422, "codigo"},
+		{"PUT de producto sin If-Match", "PUT", "/productos/" + idFijo, `{}`, "", 400, ""},
+		{"PUT de unidades sin If-Match", "PUT", "/productos/" + idFijo + "/unidades", `{}`, "", 400, ""},
+		{"PUT de unidades sin lista", "PUT", "/productos/" + idFijo + "/unidades", `{}`, `"1"`, 422, "unidades"},
+		{"PUT de unidades con JSON roto", "PUT", "/productos/" + idFijo + "/unidades", `{`, `"1"`, 400, ""},
 		{"id no UUID", "PUT", "/marcas/7", `{"nombre":"a"}`, `"1"`, 404, ""},
 		{"id no UUID al activar", "POST", "/unidades-medida/7/activar", "", "", 404, ""},
 	} {
@@ -255,6 +335,7 @@ func TestErrores_HTTP(t *testing.T) {
 		{&dominio.ErrMaestroEnUso{ProductosActivos: 1}, 422, `"detail":"Lo usa 1 producto activo."`},
 		{dominio.ErrNoEncontrado, 404, ""},
 		{dominio.ErrVersion, 412, ""},
+		{fmt.Errorf("%w: secreto interno", dominio.ErrInventario), 503, "Inventario"},
 		{errors.New("secreto interno"), 500, ""},
 	} {
 		p.cat.err = c.err
@@ -263,6 +344,8 @@ func TestErrores_HTTP(t *testing.T) {
 			{"POST", "/marcas/" + idFijo + "/desactivar", "", ""},
 			{"POST", "/unidades-medida", unidad, ""}, {"PUT", "/unidades-medida/" + idFijo, unidad, `"1"`},
 			{"POST", "/unidades-medida/" + idFijo + "/desactivar", "", ""},
+			{"POST", "/productos", cuerpoProducto, ""}, {"PUT", "/productos/" + idFijo, sinUnidades(cuerpoProducto), `"1"`},
+			{"PUT", "/productos/" + idFijo + "/unidades", `{"unidades":[]}`, `"1"`}, {"POST", "/productos/" + idFijo + "/activar", "", ""},
 		} {
 			rec := p.pedir(t, r[0], r[1], tok, r[2], r[3])
 			if rec.Code != c.want || !strings.Contains(rec.Body.String(), c.en) || strings.Contains(rec.Body.String(), "secreto") {

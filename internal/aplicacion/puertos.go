@@ -18,7 +18,7 @@ type Repositorio interface {
 // Tx: lo que los casos de uso hacen dentro de una transacción. Los métodos
 // …ParaActualizar bloquean la fila y devuelven dominio.ErrNoEncontrado si no
 // existe en el tenant. Insertar… y Guardar… devuelven *dominio.ErrValidacion
-// si un índice único rechaza una carrera (segunda barrera de L3).
+// si un índice único rechaza una carrera (segunda barrera de L3, CAT-R1 y CAT-R2).
 type Tx interface {
 	MaestroParaActualizar(ctx context.Context, tipo dominio.TipoMaestro, id uuid.UUID) (dominio.Maestro, error)
 	// ExisteMaestro: otro maestro (≠ excluir) del tipo con ese nombre.
@@ -43,9 +43,42 @@ type Tx interface {
 	// Productos lee los productos con todas sus unidades.
 	Productos(ctx context.Context, ids []uuid.UUID) ([]dominio.Producto, error)
 
+	// BloquearProductos serializa los comandos de producto del tenant hasta el
+	// fin de la transacción. Va antes que cualquier otro bloqueo (CAT-R1).
+	BloquearProductos(ctx context.Context) error
+	ProductoParaActualizar(ctx context.Context, id uuid.UUID) (dominio.Producto, error)
+	// MaestroActivo y UnidadesCompartidas leen FOR SHARE: hasta el fin de la
+	// transacción nadie los desactiva (CAT-R6). Lo que no existe en el tenant
+	// da false, o falta en el mapa.
+	MaestroActivo(ctx context.Context, tipo dominio.TipoMaestro, id uuid.UUID) (bool, error)
+	UnidadesCompartidas(ctx context.Context, ids []uuid.UUID) (map[uuid.UUID]dominio.UnidadMedida, error)
+	// CodigosEnUso: cuáles usa otro producto (≠ excluir), como código o como
+	// código de barras (CAT-R1).
+	CodigosEnUso(ctx context.Context, codigos []string, excluir uuid.UUID) ([]string, error)
+	// ExisteCombinacion: otro producto (≠ p.ID) con su nombre, categoría, marca
+	// y presentación (CAT-R2).
+	ExisteCombinacion(ctx context.Context, p dominio.Producto) (bool, error)
+	ExisteAfectacionIgv(ctx context.Context, codigo string) (bool, error)
+	// ExisteTasa e InventarioEncendido leen las réplicas de Organización. Sin
+	// réplica no hay tasas y el módulo Inventario cuenta como encendido.
+	ExisteTasa(ctx context.Context, nombre string) (bool, error)
+	InventarioEncendido(ctx context.Context) (bool, error)
+	// InsertarProducto guarda también las unidades; GuardarProducto, no.
+	InsertarProducto(ctx context.Context, p dominio.Producto, actor string) error
+	GuardarProducto(ctx context.Context, p dominio.Producto, actor string) error
+	// GuardarUnidadesVenta inserta o actualiza esas unidades del producto.
+	GuardarUnidadesVenta(ctx context.Context, producto uuid.UUID, us []dominio.ProductoUnidad) error
+
 	Auditar(ctx context.Context, a Auditoria) error
 	// Publicar encola los eventos en el outbox, en orden (ADR-015).
 	Publicar(ctx context.Context, evs ...Evento) error
+}
+
+// Inventario consulta existencias y movimientos (07, CAT-R7). El tenant sale
+// del contexto. Un error, o no responder a tiempo, rechaza el cambio.
+// InventarioEncendido lo completa el caso de uso.
+type Inventario interface {
+	ExistenciasYMovimientos(ctx context.Context, producto uuid.UUID) (dominio.Existencias, error)
 }
 
 // UnidadDuplicada: qué campos ya usa otra unidad del tenant (L3).

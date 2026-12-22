@@ -96,6 +96,17 @@ func (q *Queries) ActualizarPresentacion(ctx context.Context, arg ActualizarPres
 	return result.RowsAffected(), nil
 }
 
+const categoriaCompartida = `-- name: CategoriaCompartida :one
+SELECT activo FROM categorias WHERE id = $1 FOR SHARE
+`
+
+func (q *Queries) CategoriaCompartida(ctx context.Context, id uuid.UUID) (bool, error) {
+	row := q.db.QueryRow(ctx, categoriaCompartida, id)
+	var activo bool
+	err := row.Scan(&activo)
+	return activo, err
+}
+
 const categoriaParaActualizar = `-- name: CategoriaParaActualizar :one
 
 SELECT id, nombre, activo, version FROM categorias WHERE id = $1 FOR UPDATE
@@ -110,8 +121,8 @@ type CategoriaParaActualizarRow struct {
 
 // Categorías, marcas y presentaciones (H-CAT-02): mismas columnas, una consulta por tabla (sqlc no
 // parametriza tablas). Corren en datos.InTenantTx: RLS filtra por tenant.
-// XParaActualizar bloquea la fila (FOR UPDATE). T5: al usar un maestro en un producto, leerlo con
-// FOR SHARE y antes de bloquear el producto; así no se cruza con su desactivación (CAT-R6).
+// XParaActualizar bloquea la fila (FOR UPDATE). XCompartida (al usarla en un producto) la lee con
+// FOR SHARE, antes de bloquear el producto; así no se cruza con su desactivación (CAT-R6).
 func (q *Queries) CategoriaParaActualizar(ctx context.Context, id uuid.UUID) (CategoriaParaActualizarRow, error) {
 	row := q.db.QueryRow(ctx, categoriaParaActualizar, id)
 	var i CategoriaParaActualizarRow
@@ -286,6 +297,17 @@ func (q *Queries) InsertarPresentacion(ctx context.Context, arg InsertarPresenta
 	return err
 }
 
+const marcaCompartida = `-- name: MarcaCompartida :one
+SELECT activo FROM marcas WHERE id = $1 FOR SHARE
+`
+
+func (q *Queries) MarcaCompartida(ctx context.Context, id uuid.UUID) (bool, error) {
+	row := q.db.QueryRow(ctx, marcaCompartida, id)
+	var activo bool
+	err := row.Scan(&activo)
+	return activo, err
+}
+
 const marcaParaActualizar = `-- name: MarcaParaActualizar :one
 SELECT id, nombre, activo, version FROM marcas WHERE id = $1 FOR UPDATE
 `
@@ -307,6 +329,17 @@ func (q *Queries) MarcaParaActualizar(ctx context.Context, id uuid.UUID) (MarcaP
 		&i.Version,
 	)
 	return i, err
+}
+
+const presentacionCompartida = `-- name: PresentacionCompartida :one
+SELECT activo FROM presentaciones WHERE id = $1 FOR SHARE
+`
+
+func (q *Queries) PresentacionCompartida(ctx context.Context, id uuid.UUID) (bool, error) {
+	row := q.db.QueryRow(ctx, presentacionCompartida, id)
+	var activo bool
+	err := row.Scan(&activo)
+	return activo, err
 }
 
 const presentacionParaActualizar = `-- name: PresentacionParaActualizar :one

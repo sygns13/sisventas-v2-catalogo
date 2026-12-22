@@ -1,6 +1,6 @@
 // Package httpapi expone los comandos REST del servicio
 // (contratos/openapi/catalogo.v1.yaml, design §3.1) con errores RFC 9457.
-// Las lecturas van por el subgrafo GraphQL (T6). Productos: T5.
+// Las lecturas van por el subgrafo GraphQL (T6).
 package httpapi
 
 import (
@@ -50,14 +50,18 @@ func Rutas(opt Opciones) func(r chi.Router) {
 			// Antes de las subrutas: chi copia el manejador a los subrouters.
 			r.MethodNotAllowed(metodoNoAdmitido)
 
-			// Maestros (H-CAT-02). Sin DELETE (CAT-R4) ni mutaciones por GET: 405.
-			recurso := func(ruta string, crear, modificar http.HandlerFunc, estado func(activo bool) http.HandlerFunc) {
+			// Maestros (H-CAT-02) y productos (H-CAT-01). Sin DELETE (CAT-R4) ni
+			// mutaciones por GET: 405.
+			recurso := func(ruta string, crear, modificar http.HandlerFunc, estado func(activo bool) http.HandlerFunc, extra ...func(chi.Router)) {
 				r.Route(ruta, func(r chi.Router) {
 					r.Use(editar)
 					r.With(opt.Idempotencia).Post("/", crear)
 					r.Put("/{id}", modificar)
 					r.Post("/{id}/activar", estado(true))
 					r.Post("/{id}/desactivar", estado(false))
+					for _, fn := range extra {
+						fn(r)
+					}
 				})
 			}
 			for ruta, tipo := range map[string]dominio.TipoMaestro{
@@ -67,6 +71,8 @@ func Rutas(opt Opciones) func(r chi.Router) {
 					func(activo bool) http.HandlerFunc { return h.estadoMaestro(tipo, activo) })
 			}
 			recurso("/unidades-medida", h.crearUnidad, h.modificarUnidad, h.estadoUnidad)
+			recurso("/productos", h.crearProducto, h.modificarProducto, h.estadoProducto,
+				func(r chi.Router) { r.Put("/{id}/unidades", h.reemplazarUnidades) })
 
 			// En el subrouter de Prefijo, chi atiende NotFound después de sus
 			// middlewares: una ruta desconocida también exige token.

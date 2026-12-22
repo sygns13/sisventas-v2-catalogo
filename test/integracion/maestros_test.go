@@ -1,8 +1,8 @@
 // Integración HTTP → aplicación → PostgreSQL (RLS) de los maestros
 // (04-catalogo T4, H-CAT-02), con tokens del IdP falso de
 // libs-go/auth/testkit (dos tenants), el kit de seguridad y la validación de
-// los eventos del outbox contra los JSON Schema del contrato. Los productos
-// se siembran en la BD hasta T5.
+// los eventos del outbox contra los JSON Schema del contrato. Aquí los
+// productos se siembran en la BD; por REST, en productos_test.go.
 package integracion_test
 
 import (
@@ -38,6 +38,7 @@ type api struct {
 	idp   *authkit.IdP
 	h     http.Handler
 	relay *pgxpool.Pool
+	inv   *inventarioPrueba
 }
 
 // nuevaAPI levanta una BD migrada (sin datos de tenant) y el handler HTTP
@@ -48,7 +49,7 @@ func nuevaAPI(t *testing.T) *api {
 		t.Skip("integración: requiere Docker")
 	}
 	t.Parallel()
-	a := &api{entorno: nuevoEntorno(t), idp: authkit.NuevoIdP(t)}
+	a := &api{entorno: nuevoEntorno(t), idp: authkit.NuevoIdP(t), inv: &inventarioPrueba{}}
 	a.relay = testkit.Pool(t, a.bd.Relay)
 	cfg := a.idp.Config()
 	cfg.Politica = permisos.Politica()
@@ -59,7 +60,7 @@ func nuevaAPI(t *testing.T) *api {
 	a.h = httpx.Handler(httpx.Config{}, httpapi.Rutas(httpapi.Opciones{
 		Autenticacion: auth.HTTPMiddleware(v),
 		Idempotencia:  idem.Middleware(a.app, idem.Opciones{}),
-		Catalogo:      aplicacion.NuevoServicio(pg.NuevoRepositorio(a.app)),
+		Catalogo:      aplicacion.NuevoServicio(pg.NuevoRepositorio(a.app), a.inv),
 	}))
 	val, err := contratos.NuevoValidador("../../contratos/eventos")
 	if err != nil {
@@ -493,24 +494,27 @@ func TestUnidades_RepublicaProductos(t *testing.T) {
 	}
 }
 
+const n = 8 // peticiones a la vez en las pruebas de carreras
+
+// enParalelo llama a fn n veces a la vez y cuenta los resultados.
+func enParalelo(fn func(i int) int) map[int]int {
+	var wg sync.WaitGroup
+	estados := make([]int, n)
+	for i := range n {
+		wg.Go(func() { estados[i] = fn(i) })
+	}
+	wg.Wait()
+	c := map[int]int{}
+	for _, e := range estados {
+		c[e]++
+	}
+	return c
+}
+
 // Carreras: el índice único y los bloqueos sostienen las reglas.
 func TestMaestros_Concurrencia(t *testing.T) {
 	a := nuevaAPI(t)
 	tA := testkit.TenantA
-	const n = 8
-	enParalelo := func(fn func(i int) int) map[int]int {
-		var wg sync.WaitGroup
-		estados := make([]int, n)
-		for i := range n {
-			wg.Go(func() { estados[i] = fn(i) })
-		}
-		wg.Wait()
-		c := map[int]int{}
-		for _, e := range estados {
-			c[e]++
-		}
-		return c
-	}
 	// n altas con el mismo nombre: una; el resto 422, nunca 500.
 	for _, r := range recursos {
 		if c := enParalelo(func(int) int { return a.crear(t, tA, r.ruta, r.cuerpo("Igual")).Code }); c[201] != 1 || c[422] != n-1 {

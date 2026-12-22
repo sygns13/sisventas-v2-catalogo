@@ -20,6 +20,10 @@ type Catalogo interface {
 	CrearUnidad(ctx context.Context, actor string, d dominio.DatosUnidad) (dominio.UnidadMedida, error)
 	ModificarUnidad(ctx context.Context, actor string, id uuid.UUID, version int, d dominio.DatosUnidad) (dominio.UnidadMedida, error)
 	CambiarEstadoUnidad(ctx context.Context, actor string, id uuid.UUID, activo bool) error
+	CrearProducto(ctx context.Context, actor string, d dominio.DatosProducto, us []dominio.DatosUnidadVenta) (dominio.Producto, error)
+	ModificarProducto(ctx context.Context, actor string, id uuid.UUID, version int, d dominio.DatosProducto) (dominio.Producto, error)
+	ReemplazarUnidades(ctx context.Context, actor string, id uuid.UUID, version int, us []dominio.DatosUnidadVenta) (dominio.Producto, error)
+	CambiarEstadoProducto(ctx context.Context, actor string, id uuid.UUID, activo bool) error
 }
 
 type handlers struct {

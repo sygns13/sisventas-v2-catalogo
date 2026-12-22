@@ -28,3 +28,11 @@ SELECT count(*)
   FROM producto_unidades pu
   JOIN productos p ON p.id = pu.producto_id
  WHERE pu.unidad_medida_id = @id AND pu.activo AND p.activo;
+
+-- name: UnidadesCompartidas :many
+-- Unidades de medida de un producto, FOR SHARE y en orden de id (ver maestros.sql).
+SELECT id, nombre, abreviatura, codigo_sunat, activo
+  FROM unidades_medida
+ WHERE id = ANY(@ids::uuid[])
+ ORDER BY id
+   FOR SHARE;

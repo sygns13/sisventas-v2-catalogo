@@ -5,8 +5,10 @@
 //     catalogo/) en contratos/eventos/. Las pruebas de contrato de eventos
 //     validan contra esta copia, así que corren también en la CI del servicio
 //     (donde no está el repo contratos).
+//   - Proto: contratos/proto/sv/inventario/v1 en contratos/proto/, la fuente de
+//     los stubs del cliente de Inventario (task proto:gen, T5).
 //
-// El SDL (T6) y el proto (T7) se agregan como otras Copia.
+// El SDL (T6) y el proto propio (T7) se agregan aquí.
 package contratos
 
 import (
@@ -33,7 +35,7 @@ const Manifiesto = "MANIFIESTO.sha256"
 // Sufijo bajo las rutas de Incluir (relativas, con "/"; una que termina en
 // "/" incluye los archivos de ese directorio, sin subdirectorios).
 type Copia struct {
-	Nombre  string // para los mensajes: "esquemas"
+	Nombre  string // para los mensajes: "esquemas", "proto"
 	Sync    string // tarea que regenera la copia
 	Sufijo  string
 	Incluir []string
@@ -43,6 +45,12 @@ type Copia struct {
 var Eventos = Copia{
 	Nombre: "esquemas", Sync: "task contratos:sync", Sufijo: ".schema.json",
 	Incluir: []string{"_comun/", "_tipos/catalogo.v1.schema.json", "catalogo/"},
+}
+
+// Proto: el gRPC de Inventario que llama este servicio (CAT-R7).
+var Proto = Copia{
+	Nombre: "proto", Sync: "task contratos:sync", Sufijo: ".proto",
+	Incluir: []string{"sv/inventario/v1/"},
 }
 
 func (c Copia) incluido(rel string) bool {
@@ -96,7 +104,7 @@ func (c Copia) Copiar(origen, destino string) error {
 		return fmt.Errorf("contratos: listar %s: %w", origen, err)
 	}
 	if len(archivos) == 0 {
-		return fmt.Errorf("contratos: %s no tiene %s de catalogo", origen, c.Nombre)
+		return fmt.Errorf("contratos: %s no tiene %s para catalogo", origen, c.Nombre)
 	}
 	if err := os.RemoveAll(destino); err != nil {
 		return err

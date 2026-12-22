@@ -12,6 +12,266 @@ import (
 	"github.com/jackc/pgx/v5/pgtype"
 )
 
+const actualizarProducto = `-- name: ActualizarProducto :execrows
+UPDATE productos
+   SET codigo = $1, nombre = $2, descripcion = $3, categoria_id = $4,
+       marca_id = $5, presentacion_id = $6, afectacion_igv = $7,
+       codigo_tasa = $8, isc_sistema = $9, isc_tasa = $10, isc_monto = $11,
+       icbper = $12, codigo_producto_sunat = $13, controla_lotes = $14,
+       stock_minimo = $15, ubicacion = $16, activo = $17, version = $18,
+       actualizado_en = now(), actualizado_por = $19
+ WHERE id = $20
+`
+
+type ActualizarProductoParams struct {
+	Codigo              string
+	Nombre              string
+	Descripcion         pgtype.Text
+	CategoriaID         uuid.UUID
+	MarcaID             pgtype.UUID
+	PresentacionID      pgtype.UUID
+	AfectacionIgv       string
+	CodigoTasa          pgtype.Text
+	IscSistema          pgtype.Text
+	IscTasa             pgtype.Numeric
+	IscMonto            pgtype.Numeric
+	Icbper              bool
+	CodigoProductoSunat pgtype.Text
+	ControlaLotes       bool
+	StockMinimo         pgtype.Numeric
+	Ubicacion           pgtype.Text
+	Activo              bool
+	Version             int32
+	Actor               pgtype.Text
+	ID                  uuid.UUID
+}
+
+func (q *Queries) ActualizarProducto(ctx context.Context, arg ActualizarProductoParams) (int64, error) {
+	result, err := q.db.Exec(ctx, actualizarProducto,
+		arg.Codigo,
+		arg.Nombre,
+		arg.Descripcion,
+		arg.CategoriaID,
+		arg.MarcaID,
+		arg.PresentacionID,
+		arg.AfectacionIgv,
+		arg.CodigoTasa,
+		arg.IscSistema,
+		arg.IscTasa,
+		arg.IscMonto,
+		arg.Icbper,
+		arg.CodigoProductoSunat,
+		arg.ControlaLotes,
+		arg.StockMinimo,
+		arg.Ubicacion,
+		arg.Activo,
+		arg.Version,
+		arg.Actor,
+		arg.ID,
+	)
+	if err != nil {
+		return 0, err
+	}
+	return result.RowsAffected(), nil
+}
+
+const bloquearProductosDelTenant = `-- name: BloquearProductosDelTenant :exec
+SELECT pg_advisory_xact_lock(hashtextextended('catalogo.productos:' || CAST($1 AS uuid)::text, 0))
+`
+
+// Serializa los comandos de producto del tenant (candado de transacción). El código de un producto no
+// puede ser el código de barras de otro (CAT-R1) y ningún índice cubre dos tablas: sin el candado, dos
+// altas a la vez se cruzarían. Se toma antes que cualquier fila.
+func (q *Queries) BloquearProductosDelTenant(ctx context.Context, tenantID uuid.UUID) error {
+	_, err := q.db.Exec(ctx, bloquearProductosDelTenant, tenantID)
+	return err
+}
+
+const codigosEnUso = `-- name: CodigosEnUso :many
+SELECT c.codigo::text AS codigo
+  FROM unnest($1::text[]) AS c(codigo)
+ WHERE EXISTS (SELECT 1 FROM productos p WHERE lower(p.codigo) = lower(c.codigo) AND p.id <> $2)
+    OR EXISTS (SELECT 1 FROM producto_unidades u
+                WHERE lower(u.codigo_barras) = lower(c.codigo) AND u.producto_id <> $2)
+`
+
+type CodigosEnUsoParams struct {
+	Codigos    []string
+	ProductoID uuid.UUID
+}
+
+// CAT-R1: cuáles de los códigos ya usa otro producto, como código o como código de barras, sin distinguir
+// mayúsculas; cuentan los inactivos. producto_id = el propio (uuid nulo en el alta).
+func (q *Queries) CodigosEnUso(ctx context.Context, arg CodigosEnUsoParams) ([]string, error) {
+	rows, err := q.db.Query(ctx, codigosEnUso, arg.Codigos, arg.ProductoID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	items := []string{}
+	for rows.Next() {
+		var codigo string
+		if err := rows.Scan(&codigo); err != nil {
+			return nil, err
+		}
+		items = append(items, codigo)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const existeCombinacion = `-- name: ExisteCombinacion :one
+SELECT EXISTS (
+  SELECT 1 FROM productos p
+   WHERE lower(p.nombre) = lower($1::text)
+     AND p.categoria_id = $2
+     AND p.marca_id IS NOT DISTINCT FROM $3::uuid
+     AND p.presentacion_id IS NOT DISTINCT FROM $4::uuid
+     AND p.id <> $5)
+`
+
+type ExisteCombinacionParams struct {
+	Nombre         string
+	CategoriaID    uuid.UUID
+	MarcaID        pgtype.UUID
+	PresentacionID pgtype.UUID
+	Excluir        uuid.UUID
+}
+
+// CAT-R2: sin marca o sin presentación también es una combinación.
+func (q *Queries) ExisteCombinacion(ctx context.Context, arg ExisteCombinacionParams) (bool, error) {
+	row := q.db.QueryRow(ctx, existeCombinacion,
+		arg.Nombre,
+		arg.CategoriaID,
+		arg.MarcaID,
+		arg.PresentacionID,
+		arg.Excluir,
+	)
+	var exists bool
+	err := row.Scan(&exists)
+	return exists, err
+}
+
+const guardarUnidadVenta = `-- name: GuardarUnidadVenta :exec
+INSERT INTO producto_unidades (id, tenant_id, producto_id, unidad_medida_id, factor, es_base, codigo_barras, activo)
+VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+ON CONFLICT (id) DO UPDATE
+   SET factor = EXCLUDED.factor, es_base = EXCLUDED.es_base, codigo_barras = EXCLUDED.codigo_barras,
+       activo = EXCLUDED.activo, version = producto_unidades.version + 1
+`
+
+type GuardarUnidadVentaParams struct {
+	ID             uuid.UUID
+	TenantID       uuid.UUID
+	ProductoID     uuid.UUID
+	UnidadMedidaID uuid.UUID
+	Factor         pgtype.Numeric
+	EsBase         bool
+	CodigoBarras   pgtype.Text
+	Activo         bool
+}
+
+// Inserta o actualiza una unidad de venta por su id.
+func (q *Queries) GuardarUnidadVenta(ctx context.Context, arg GuardarUnidadVentaParams) error {
+	_, err := q.db.Exec(ctx, guardarUnidadVenta,
+		arg.ID,
+		arg.TenantID,
+		arg.ProductoID,
+		arg.UnidadMedidaID,
+		arg.Factor,
+		arg.EsBase,
+		arg.CodigoBarras,
+		arg.Activo,
+	)
+	return err
+}
+
+const insertarProducto = `-- name: InsertarProducto :exec
+INSERT INTO productos (id, tenant_id, codigo, nombre, descripcion, tipo_item, categoria_id, marca_id, presentacion_id,
+                       afectacion_igv, codigo_tasa, isc_sistema, isc_tasa, isc_monto, icbper, codigo_producto_sunat,
+                       controla_lotes, stock_minimo, ubicacion, activo, version, creado_por, actualizado_por)
+VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9,
+        $10, $11, $12, $13, $14, $15, $16,
+        $17, $18, $19, $20, $21, $22, $22)
+`
+
+type InsertarProductoParams struct {
+	ID                  uuid.UUID
+	TenantID            uuid.UUID
+	Codigo              string
+	Nombre              string
+	Descripcion         pgtype.Text
+	TipoItem            string
+	CategoriaID         uuid.UUID
+	MarcaID             pgtype.UUID
+	PresentacionID      pgtype.UUID
+	AfectacionIgv       string
+	CodigoTasa          pgtype.Text
+	IscSistema          pgtype.Text
+	IscTasa             pgtype.Numeric
+	IscMonto            pgtype.Numeric
+	Icbper              bool
+	CodigoProductoSunat pgtype.Text
+	ControlaLotes       bool
+	StockMinimo         pgtype.Numeric
+	Ubicacion           pgtype.Text
+	Activo              bool
+	Version             int32
+	Actor               pgtype.Text
+}
+
+func (q *Queries) InsertarProducto(ctx context.Context, arg InsertarProductoParams) error {
+	_, err := q.db.Exec(ctx, insertarProducto,
+		arg.ID,
+		arg.TenantID,
+		arg.Codigo,
+		arg.Nombre,
+		arg.Descripcion,
+		arg.TipoItem,
+		arg.CategoriaID,
+		arg.MarcaID,
+		arg.PresentacionID,
+		arg.AfectacionIgv,
+		arg.CodigoTasa,
+		arg.IscSistema,
+		arg.IscTasa,
+		arg.IscMonto,
+		arg.Icbper,
+		arg.CodigoProductoSunat,
+		arg.ControlaLotes,
+		arg.StockMinimo,
+		arg.Ubicacion,
+		arg.Activo,
+		arg.Version,
+		arg.Actor,
+	)
+	return err
+}
+
+const liberarUnidadesVenta = `-- name: LiberarUnidadesVenta :exec
+UPDATE producto_unidades SET es_base = false, codigo_barras = NULL WHERE id = ANY($1::uuid[])
+`
+
+// Primer paso al guardar cambios de unidades: suelta la base y los códigos de barras de las filas que
+// cambian, para poder pasarlos de una a otra (los índices únicos se comprueban fila a fila).
+func (q *Queries) LiberarUnidadesVenta(ctx context.Context, ids []uuid.UUID) error {
+	_, err := q.db.Exec(ctx, liberarUnidadesVenta, ids)
+	return err
+}
+
+const productoBloqueado = `-- name: ProductoBloqueado :one
+SELECT id FROM productos WHERE id = $1 FOR UPDATE
+`
+
+func (q *Queries) ProductoBloqueado(ctx context.Context, id uuid.UUID) (uuid.UUID, error) {
+	row := q.db.QueryRow(ctx, productoBloqueado, id)
+	var id_2 uuid.UUID
+	err := row.Scan(&id_2)
+	return id_2, err
+}
+
 const productosDeUnidadParaActualizar = `-- name: ProductosDeUnidadParaActualizar :many
 
 SELECT p.id
@@ -21,7 +281,8 @@ SELECT p.id
    FOR UPDATE
 `
 
-// Productos. T4: solo lo necesario para republicarlos al cambiar una unidad de medida (R328).
+// Productos y unidades de venta (H-CAT-01, H-CAT-03) y su republicación al cambiar una unidad de medida (R328).
+// Corren en datos.InTenantTx: RLS filtra por tenant.
 // Todos los que la usan, también inactivos o con esa unidad de venta desactivada (R334). Bloquea en
 // orden de id: dos unidades que comparten productos no se interbloquean.
 func (q *Queries) ProductosDeUnidadParaActualizar(ctx context.Context, unidadMedidaID uuid.UUID) ([]uuid.UUID, error) {

@@ -1,7 +1,7 @@
 -- Categorías, marcas y presentaciones (H-CAT-02): mismas columnas, una consulta por tabla (sqlc no
 -- parametriza tablas). Corren en datos.InTenantTx: RLS filtra por tenant.
--- XParaActualizar bloquea la fila (FOR UPDATE). T5: al usar un maestro en un producto, leerlo con
--- FOR SHARE y antes de bloquear el producto; así no se cruza con su desactivación (CAT-R6).
+-- XParaActualizar bloquea la fila (FOR UPDATE). XCompartida (al usarla en un producto) la lee con
+-- FOR SHARE, antes de bloquear el producto; así no se cruza con su desactivación (CAT-R6).
 
 -- name: CategoriaParaActualizar :one
 SELECT id, nombre, activo, version FROM categorias WHERE id = @id FOR UPDATE;
@@ -59,3 +59,12 @@ UPDATE presentaciones
 
 -- name: ContarProductosActivosDePresentacion :one
 SELECT count(*) FROM productos WHERE presentacion_id = @id AND activo;
+
+-- name: CategoriaCompartida :one
+SELECT activo FROM categorias WHERE id = @id FOR SHARE;
+
+-- name: MarcaCompartida :one
+SELECT activo FROM marcas WHERE id = @id FOR SHARE;
+
+-- name: PresentacionCompartida :one
+SELECT activo FROM presentaciones WHERE id = @id FOR SHARE;

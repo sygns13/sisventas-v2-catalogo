@@ -125,6 +125,11 @@ type TasasTenant struct {
 	Nombre   string
 }
 
+type TasasTenantVersion struct {
+	TenantID uuid.UUID
+	Version  int32
+}
+
 type UnidadesMedida struct {
 	ID             uuid.UUID
 	TenantID       uuid.UUID
