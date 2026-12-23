@@ -1,6 +1,6 @@
 # Política rol → permisos de catalogo (ADR-019; libs-go/auth.Politica).
 # Fuente: matriz aprobada de 02-identidad requirements §5.1 (R15) y 04 requirements §5.1.
-# Cuentas de servicio (gRPC interno, design §3.2; T7): por azp (R121). 06 y 07 agregan aquí las suyas.
+# Cuentas de servicio (gRPC interno, design §3.2; T7): por azp (R121). 07 agrega aquí la suya.
 roles:
   empresa-owner: [catalogo:leer, catalogo:editar]
   empresa-admin: [catalogo:leer, catalogo:editar]
@@ -12,5 +12,6 @@ servicios:
   svc-migracion: [catalogo:productos-leer, catalogo:snapshots, catalogo:snapshots-todos]
   svc-ventas: [catalogo:productos-leer, catalogo:snapshots]
   svc-compras: [catalogo:productos-leer, catalogo:snapshots]
+  svc-precios: [catalogo:productos-leer, catalogo:snapshots]
   svc-facturacion: [catalogo:productos-leer, catalogo:snapshots]
   svc-reportes: [catalogo:productos-leer, catalogo:snapshots]
