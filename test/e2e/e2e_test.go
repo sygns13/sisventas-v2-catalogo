@@ -2,8 +2,8 @@
 
 // Prueba de punta a punta contra el stack local (task e2e, 04-catalogo
 // T2): Traefik (HTTPS, ForwardAuth con authz) → servicio (JWT validado otra
-// vez), BD migrada con los catálogos y alta de un producto por REST (T5). La
-// búsqueda por GraphQL llega en T9.
+// vez), BD migrada con los catálogos y alta de un producto por REST (T5). El
+// flujo del almacenero con la búsqueda en GraphQL está en flujo_test.go (T9).
 //
 // Requiere `task up:catalogo` en ../plataforma y la semilla de usuarios
 // sintéticos (en ../identidad: `task k6 -- semilla.js`). Lee del entorno (el

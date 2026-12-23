@@ -98,11 +98,16 @@ tasks:
     desc: Construye y levanta el servicio en el stack local (requiere `task up:identidad` en plataforma; o todo junto con `task up:catalogo` allí)
     cmds: ['task -d ../plataforma servicio:up SVC={{.SVC}}']
 
+  snapshots:
+    desc: "Encola CatalogoSnapshot (todos o los -tenant) dentro del contenedor del servicio (sesión platform-admin): task snapshots [-- -tenant <uuid>]"
+    interactive: true
+    cmds: ['docker exec -it sisventas-v2-{{.SVC}}-1 /{{.SVC}} snapshots {{.CLI_ARGS}}']
+
   logs:
     desc: Logs del contenedor
     interactive: true
     cmds: ['docker logs -f --tail 200 sisventas-v2-{{.SVC}}-1']
 
   e2e:
-    desc: "Punta a punta por Traefik: 401 en el borde, token real llega al servicio, catálogos cargados (T9 la amplía)"
-    cmds: [go test -tags e2e -count=1 -v ./test/e2e]
+    desc: "Punta a punta contra el stack: borde, producto y sus eventos, flujo del almacenero (REST → GraphQL) y snapshots. Una: task e2e -- -run TestE2E_Flujo"
+    cmds: ['go test -tags e2e -count=1 -v {{.CLI_ARGS}} ./test/e2e']
