@@ -29,6 +29,8 @@ services:
       # JWT del IdP (libs-go/auth, ADR-019): iss = URL pública; JWKS por la red interna (R127)
       SV_IDP_ISSUER: https://auth.${SV_DOMINIO:-sisventas.localhost}/realms/sisventas
       SV_IDP_JWKS_URL: http://keycloak:8080/realms/sisventas/protocol/openid-connect/certs
+      # Solo `catalogo snapshots` (sesión platform-admin por device grant, 04 T9)
+      SV_KC_URL: http://keycloak:8080
       SV_PG_DSN_APP: postgres://catalogo_app:${SV_PG_CATALOGO_APP_PASSWORD:?falta plataforma/.env}@postgres:5432/catalogo?sslmode=disable
       SV_PG_DSN_OWNER: postgres://catalogo_owner:${SV_PG_CATALOGO_OWNER_PASSWORD:?}@postgres:5432/catalogo?sslmode=disable
       SV_PG_DSN_RELAY: postgres://catalogo_relay:${SV_PG_CATALOGO_RELAY_PASSWORD:?}@postgres:5432/catalogo?sslmode=disable
