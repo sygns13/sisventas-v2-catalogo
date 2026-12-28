@@ -93,6 +93,8 @@ type Isc {
   tasa: Decimal
   "Soles por unidad base; sistema 02."
   monto: Decimal
+  "Precio de venta al público sugerido, en soles por unidad base, con ISC e IGV; sistema 03. null = sin registrar."
+  precioSugerido: Decimal
 }
 
 type Categoria {

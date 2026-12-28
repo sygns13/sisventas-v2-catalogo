@@ -17,10 +17,10 @@ UPDATE productos
    SET codigo = $1, nombre = $2, descripcion = $3, categoria_id = $4,
        marca_id = $5, presentacion_id = $6, afectacion_igv = $7,
        codigo_tasa = $8, isc_sistema = $9, isc_tasa = $10, isc_monto = $11,
-       icbper = $12, codigo_producto_sunat = $13, controla_lotes = $14,
-       stock_minimo = $15, ubicacion = $16, activo = $17, version = $18,
-       actualizado_en = now(), actualizado_por = $19
- WHERE id = $20
+       isc_precio_sugerido = $12, icbper = $13, codigo_producto_sunat = $14, controla_lotes = $15,
+       stock_minimo = $16, ubicacion = $17, activo = $18, version = $19,
+       actualizado_en = now(), actualizado_por = $20
+ WHERE id = $21
 `
 
 type ActualizarProductoParams struct {
@@ -35,6 +35,7 @@ type ActualizarProductoParams struct {
 	IscSistema          pgtype.Text
 	IscTasa             pgtype.Numeric
 	IscMonto            pgtype.Numeric
+	IscPrecioSugerido   pgtype.Numeric
 	Icbper              bool
 	CodigoProductoSunat pgtype.Text
 	ControlaLotes       bool
@@ -59,6 +60,7 @@ func (q *Queries) ActualizarProducto(ctx context.Context, arg ActualizarProducto
 		arg.IscSistema,
 		arg.IscTasa,
 		arg.IscMonto,
+		arg.IscPrecioSugerido,
 		arg.Icbper,
 		arg.CodigoProductoSunat,
 		arg.ControlaLotes,
@@ -190,11 +192,11 @@ func (q *Queries) GuardarUnidadVenta(ctx context.Context, arg GuardarUnidadVenta
 
 const insertarProducto = `-- name: InsertarProducto :exec
 INSERT INTO productos (id, tenant_id, codigo, nombre, descripcion, tipo_item, categoria_id, marca_id, presentacion_id,
-                       afectacion_igv, codigo_tasa, isc_sistema, isc_tasa, isc_monto, icbper, codigo_producto_sunat,
-                       controla_lotes, stock_minimo, ubicacion, activo, version, creado_por, actualizado_por)
+                       afectacion_igv, codigo_tasa, isc_sistema, isc_tasa, isc_monto, isc_precio_sugerido, icbper,
+                       codigo_producto_sunat, controla_lotes, stock_minimo, ubicacion, activo, version, creado_por, actualizado_por)
 VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9,
         $10, $11, $12, $13, $14, $15, $16,
-        $17, $18, $19, $20, $21, $22, $22)
+        $17, $18, $19, $20, $21, $22, $23, $23)
 `
 
 type InsertarProductoParams struct {
@@ -212,6 +214,7 @@ type InsertarProductoParams struct {
 	IscSistema          pgtype.Text
 	IscTasa             pgtype.Numeric
 	IscMonto            pgtype.Numeric
+	IscPrecioSugerido   pgtype.Numeric
 	Icbper              bool
 	CodigoProductoSunat pgtype.Text
 	ControlaLotes       bool
@@ -238,6 +241,7 @@ func (q *Queries) InsertarProducto(ctx context.Context, arg InsertarProductoPara
 		arg.IscSistema,
 		arg.IscTasa,
 		arg.IscMonto,
+		arg.IscPrecioSugerido,
 		arg.Icbper,
 		arg.CodigoProductoSunat,
 		arg.ControlaLotes,
@@ -307,8 +311,8 @@ func (q *Queries) ProductosDeUnidadParaActualizar(ctx context.Context, unidadMed
 
 const productosPorIds = `-- name: ProductosPorIds :many
 SELECT id, codigo, nombre, descripcion, tipo_item, categoria_id, marca_id, presentacion_id, afectacion_igv,
-       codigo_tasa, isc_sistema, isc_tasa, isc_monto, icbper, codigo_producto_sunat, controla_lotes,
-       stock_minimo, ubicacion, activo, version
+       codigo_tasa, isc_sistema, isc_tasa, isc_monto, isc_precio_sugerido, icbper, codigo_producto_sunat,
+       controla_lotes, stock_minimo, ubicacion, activo, version
   FROM productos
  WHERE id = ANY($1::uuid[])
  ORDER BY id
@@ -328,6 +332,7 @@ type ProductosPorIdsRow struct {
 	IscSistema          pgtype.Text
 	IscTasa             pgtype.Numeric
 	IscMonto            pgtype.Numeric
+	IscPrecioSugerido   pgtype.Numeric
 	Icbper              bool
 	CodigoProductoSunat pgtype.Text
 	ControlaLotes       bool
@@ -360,6 +365,7 @@ func (q *Queries) ProductosPorIds(ctx context.Context, ids []uuid.UUID) ([]Produ
 			&i.IscSistema,
 			&i.IscTasa,
 			&i.IscMonto,
+			&i.IscPrecioSugerido,
 			&i.Icbper,
 			&i.CodigoProductoSunat,
 			&i.ControlaLotes,

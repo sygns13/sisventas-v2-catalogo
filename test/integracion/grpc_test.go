@@ -403,6 +403,9 @@ func comoJSON(p *pb.Producto) map[string]any {
 		} else {
 			m["monto"] = i.GetMonto()
 		}
+		if i.PrecioSugerido != nil {
+			m["precioSugerido"] = i.GetPrecioSugerido()
+		}
 		isc = m
 	}
 	return map[string]any{"id": p.GetId(), "codigo": p.GetCodigo(), "nombre": p.GetNombre(), "descripcion": op(p.Descripcion),

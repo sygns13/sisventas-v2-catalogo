@@ -100,7 +100,7 @@ func listar(ctx context.Context, c pb.CatalogoServiceClient, tid string) (out []
 func TestProductos(t *testing.T) {
 	tid, marca := uuid.New(), uuid.New()
 	d := &doble{vistas: []aplicacion.ProductoVista{
-		{ID: uuid.New(), Codigo: "A", TipoItem: "BIEN", MarcaID: &marca, Isc: &aplicacion.IscVista{Sistema: "01", Tasa: new("10")}, StockMinimo: new("2.5"), Version: 3,
+		{ID: uuid.New(), Codigo: "A", TipoItem: "BIEN", MarcaID: &marca, Isc: &aplicacion.IscVista{Sistema: "03", Tasa: new("10"), PrecioSugerido: new("4.5")}, StockMinimo: new("2.5"), Version: 3,
 			Unidades: []aplicacion.ProductoUnidadVista{{ID: uuid.New(), Factor: "1", EsBase: true, CodigoUnidadSunat: "NIU", CodigoBarras: new("775")}}},
 		{ID: uuid.New(), Codigo: "B", TipoItem: "SERVICIO", Isc: &aplicacion.IscVista{Sistema: "02", Monto: new("0.5")}},
 	}}
@@ -116,11 +116,11 @@ func TestProductos(t *testing.T) {
 	}
 	for _, ps := range [][]*pb.Producto{res.GetProductos(), lista} {
 		a, b := ps[0], ps[1]
-		if a.GetTipoItem() != pb.TipoItem_TIPO_ITEM_BIEN || a.GetMarcaId() != marca.String() || a.PresentacionId != nil || a.GetIsc().GetTasa() != "10" ||
+		if a.GetTipoItem() != pb.TipoItem_TIPO_ITEM_BIEN || a.GetMarcaId() != marca.String() || a.PresentacionId != nil || a.GetIsc().GetTasa() != "10" || a.GetIsc().GetPrecioSugerido() != "4.5" ||
 			a.GetStockMinimo() != "2.5" || a.GetVersion() != 3 || !a.GetUnidades()[0].GetEsBase() || a.GetUnidades()[0].GetCodigoBarras() != "775" {
 			t.Fatalf("A: %v", a)
 		}
-		if b.GetTipoItem() != pb.TipoItem_TIPO_ITEM_SERVICIO || b.GetIsc().GetMonto() != "0.5" || b.GetIsc().GetTasa() != "" || b.StockMinimo != nil {
+		if b.GetTipoItem() != pb.TipoItem_TIPO_ITEM_SERVICIO || b.GetIsc().GetMonto() != "0.5" || b.GetIsc().GetTasa() != "" || b.GetIsc().PrecioSugerido != nil || b.StockMinimo != nil {
 			t.Fatalf("B: %v", b)
 		}
 	}

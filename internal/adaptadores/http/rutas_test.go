@@ -295,6 +295,7 @@ func TestPeticionesInvalidas(t *testing.T) {
 		{"producto con tipoItem (CAT-R9)", "POST", "/productos", `{"tipoItem":"SERVICIO"}`, "", 422, "tipoItem"},
 		{"stock mínimo como número", "POST", "/productos", `{"stockMinimo":1}`, "", 422, "stockMinimo"},
 		{"monto de ISC como número", "POST", "/productos", `{"isc":{"monto":1}}`, "", 422, "isc.monto"},
+		{"precio sugerido como número", "POST", "/productos", `{"isc":{"sistema":"03","tasa":"10","precioSugerido":4.5}}`, "", 422, "isc.precioSugerido"},
 		{"categoría no UUID", "POST", "/productos", `{"categoriaId":"7","unidades":[]}`, "", 422, "categoriaId"},
 		{"ISC sin sistema", "POST", "/productos", `{"isc":{"tasa":"1"},"unidades":[]}`, "", 422, "isc.sistema"},
 		{"unidad sin factor", "POST", "/productos", `{"unidades":[{"unidadMedidaId":"` + idFijo + `"}]}`, "", 422, "unidades[0].factor"},

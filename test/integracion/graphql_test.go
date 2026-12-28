@@ -205,13 +205,13 @@ func TestGraphQL_Detalle(t *testing.T) {
 		"unidades": []obj{venta(m.caja, "12.5", false, "775"), venta(m.und, "1", true)},
 	})))
 	q := `query($id: ID!) { producto(id: $id) { codigo descripcion tipoItem categoria { id nombre } marca { nombre } presentacion { nombre }
-	  afectacionIgv { codigo descripcion tributo gratuita } codigoTasa icbper isc { sistema tasa monto } codigoProductoSunat controlaLotes stockMinimo ubicacion
+	  afectacionIgv { codigo descripcion tributo gratuita } codigoTasa icbper isc { sistema tasa monto precioSugerido } codigoProductoSunat controlaLotes stockMinimo ubicacion
 	  unidades { factor esBase codigoBarras activo unidadMedida { id nombre abreviatura codigoSunat version } } unidadBase { factor } activo version } }`
 	d := campo(a.gql(t, a.vendedor(tA), q, obj{"id": id}), "producto")
 	var want any
 	_ = json.Unmarshal([]byte(js(obj{
 		"codigo": "P1", "descripcion": "Brillante", "tipoItem": "BIEN", "categoria": obj{"id": m.cat, "nombre": "Útiles"}, "marca": nombreObj("Atlas"),
-		"presentacion": nombreObj("Resma"), "codigoTasa": "IGV 18 %", "icbper": true, "isc": obj{"sistema": "02", "tasa": nil, "monto": "2.25"},
+		"presentacion": nombreObj("Resma"), "codigoTasa": "IGV 18 %", "icbper": true, "isc": obj{"sistema": "02", "tasa": nil, "monto": "2.25", "precioSugerido": nil},
 		"afectacionIgv":       obj{"codigo": "10", "descripcion": campo(d, "afectacionIgv", "descripcion"), "tributo": "1000", "gratuita": false},
 		"codigoProductoSunat": "14111507", "controlaLotes": true, "stockMinimo": "0.5", "ubicacion": "A1", "activo": true, "version": 1, "unidadBase": obj{"factor": "1"},
 		"unidades": []obj{

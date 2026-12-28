@@ -19,7 +19,7 @@ func aProto(v aplicacion.ProductoVista) *pb.Producto {
 		Unidades: make([]*pb.ProductoUnidad, 0, len(v.Unidades)),
 	}
 	if v.Isc != nil {
-		out.Isc = &pb.Isc{Sistema: v.Isc.Sistema}
+		out.Isc = &pb.Isc{Sistema: v.Isc.Sistema, PrecioSugerido: v.Isc.PrecioSugerido}
 		switch {
 		case v.Isc.Tasa != nil:
 			out.Isc.Valor = &pb.Isc_Tasa{Tasa: *v.Isc.Tasa}

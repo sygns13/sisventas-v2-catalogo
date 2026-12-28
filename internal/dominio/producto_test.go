@@ -49,7 +49,17 @@ func TestDatosProducto_Validar(t *testing.T) {
 		{"tasa en exportación", func(d *DatosProducto) { d.AfectacionIgv, d.CodigoTasa = "40", new("IGV 18 %") }, "codigoTasa"},
 		{"stock negativo", func(d *DatosProducto) { d.StockMinimo = new("-1") }, "stockMinimo"},
 		{"ISC al valor", func(d *DatosProducto) { d.Isc = &DatosIsc{Sistema: "01", Tasa: new("100")} }, ""},
-		{"ISC precio público", func(d *DatosProducto) { d.Isc = &DatosIsc{Sistema: "03", Tasa: new("0.000001")} }, ""},
+		{"ISC precio público", func(d *DatosProducto) {
+			d.Isc = &DatosIsc{Sistema: "03", Tasa: new("0.000001"), PrecioSugerido: new("0.000001")}
+		}, ""},
+		{"ISC 03 sin precio sugerido", func(d *DatosProducto) { d.Isc = &DatosIsc{Sistema: "03", Tasa: new("10")} }, "isc.precioSugerido"},
+		{"ISC 03 con precio 0", func(d *DatosProducto) { d.Isc = &DatosIsc{Sistema: "03", Tasa: new("10"), PrecioSugerido: new("0.00")} }, "isc.precioSugerido"},
+		{"ISC 03 con 7 decimales", func(d *DatosProducto) {
+			d.Isc = &DatosIsc{Sistema: "03", Tasa: new("10"), PrecioSugerido: new("4.5000001")}
+		}, "isc.precioSugerido"},
+		{"ISC 03 vacío", func(d *DatosProducto) { d.Isc = &DatosIsc{Sistema: "03"} }, "isc.precioSugerido isc.tasa"},
+		{"ISC 01 con precio sugerido", func(d *DatosProducto) { d.Isc = &DatosIsc{Sistema: "01", Tasa: new("10"), PrecioSugerido: new("4.5")} }, "isc.precioSugerido"},
+		{"ISC 02 con precio sugerido", func(d *DatosProducto) { d.Isc = &DatosIsc{Sistema: "02", Monto: new("1"), PrecioSugerido: new("4.5")} }, "isc.precioSugerido"},
 		{"ISC fijo", func(d *DatosProducto) { d.Isc = &DatosIsc{Sistema: "02", Monto: new("2.25")} }, ""},
 		{"ISC sin sistema", func(d *DatosProducto) { d.Isc = &DatosIsc{} }, "isc.sistema"},
 		{"ISC sin tasa", func(d *DatosProducto) { d.Isc = &DatosIsc{Sistema: "01", Monto: new("1")} }, "isc.monto isc.tasa"},

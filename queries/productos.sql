@@ -17,8 +17,8 @@ UPDATE productos
 
 -- name: ProductosPorIds :many
 SELECT id, codigo, nombre, descripcion, tipo_item, categoria_id, marca_id, presentacion_id, afectacion_igv,
-       codigo_tasa, isc_sistema, isc_tasa, isc_monto, icbper, codigo_producto_sunat, controla_lotes,
-       stock_minimo, ubicacion, activo, version
+       codigo_tasa, isc_sistema, isc_tasa, isc_monto, isc_precio_sugerido, icbper, codigo_producto_sunat,
+       controla_lotes, stock_minimo, ubicacion, activo, version
   FROM productos
  WHERE id = ANY(@ids::uuid[])
  ORDER BY id;
@@ -61,18 +61,18 @@ SELECT EXISTS (
 
 -- name: InsertarProducto :exec
 INSERT INTO productos (id, tenant_id, codigo, nombre, descripcion, tipo_item, categoria_id, marca_id, presentacion_id,
-                       afectacion_igv, codigo_tasa, isc_sistema, isc_tasa, isc_monto, icbper, codigo_producto_sunat,
-                       controla_lotes, stock_minimo, ubicacion, activo, version, creado_por, actualizado_por)
+                       afectacion_igv, codigo_tasa, isc_sistema, isc_tasa, isc_monto, isc_precio_sugerido, icbper,
+                       codigo_producto_sunat, controla_lotes, stock_minimo, ubicacion, activo, version, creado_por, actualizado_por)
 VALUES (@id, @tenant_id, @codigo, @nombre, @descripcion, @tipo_item, @categoria_id, @marca_id, @presentacion_id,
-        @afectacion_igv, @codigo_tasa, @isc_sistema, @isc_tasa, @isc_monto, @icbper, @codigo_producto_sunat,
-        @controla_lotes, @stock_minimo, @ubicacion, @activo, @version, @actor, @actor);
+        @afectacion_igv, @codigo_tasa, @isc_sistema, @isc_tasa, @isc_monto, @isc_precio_sugerido, @icbper,
+        @codigo_producto_sunat, @controla_lotes, @stock_minimo, @ubicacion, @activo, @version, @actor, @actor);
 
 -- name: ActualizarProducto :execrows
 UPDATE productos
    SET codigo = @codigo, nombre = @nombre, descripcion = @descripcion, categoria_id = @categoria_id,
        marca_id = @marca_id, presentacion_id = @presentacion_id, afectacion_igv = @afectacion_igv,
        codigo_tasa = @codigo_tasa, isc_sistema = @isc_sistema, isc_tasa = @isc_tasa, isc_monto = @isc_monto,
-       icbper = @icbper, codigo_producto_sunat = @codigo_producto_sunat, controla_lotes = @controla_lotes,
+       isc_precio_sugerido = @isc_precio_sugerido, icbper = @icbper, codigo_producto_sunat = @codigo_producto_sunat, controla_lotes = @controla_lotes,
        stock_minimo = @stock_minimo, ubicacion = @ubicacion, activo = @activo, version = @version,
        actualizado_en = now(), actualizado_por = @actor
  WHERE id = @id;
