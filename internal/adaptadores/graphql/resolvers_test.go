@@ -144,7 +144,7 @@ func nuevo(t *testing.T) *sub {
 		}
 		if i%2 == 0 {
 			p.MarcaID = &marca
-			p.Isc = &dominio.Isc{Sistema: "01", Tasa: decimal(t, "10")}
+			p.Isc = &dominio.Isc{Sistema: "03", Tasa: decimal(t, "10"), PrecioSugerido: decimal(t, "4.5")}
 		}
 		if i%4 == 0 {
 			p.PresentacionID = &pres
@@ -289,7 +289,7 @@ func TestAutenticacionHTTP(t *testing.T) {
 	}
 }
 
-const camposProducto = `id codigo nombre tipoItem activo version stockMinimo isc { sistema tasa monto }
+const camposProducto = `id codigo nombre tipoItem activo version stockMinimo isc { sistema tasa monto precioSugerido }
   categoria { nombre version } marca { nombre } presentacion { nombre } afectacionIgv { codigo tributo }
   unidades { id factor esBase codigoBarras unidadMedida { abreviatura codigoSunat factorSugerido } producto { codigo categoria { nombre } } }
   unidadBase { esBase unidadMedida { nombre } }`
@@ -303,7 +303,7 @@ func TestProductos_SinNMasUno(t *testing.T) {
 	p0, p1 := items[0], items[1]
 	if ruta(d, "productos", "total") != 20.0 || len(items) != 20 || ruta(p0, "categoria", "nombre") != "Categoría 0" ||
 		ruta(p0, "marca", "nombre") != "Atlas" || ruta(p1, "marca") != nil || ruta(p1, "presentacion") != nil || ruta(p1, "isc") != nil ||
-		ruta(p0, "isc", "tasa") != "10" || ruta(p0, "isc", "monto") != nil || ruta(p0, "stockMinimo") != "0.5" || ruta(p0, "tipoItem") != "BIEN" ||
+		ruta(p0, "isc", "tasa") != "10" || ruta(p0, "isc", "monto") != nil || ruta(p0, "isc", "precioSugerido") != "4.5" || ruta(p0, "stockMinimo") != "0.5" || ruta(p0, "tipoItem") != "BIEN" ||
 		ruta(p0, "afectacionIgv", "tributo") != "1000" {
 		t.Fatalf("productos: %v\n%v", p0, p1)
 	}

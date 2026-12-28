@@ -69,9 +69,10 @@ type ComplexityRoot struct {
 	}
 
 	Isc struct {
-		Monto   func(childComplexity int) int
-		Sistema func(childComplexity int) int
-		Tasa    func(childComplexity int) int
+		Monto          func(childComplexity int) int
+		PrecioSugerido func(childComplexity int) int
+		Sistema        func(childComplexity int) int
+		Tasa           func(childComplexity int) int
 	}
 
 	Marca struct {
@@ -345,6 +346,12 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 		}
 
 		return e.ComplexityRoot.Isc.Monto(childComplexity), true
+	case "Isc.precioSugerido":
+		if e.ComplexityRoot.Isc.PrecioSugerido == nil {
+			break
+		}
+
+		return e.ComplexityRoot.Isc.PrecioSugerido(childComplexity), true
 	case "Isc.sistema":
 		if e.ComplexityRoot.Isc.Sistema == nil {
 			break
@@ -1026,6 +1033,8 @@ type Isc {
   tasa: Decimal
   "Soles por unidad base; sistema 02."
   monto: Decimal
+  "Precio de venta al público sugerido, en soles por unidad base, con ISC e IGV; sistema 03. null = sin registrar."
+  precioSugerido: Decimal
 }
 
 type Categoria {
@@ -1259,6 +1268,8 @@ func (ec *executionContext) childFields_Isc(ctx context.Context, field graphql.C
 		return ec.fieldContext_Isc_tasa(ctx, field)
 	case "monto":
 		return ec.fieldContext_Isc_monto(ctx, field)
+	case "precioSugerido":
+		return ec.fieldContext_Isc_precioSugerido(ctx, field)
 	}
 	return nil, fmt.Errorf("no field named %q was found under type Isc", field.Name)
 }
@@ -2423,6 +2434,29 @@ func (ec *executionContext) _Isc_monto(ctx context.Context, field graphql.Collec
 	)
 }
 func (ec *executionContext) fieldContext_Isc_monto(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("Isc", field, false, false, "Decimal")
+}
+
+func (ec *executionContext) _Isc_precioSugerido(ctx context.Context, field graphql.CollectedField, obj *dominio.Isc) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Isc_precioSugerido(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.PrecioSugerido, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *dominio.Decimal) graphql.Marshaler {
+			return ec.marshalODecimal2ᚖgithubᚗcomᚋsygns13ᚋsisventasᚑv2ᚑcatalogoᚋinternalᚋdominioᚐDecimal(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_Isc_precioSugerido(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	return graphql.NewScalarFieldContext("Isc", field, false, false, "Decimal")
 }
 
@@ -5929,6 +5963,11 @@ func (ec *executionContext) _Isc(ctx context.Context, sel ast.SelectionSet, obj 
 			}
 		case "monto":
 			out.Values[i] = ec._Isc_monto(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "precioSugerido":
+			out.Values[i] = ec._Isc_precioSugerido(ctx, field, obj)
 			if out.Values[i] == graphql.RequiredNull {
 				out.Invalids++
 			}

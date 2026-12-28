@@ -29,9 +29,10 @@ type productoJSON struct {
 }
 
 type iscJSON struct {
-	Sistema *string `json:"sistema"`
-	Tasa    *string `json:"tasa"`
-	Monto   *string `json:"monto"`
+	Sistema        *string `json:"sistema"`
+	Tasa           *string `json:"tasa"`
+	Monto          *string `json:"monto"`
+	PrecioSugerido *string `json:"precioSugerido"`
 }
 
 // productoAltaJSON = ProductoAlta: agrega las unidades de venta.
@@ -78,7 +79,7 @@ func (j productoJSON) datos(errs dominio.Errores) dominio.DatosProducto {
 		CodigoProductoSunat: j.CodigoProductoSunat, ControlaLotes: j.ControlaLotes, StockMinimo: j.StockMinimo, Ubicacion: j.Ubicacion,
 	}
 	if j.Isc != nil {
-		d.Isc = &dominio.DatosIsc{Sistema: valor(j.Isc.Sistema), Tasa: j.Isc.Tasa, Monto: j.Isc.Monto}
+		d.Isc = &dominio.DatosIsc{Sistema: valor(j.Isc.Sistema), Tasa: j.Isc.Tasa, Monto: j.Isc.Monto, PrecioSugerido: j.Isc.PrecioSugerido}
 	}
 	return d
 }

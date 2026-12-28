@@ -119,11 +119,13 @@ type ProductoVista struct {
 	Unidades            []ProductoUnidadVista `json:"unidades"`
 }
 
-// IscVista: {sistema, tasa} o {sistema, monto} (R322).
+// IscVista: {sistema, tasa} o {sistema, monto} (R322); en el 03, además,
+// precioSugerido, si se registró (R506, R507).
 type IscVista struct {
-	Sistema string  `json:"sistema"`
-	Tasa    *string `json:"tasa,omitempty"`
-	Monto   *string `json:"monto,omitempty"`
+	Sistema        string  `json:"sistema"`
+	Tasa           *string `json:"tasa,omitempty"`
+	Monto          *string `json:"monto,omitempty"`
+	PrecioSugerido *string `json:"precioSugerido,omitempty"`
 }
 
 // ProductoUnidadVista: unidad de venta dentro de ProductoVista.
@@ -157,7 +159,7 @@ func VistaProducto(p dominio.Producto) ProductoVista {
 		Unidades: make([]ProductoUnidadVista, 0, len(p.Unidades)),
 	}
 	if p.Isc != nil {
-		v.Isc = &IscVista{Sistema: p.Isc.Sistema, Tasa: texto(p.Isc.Tasa), Monto: texto(p.Isc.Monto)}
+		v.Isc = &IscVista{Sistema: p.Isc.Sistema, Tasa: texto(p.Isc.Tasa), Monto: texto(p.Isc.Monto), PrecioSugerido: texto(p.Isc.PrecioSugerido)}
 	}
 	for _, u := range p.Unidades {
 		v.Unidades = append(v.Unidades, ProductoUnidadVista{

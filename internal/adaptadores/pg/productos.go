@@ -83,11 +83,11 @@ func (t *txPG) InventarioEncendido(ctx context.Context) (bool, error) {
 }
 
 func (t *txPG) InsertarProducto(ctx context.Context, p dominio.Producto, actor string) error {
-	sistema, tasa, monto := deIsc(p.Isc)
+	isc := deIsc(p.Isc)
 	if err := unicidad(t.q.InsertarProducto(ctx, sqlc.InsertarProductoParams{
 		ID: p.ID, TenantID: t.tenant, Codigo: p.Codigo, Nombre: p.Nombre, Descripcion: aTexto(p.Descripcion),
 		TipoItem: p.TipoItem, CategoriaID: p.CategoriaID, MarcaID: aUUID(p.MarcaID), PresentacionID: aUUID(p.PresentacionID),
-		AfectacionIgv: p.AfectacionIgv, CodigoTasa: aTexto(p.CodigoTasa), IscSistema: sistema, IscTasa: tasa, IscMonto: monto,
+		AfectacionIgv: p.AfectacionIgv, CodigoTasa: aTexto(p.CodigoTasa), IscSistema: isc.sistema, IscTasa: isc.tasa, IscMonto: isc.monto, IscPrecioSugerido: isc.precioSugerido,
 		Icbper: p.Icbper, CodigoProductoSunat: aTexto(p.CodigoProductoSunat), ControlaLotes: p.ControlaLotes,
 		StockMinimo: aNumeric(p.StockMinimo), Ubicacion: aTexto(p.Ubicacion), Activo: p.Activo,
 		Version: int32(p.Version), //nolint:gosec // G115: versión pequeña
@@ -99,11 +99,11 @@ func (t *txPG) InsertarProducto(ctx context.Context, p dominio.Producto, actor s
 }
 
 func (t *txPG) GuardarProducto(ctx context.Context, p dominio.Producto, actor string) error {
-	sistema, tasa, monto := deIsc(p.Isc)
+	isc := deIsc(p.Isc)
 	return filaActualizada(t.q.ActualizarProducto(ctx, sqlc.ActualizarProductoParams{
 		ID: p.ID, Codigo: p.Codigo, Nombre: p.Nombre, Descripcion: aTexto(p.Descripcion),
 		CategoriaID: p.CategoriaID, MarcaID: aUUID(p.MarcaID), PresentacionID: aUUID(p.PresentacionID),
-		AfectacionIgv: p.AfectacionIgv, CodigoTasa: aTexto(p.CodigoTasa), IscSistema: sistema, IscTasa: tasa, IscMonto: monto,
+		AfectacionIgv: p.AfectacionIgv, CodigoTasa: aTexto(p.CodigoTasa), IscSistema: isc.sistema, IscTasa: isc.tasa, IscMonto: isc.monto, IscPrecioSugerido: isc.precioSugerido,
 		Icbper: p.Icbper, CodigoProductoSunat: aTexto(p.CodigoProductoSunat), ControlaLotes: p.ControlaLotes,
 		StockMinimo: aNumeric(p.StockMinimo), Ubicacion: aTexto(p.Ubicacion), Activo: p.Activo,
 		Version: int32(p.Version), //nolint:gosec // G115: versión pequeña
@@ -136,11 +136,17 @@ func (t *txPG) guardarUnidades(ctx context.Context, producto uuid.UUID, us []dom
 	return nil
 }
 
-func deIsc(i *dominio.Isc) (sistema pgtype.Text, tasa, monto pgtype.Numeric) {
+// columnasIsc: el ISC en las columnas isc_* de productos.
+type columnasIsc struct {
+	sistema                     pgtype.Text
+	tasa, monto, precioSugerido pgtype.Numeric
+}
+
+func deIsc(i *dominio.Isc) columnasIsc {
 	if i == nil {
-		return sistema, tasa, monto
+		return columnasIsc{}
 	}
-	return texto(i.Sistema), aNumeric(i.Tasa), aNumeric(i.Monto)
+	return columnasIsc{texto(i.Sistema), aNumeric(i.Tasa), aNumeric(i.Monto), aNumeric(i.PrecioSugerido)}
 }
 
 func (t *txPG) Productos(ctx context.Context, ids []uuid.UUID) ([]dominio.Producto, error) {
@@ -207,6 +213,9 @@ func producto(f sqlc.ProductosPorIdsRow) (dominio.Producto, error) {
 			return dominio.Producto{}, err
 		}
 		if p.Isc.Monto, err = deNumeric(f.IscMonto); err != nil {
+			return dominio.Producto{}, err
+		}
+		if p.Isc.PrecioSugerido, err = deNumeric(f.IscPrecioSugerido); err != nil {
 			return dominio.Producto{}, err
 		}
 	}

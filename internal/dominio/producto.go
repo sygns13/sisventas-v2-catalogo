@@ -20,9 +20,10 @@ const (
 )
 
 const (
-	unidadDecimal  Decimal = 1_000_000   // 1
-	cienPorCiento  Decimal = 100_000_000 // 100
-	sistemaIscFijo         = "02"        // catálogo 08: monto fijo
+	unidadDecimal     Decimal = 1_000_000   // 1
+	cienPorCiento     Decimal = 100_000_000 // 100
+	sistemaIscFijo            = "02"        // catálogo 08: monto fijo
+	sistemaIscPublico         = "03"        // catálogo 08: precio de venta al público
 )
 
 // Producto con sus unidades de venta (H-CAT-01, H-CAT-03). La versión cubre
@@ -50,10 +51,13 @@ type Producto struct {
 }
 
 // Isc del ítem (R322): Tasa en los sistemas 01 y 03; Monto en el 02.
+// PrecioSugerido solo en el 03: soles por unidad base, con ISC e IGV (R506);
+// nil si el producto se registró antes de que existiera el dato (R507).
 type Isc struct {
-	Sistema string
-	Tasa    *Decimal
-	Monto   *Decimal
+	Sistema        string
+	Tasa           *Decimal
+	Monto          *Decimal
+	PrecioSugerido *Decimal
 }
 
 // DatosProducto: lo que el usuario envía (ProductoCambio del contrato; el
@@ -77,8 +81,8 @@ type DatosProducto struct {
 
 // DatosIsc: IscPorcentual o IscMontoFijo del contrato.
 type DatosIsc struct {
-	Sistema     string
-	Tasa, Monto *string
+	Sistema                     string
+	Tasa, Monto, PrecioSugerido *string
 }
 
 // Normalizar recorta los textos.
@@ -145,11 +149,12 @@ func esAfectacion(c string) bool {
 // llevan una tasa.
 func gravada(afectacion string) bool { return afectacion[0] == '1' }
 
-// validar: sistema 01 y 03 con tasa; 02 con monto fijo (R322).
+// validar: sistema 01 y 03 con tasa; 02 con monto fijo (R322); el 03, además,
+// con el precio sugerido al público (R507).
 func (d DatosIsc) validar(errs Errores) *Isc {
 	isc := &Isc{Sistema: d.Sistema}
 	switch d.Sistema {
-	case "01", "03":
+	case "01", sistemaIscPublico:
 		if d.Monto != nil {
 			errs.Agregar("isc.monto", "Solo se indica en el sistema 02.")
 		}
@@ -177,6 +182,21 @@ func (d DatosIsc) validar(errs Errores) *Isc {
 		isc.Monto = &m
 	default:
 		errs.Agregar("isc.sistema", "Debe ser 01, 02 o 03 (catálogo SUNAT 08).")
+		return isc
+	}
+	switch {
+	case d.Sistema != sistemaIscPublico:
+		if d.PrecioSugerido != nil {
+			errs.Agregar("isc.precioSugerido", "Solo se indica en el sistema 03.")
+		}
+	case d.PrecioSugerido == nil:
+		errs.Agregar("isc.precioSugerido", msgObligatorio)
+	default:
+		s, err := ParseDecimal(*d.PrecioSugerido)
+		if err != nil || s == 0 {
+			errs.Agregar("isc.precioSugerido", msgPositivo)
+		}
+		isc.PrecioSugerido = &s
 	}
 	return isc
 }

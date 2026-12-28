@@ -105,6 +105,7 @@ type Producto struct {
 	CreadoPor           pgtype.Text
 	ActualizadoPor      pgtype.Text
 	TextoBusqueda       string
+	IscPrecioSugerido   pgtype.Numeric
 }
 
 type ProductoUnidade struct {
