@@ -5,6 +5,7 @@ package e2e_test
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"net/http"
 	"net/url"
 	"strings"
@@ -67,7 +68,13 @@ func TestE2E_CATR7_InventarioReal(t *testing.T) {
 	llamar("PUT", ruta, "2", datos, http.StatusOK)
 
 	est := encenderInventario(t)
-	for lim := time.Now().Add(20 * time.Second); !enInventario[bool](t, "SELECT EXISTS (SELECT 1 FROM r_productos WHERE id = $1 AND version = 3)", id); time.Sleep(200 * time.Millisecond) {
+	replicado := func() (si bool) {
+		enInventario(t, func(ctx context.Context, tx pgx.Tx) error {
+			return tx.QueryRow(ctx, "SELECT EXISTS (SELECT 1 FROM r_productos WHERE id = $1 AND version = 3)", id).Scan(&si)
+		})
+		return si
+	}
+	for lim := time.Now().Add(20 * time.Second); !replicado(); time.Sleep(200 * time.Millisecond) {
 		if time.Now().After(lim) {
 			t.Fatal("el producto no llegó a la réplica de Inventario")
 		}
@@ -95,28 +102,55 @@ func TestE2E_CATR7_InventarioReal(t *testing.T) {
 	}
 }
 
-// encenderInventario deja ACTIVO el inventario de B, lo restaura al terminar y
-// devuelve un establecimiento activo.
+// estInventario: establecimiento de B que solo existe en la réplica de
+// Inventario mientras dura la prueba.
+const estInventario = "01938f00-0000-7000-8000-0000000e2e04"
+
+// encenderInventario deja ACTIVO el inventario de B, con un establecimiento, y
+// al terminar deja todo como estaba. En un stack limpio, B solo existe en el
+// IdP: Inventario no tiene su estado ni establecimientos.
 func encenderInventario(t *testing.T) string {
 	t.Helper()
-	on, estado := enInventario[bool](t, "SELECT modulo_on FROM estado_tenant"), enInventario[string](t, "SELECT estado FROM estado_tenant")
-	poner := func(on bool, estado string) {
-		enInventario[bool](t, "UPDATE estado_tenant SET modulo_on = $1, estado = $2 RETURNING true", on, estado)
-	}
-	poner(true, "ACTIVO")
-	t.Cleanup(func() { poner(on, estado) })
-	return enInventario[string](t, "SELECT id::text FROM r_establecimientos WHERE activo ORDER BY id LIMIT 1")
+	var on bool
+	var estado string
+	enInventario(t, func(ctx context.Context, tx pgx.Tx) error {
+		err := tx.QueryRow(ctx, "SELECT modulo_on, estado FROM estado_tenant WHERE tenant_id = $1", kc.TenantB).Scan(&on, &estado)
+		if err != nil && !errors.Is(err, pgx.ErrNoRows) {
+			return err
+		}
+		if _, err := tx.Exec(ctx, `INSERT INTO estado_tenant (tenant_id, modulo_on, estado, modulo_version) VALUES ($1, true, 'ACTIVO', 1)
+			ON CONFLICT (tenant_id) DO UPDATE SET modulo_on = true, estado = 'ACTIVO'`, kc.TenantB); err != nil {
+			return err
+		}
+		_, err = tx.Exec(ctx, `INSERT INTO r_establecimientos (tenant_id, id, codigo, codigo_sunat, nombre, direccion, ubigeo, es_almacen, activo, version)
+			VALUES ($1, $2, 'E2E-INV', '0000', 'E2E inventario', 'Av. Prueba 1', '150101', true, true, 1) ON CONFLICT DO NOTHING`, kc.TenantB, estInventario)
+		return err
+	})
+	t.Cleanup(func() {
+		enInventario(t, func(ctx context.Context, tx pgx.Tx) error {
+			if _, err := tx.Exec(ctx, "DELETE FROM r_establecimientos WHERE tenant_id = $1 AND id = $2", kc.TenantB, estInventario); err != nil {
+				return err
+			}
+			if estado == "" { // no existía
+				_, err := tx.Exec(ctx, "DELETE FROM estado_tenant WHERE tenant_id = $1", kc.TenantB)
+				return err
+			}
+			_, err := tx.Exec(ctx, "UPDATE estado_tenant SET modulo_on = $2, estado = $3 WHERE tenant_id = $1", kc.TenantB, on, estado)
+			return err
+		})
+	})
+	return estInventario
 }
 
-// enInventario corre una consulta de una fila en la base de Inventario, con la
-// empresa B fijada (RLS).
-func enInventario[T any](t *testing.T, consulta string, args ...any) (v T) {
+// enInventario corre fn en la base de Inventario con el rol _owner y la empresa
+// B fijada (RLS).
+func enInventario(t *testing.T, fn func(context.Context, pgx.Tx) error) {
 	t.Helper()
-	u, err := url.Parse(dsn(t, "app"))
+	u, err := url.Parse(dsn(t, "owner"))
 	if err != nil {
 		t.Fatal(err)
 	}
-	u.User, u.Path = url.UserPassword("inventario_app", env(t, "SV_PG_INVENTARIO_APP_PASSWORD", "")), "inventario"
+	u.User, u.Path = url.UserPassword("inventario_owner", env(t, "SV_PG_INVENTARIO_OWNER_PASSWORD", "")), "inventario"
 	// Sin el contexto de la prueba: la limpieza conecta cuando ya terminó.
 	ctx, cancel := context.WithTimeout(context.WithoutCancel(t.Context()), 10*time.Second)
 	defer cancel()
@@ -129,9 +163,8 @@ func enInventario[T any](t *testing.T, consulta string, args ...any) (v T) {
 		if _, err := tx.Exec(ctx, "SELECT set_config('app.tenant_id', $1, true)", kc.TenantB.String()); err != nil {
 			return err
 		}
-		return tx.QueryRow(ctx, consulta, args...).Scan(&v)
+		return fn(ctx, tx)
 	}); err != nil {
 		t.Fatalf("inventario: %v", err)
 	}
-	return v
 }
