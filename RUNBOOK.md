@@ -87,9 +87,9 @@ funcionando. Métrica: `catalogo_inventario_consulta_errores_total` (la serie no
 
 | Configuración | Comportamiento |
 |---|---|
-| `SV_INVENTARIO_GRPC` + `SV_IDP_TOKEN_URL`, `SV_IDP_CLIENT_ID`, `SV_IDP_CLIENT_SECRET` | Consulta real. La cuenta `svc-catalogo` se crea en `07` T8 (R345) |
-| `SV_INVENTARIO_DOBLE` = `sin-movimientos` (por defecto en local), `con-movimientos` o `caido` | Doble, solo con `SV_ENV=local`. Para probar: `$env:SV_INVENTARIO_DOBLE='caido'; task up` |
-| Ninguna de las dos | Siempre 503 en esos cambios. Es lo correcto en producción mientras no exista `07` |
+| `SV_INVENTARIO_GRPC` + `SV_IDP_TOKEN_URL`, `SV_IDP_CLIENT_ID`, `SV_IDP_CLIENT_SECRET` | Consulta real: lo que usa el compose (`inventario:9090`, cuenta `svc-catalogo`) |
+| `SV_INVENTARIO_DOBLE` = `sin-movimientos`, `con-movimientos` o `caido` | Doble, solo con `SV_ENV=local` y sin la consulta real. Para probar: `$env:SV_INVENTARIO_GRPC=''; $env:SV_INVENTARIO_DOBLE='caido'; task up` |
+| Ninguna de las dos | Siempre 503 en esos cambios |
 
 ## 4. Réplicas de Organización y DLQ
 

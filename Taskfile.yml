@@ -109,5 +109,5 @@ tasks:
     cmds: ['docker logs -f --tail 200 sisventas-v2-{{.SVC}}-1']
 
   e2e:
-    desc: "Punta a punta contra el stack: borde, producto y sus eventos, flujo del almacenero (REST → GraphQL) y snapshots. Una: task e2e -- -run TestE2E_Flujo"
+    desc: "Punta a punta contra el stack: borde, producto y sus eventos, CAT-R7 con Inventario, flujo del almacenero (REST → GraphQL) y snapshots. Una: task e2e -- -run TestE2E_Flujo"
     cmds: ['go test -tags e2e -count=1 -v {{.CLI_ARGS}} ./test/e2e']

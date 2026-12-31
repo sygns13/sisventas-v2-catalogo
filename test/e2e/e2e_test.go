@@ -155,7 +155,7 @@ func TestE2E(t *testing.T) {
 
 // TestE2E_Producto (T5): el administrador de la empresa B crea una categoría,
 // una unidad y un producto; cambia "controla lotes", que consulta a Inventario
-// (doble sin movimientos en local), y sus eventos salen por NATS. Deja todo
+// (sin movimientos: se guarda), y sus eventos salen por NATS. Deja todo
 // desactivado: no hay borrado (CAT-R4).
 func TestE2E_Producto(t *testing.T) {
 	dominio := env(t, "SV_DOMINIO", "sisventas.localhost")

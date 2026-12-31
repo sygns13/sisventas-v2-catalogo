@@ -37,10 +37,13 @@ services:
       SV_NATS_URL: nats://nats:4222
       SV_NATS_USER: catalogo
       SV_NATS_PASSWORD: ${SV_NATS_CATALOGO_PASSWORD:?}
-      # CAT-R7 sin 07: doble solo con SV_ENV=local (sin-movimientos, con-movimientos, caido). Fuera de local el
-      # servicio no arranca con el doble: definir SV_INVENTARIO_GRPC y la cuenta de servicio, o dejar los dos vacíos (503).
-      SV_INVENTARIO_GRPC: ${SV_INVENTARIO_GRPC-}
-      SV_INVENTARIO_DOBLE: ${SV_INVENTARIO_DOBLE-sin-movimientos}
+      # CAT-R7: gRPC de Inventario (07 T8) con la cuenta svc-catalogo. Doble (sin-movimientos, con-movimientos, caido):
+      # solo con SV_ENV=local y SV_INVENTARIO_GRPC vacío. Los dos vacíos: 503.
+      SV_INVENTARIO_GRPC: ${SV_INVENTARIO_GRPC-inventario:9090}
+      SV_INVENTARIO_DOBLE: ${SV_INVENTARIO_DOBLE-}
+      SV_IDP_TOKEN_URL: http://keycloak:8080/realms/sisventas/protocol/openid-connect/token
+      SV_IDP_CLIENT_ID: svc-catalogo
+      SV_IDP_CLIENT_SECRET: ${SV_IDP_CLIENT_CATALOGO_SECRET:?falta plataforma/.env (task env)}
     networks: [sv-edge, sv-internal]
     labels:
       traefik.enable: "true"

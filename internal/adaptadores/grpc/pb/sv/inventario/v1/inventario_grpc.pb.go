@@ -4,10 +4,9 @@
 // - protoc             (unknown)
 // source: sv/inventario/v1/inventario.proto
 
-// Inventario: gRPC interno (07-inventario design §4.2; ADR-003). Por ahora solo
-// la consulta que necesita Catálogo para CAT-R7 (04-catalogo T5); 07 agrega
-// ObtenerExistencias y SolicitarSnapshots. Llamado con cuentas de servicio (02
-// design §2); el tenant viaja en la petición solo para ellas (IDN-R2).
+// Inventario: gRPC interno (07-inventario design §4.2; ADR-003). Llamado con
+// cuentas de servicio (02 design §2); el tenant viaja en la petición solo para
+// ellas (IDN-R2). Decimales como string (ADR-013).
 
 package inventariov1
 
@@ -25,6 +24,8 @@ const _ = grpc.SupportPackageIsVersion9
 
 const (
 	InventarioService_ExistenciasYMovimientos_FullMethodName = "/sv.inventario.v1.InventarioService/ExistenciasYMovimientos"
+	InventarioService_ObtenerExistencias_FullMethodName      = "/sv.inventario.v1.InventarioService/ObtenerExistencias"
+	InventarioService_SolicitarSnapshots_FullMethodName      = "/sv.inventario.v1.InventarioService/SolicitarSnapshots"
 )
 
 // InventarioServiceClient is the client API for InventarioService service.
@@ -38,6 +39,11 @@ type InventarioServiceClient interface {
 	// conoce, devuelve todo en cero. Con el módulo apagado (ADR-014) responde
 	// igual, con las existencias congeladas y el histórico.
 	ExistenciasYMovimientos(ctx context.Context, in *ExistenciasYMovimientosRequest, opts ...grpc.CallOption) (*ExistenciasYMovimientosResponse, error)
+	// ObtenerExistencias devuelve las existencias pedidas; las que no existen se
+	// omiten. Con el módulo apagado, las congeladas.
+	ObtenerExistencias(ctx context.Context, in *ObtenerExistenciasRequest, opts ...grpc.CallOption) (*ObtenerExistenciasResponse, error)
+	// SolicitarSnapshots encola las páginas de InventarioSnapshot de cada tenant (ADR-015 §7).
+	SolicitarSnapshots(ctx context.Context, in *SolicitarSnapshotsRequest, opts ...grpc.CallOption) (*SolicitarSnapshotsResponse, error)
 }
 
 type inventarioServiceClient struct {
@@ -58,6 +64,26 @@ func (c *inventarioServiceClient) ExistenciasYMovimientos(ctx context.Context, i
 	return out, nil
 }
 
+func (c *inventarioServiceClient) ObtenerExistencias(ctx context.Context, in *ObtenerExistenciasRequest, opts ...grpc.CallOption) (*ObtenerExistenciasResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ObtenerExistenciasResponse)
+	err := c.cc.Invoke(ctx, InventarioService_ObtenerExistencias_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *inventarioServiceClient) SolicitarSnapshots(ctx context.Context, in *SolicitarSnapshotsRequest, opts ...grpc.CallOption) (*SolicitarSnapshotsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SolicitarSnapshotsResponse)
+	err := c.cc.Invoke(ctx, InventarioService_SolicitarSnapshots_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // InventarioServiceServer is the server API for InventarioService service.
 // All implementations must embed UnimplementedInventarioServiceServer
 // for forward compatibility.
@@ -69,6 +95,11 @@ type InventarioServiceServer interface {
 	// conoce, devuelve todo en cero. Con el módulo apagado (ADR-014) responde
 	// igual, con las existencias congeladas y el histórico.
 	ExistenciasYMovimientos(context.Context, *ExistenciasYMovimientosRequest) (*ExistenciasYMovimientosResponse, error)
+	// ObtenerExistencias devuelve las existencias pedidas; las que no existen se
+	// omiten. Con el módulo apagado, las congeladas.
+	ObtenerExistencias(context.Context, *ObtenerExistenciasRequest) (*ObtenerExistenciasResponse, error)
+	// SolicitarSnapshots encola las páginas de InventarioSnapshot de cada tenant (ADR-015 §7).
+	SolicitarSnapshots(context.Context, *SolicitarSnapshotsRequest) (*SolicitarSnapshotsResponse, error)
 	mustEmbedUnimplementedInventarioServiceServer()
 }
 
@@ -81,6 +112,12 @@ type UnimplementedInventarioServiceServer struct{}
 
 func (UnimplementedInventarioServiceServer) ExistenciasYMovimientos(context.Context, *ExistenciasYMovimientosRequest) (*ExistenciasYMovimientosResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ExistenciasYMovimientos not implemented")
+}
+func (UnimplementedInventarioServiceServer) ObtenerExistencias(context.Context, *ObtenerExistenciasRequest) (*ObtenerExistenciasResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ObtenerExistencias not implemented")
+}
+func (UnimplementedInventarioServiceServer) SolicitarSnapshots(context.Context, *SolicitarSnapshotsRequest) (*SolicitarSnapshotsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method SolicitarSnapshots not implemented")
 }
 func (UnimplementedInventarioServiceServer) mustEmbedUnimplementedInventarioServiceServer() {}
 func (UnimplementedInventarioServiceServer) testEmbeddedByValue()                           {}
@@ -121,6 +158,42 @@ func _InventarioService_ExistenciasYMovimientos_Handler(srv interface{}, ctx con
 	return interceptor(ctx, in, info, handler)
 }
 
+func _InventarioService_ObtenerExistencias_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ObtenerExistenciasRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(InventarioServiceServer).ObtenerExistencias(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: InventarioService_ObtenerExistencias_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(InventarioServiceServer).ObtenerExistencias(ctx, req.(*ObtenerExistenciasRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _InventarioService_SolicitarSnapshots_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SolicitarSnapshotsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(InventarioServiceServer).SolicitarSnapshots(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: InventarioService_SolicitarSnapshots_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(InventarioServiceServer).SolicitarSnapshots(ctx, req.(*SolicitarSnapshotsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // InventarioService_ServiceDesc is the grpc.ServiceDesc for InventarioService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -131,6 +204,14 @@ var InventarioService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ExistenciasYMovimientos",
 			Handler:    _InventarioService_ExistenciasYMovimientos_Handler,
+		},
+		{
+			MethodName: "ObtenerExistencias",
+			Handler:    _InventarioService_ObtenerExistencias_Handler,
+		},
+		{
+			MethodName: "SolicitarSnapshots",
+			Handler:    _InventarioService_SolicitarSnapshots_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
